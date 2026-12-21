@@ -126,7 +126,7 @@ export default function AdminSidebar({
             </>
           ) : (
             <>
-              <img src="/logo.png" alt="Embassy of India" className="h-10 w-auto object-contain" />
+              <img src="/logo.png" alt="ROACS" className="h-10 w-auto object-contain" />
               <button
                 onClick={() => setIsMinimized(!isMinimized)}
                 className="hidden lg:flex p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 transition-colors shrink-0 cursor-pointer"

@@ -333,7 +333,7 @@ export default function LeavesAdminPage() {
                 displayedLeaves.map((req) => {
                   const days = getDaysCount(req.startDate, req.endDate);
                   const isEscalated = Boolean(req.escalatedById);
-                  const isPendingAdmin = req.status === "PENDING_ADMIN";
+                  const isPending = req.status === "PENDING_ADMIN" || req.status === "PENDING_TL";
                   const assignedTL = req.user.team?.tl?.name || req.user.reportingTo?.name;
 
                   return (
@@ -371,7 +371,7 @@ export default function LeavesAdminPage() {
                         </span>
                       </td>
 
-                      {/* Duration */}
+                      {/* Dates */}
                       <td className="px-5 py-3.5">
                         <div className="text-slate-800 font-semibold whitespace-nowrap">
                           {formatDate(new Date(req.startDate))} - {formatDate(new Date(req.endDate))}
@@ -390,7 +390,7 @@ export default function LeavesAdminPage() {
                                 ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                                 : req.status === "REJECTED"
                                 ? "bg-rose-50 text-rose-700 border border-rose-200"
-                                : req.status === "PENDING_ADMIN"
+                                : req.status === "PENDING_ADMIN" || req.status === "PENDING_TL"
                                 ? "bg-amber-50 text-amber-700 border border-amber-200"
                                 : "bg-slate-100 text-slate-600 border border-slate-200"
                             }`}
@@ -401,7 +401,7 @@ export default function LeavesAdminPage() {
                               ? "PENDING TL"
                               : req.status}
                           </span>
-                          {isEscalated && isPendingAdmin && (
+                          {isEscalated && (
                             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200">
                               <AlertCircle className="w-3 h-3 text-purple-500" />
                               <span>Escalated</span>
@@ -413,7 +413,7 @@ export default function LeavesAdminPage() {
                       {/* Actions Column */}
                       <td className="px-5 py-3.5 text-center">
                         <div className="flex items-center justify-center gap-2">
-                          {isPendingAdmin && (
+                          {isPending && (
                             <>
                               <button
                                 type="button"
@@ -712,7 +712,7 @@ export default function LeavesAdminPage() {
                 Close
               </button>
 
-              {selectedDetails.status === "PENDING_ADMIN" && (
+              {(selectedDetails.status === "PENDING_ADMIN" || selectedDetails.status === "PENDING_TL") && (
                 <div className="flex items-center gap-2">
                   <button
                     type="button"

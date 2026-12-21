@@ -77,16 +77,11 @@ export default function LoginPage() {
       className="min-h-screen flex flex-col justify-between py-10 px-4 sm:px-6 lg:px-8 bg-cover bg-center bg-no-repeat"
       style={{ backgroundImage: 'url("/login-bg.png")' }}
     >
-      {/* Top Brand Logo */}
-      <div className="relative z-10 flex flex-col items-center justify-center">
-        <img src="/logo.png" alt="Embassy of India" className="h-20 w-auto object-contain mb-3" />
-        {/* <h2 className="text-xl font-bold text-slate-900 tracking-tight">LMS Portal</h2> */}
-      </div>
-
       {/* Main Login Card */}
       <div className="relative z-10 w-full max-w-md mx-auto my-auto pt-6 pb-4">
         <div className="bg-white rounded-2xl border border-slate-200 shadow-xl shadow-slate-200/50 p-7 sm:p-9 flex flex-col">
-          <div className="text-center mb-8">
+          <div className="flex flex-col items-center text-center mb-8">
+            <img src="/logo.png" alt="ROACS" className="h-14 w-auto object-contain mb-3 translate-x-3" />
             <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-2">
               Sign in
             </h1>
