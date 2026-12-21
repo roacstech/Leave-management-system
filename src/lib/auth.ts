@@ -1,6 +1,7 @@
 import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { prisma } from "./db";
+import { isAllowedClientIp } from "./client-ip";
 
 // Sanitize environment variables to strip quotes passed from deployment dashboards (e.g. Easypanel)
 function cleanEnv(key: string): string {
@@ -34,6 +35,10 @@ export class InvalidCredentialsError extends CredentialsSignin {
   code = "invalid_credentials";
 }
 
+export class EmployeeIpNotAllowedError extends CredentialsSignin {
+  code = "ip_not_allowed";
+}
+
 export const { handlers, signIn, signOut, auth } = NextAuth({
   trustHost: true,
   secret:
@@ -51,7 +56,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         password: {},
       },
 
-      async authorize(credentials) {
+      async authorize(credentials, request) {
         const email = String(credentials?.email ?? "")
           .trim()
           .toLowerCase();
@@ -78,6 +83,13 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         // Temporary testing password check
         if (password !== user.password) {
           throw new InvalidCredentialsError();
+        }
+
+        if (
+          user.role === "EMPLOYEE" &&
+          !isAllowedClientIp(request.headers, user.allowedLoginIp)
+        ) {
+          throw new EmployeeIpNotAllowedError();
         }
 
         return {

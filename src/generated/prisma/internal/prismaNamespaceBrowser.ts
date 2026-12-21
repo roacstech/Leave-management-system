@@ -90,6 +90,7 @@ export const UserScalarFieldEnum = {
   designation: 'designation',
   section: 'section',
   joiningDate: 'joiningDate',
+  allowedLoginIp: 'allowedLoginIp',
   teamId: 'teamId',
   reportingToId: 'reportingToId',
   isActive: 'isActive',
@@ -325,7 +326,8 @@ export const UserOrderByRelevanceFieldEnum = {
   email: 'email',
   password: 'password',
   designation: 'designation',
-  section: 'section'
+  section: 'section',
+  allowedLoginIp: 'allowedLoginIp'
 } as const
 
 export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]

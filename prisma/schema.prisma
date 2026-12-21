@@ -25,6 +25,7 @@ model User {
   designation     String?
   section         String?
   joiningDate     DateTime?
+  allowedLoginIp  String?          @db.VarChar(45)
   teamId          Int?
   reportingToId   Int?
   isActive        Boolean          @default(true)

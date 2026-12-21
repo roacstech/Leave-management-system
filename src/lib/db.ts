@@ -1,31 +1,45 @@
 import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 import { PrismaClient } from "@/generated/prisma/client";
 
-function getDatabaseConfig() {
-  const rawDbUrl = process.env.DATABASE_URL || "";
-  const dbUrl = rawDbUrl.replace(/^["']|["']$/g, "").trim();
+function stripQuotes(value: string) {
+  return value.replace(/^["']|["']$/g, "").trim();
+}
 
-  let host = (process.env.DB_HOST || "bec-api_leave_management_system").replace(/^["']|["']$/g, "").trim();
-  let port = Number((process.env.DB_PORT || "3306").replace(/^["']|["']$/g, "").trim()) || 3306;
-  let user = (process.env.DB_USER || "mysql_lms").replace(/^["']|["']$/g, "").trim();
-  let password = (process.env.DB_PASSWORD || "vpu06ce5lny4pmdlhm3f").replace(/^["']|["']$/g, "").trim();
-  let database = (process.env.DB_NAME || "leave_management").replace(/^["']|["']$/g, "").trim();
+function getDatabaseConfig() {
+  const isProduction = process.env.NODE_ENV === "production";
+  const dbUrlEnvironmentVariable = isProduction
+    ? "DATABASE_URL"
+    : "LOCAL_DATABASE_URL";
+  const rawDbUrl = process.env[dbUrlEnvironmentVariable] || "";
+  const dbUrl = stripQuotes(rawDbUrl);
+
+  if (!isProduction && !dbUrl) {
+    throw new Error("LOCAL_DATABASE_URL must be set for local development.");
+  }
+
+  let host = stripQuotes(process.env.DB_HOST || (isProduction ? "" : "127.0.0.1"));
+  let port = Number(stripQuotes(process.env.DB_PORT || "3306")) || 3306;
+  let user = stripQuotes(process.env.DB_USER || "");
+  let password = stripQuotes(process.env.DB_PASSWORD || "");
+  let database = stripQuotes(process.env.DB_NAME || "leave_management");
 
   if (dbUrl) {
+    let url: URL;
     try {
-      const sanitizedUrl = dbUrl.replace(/^mysql:\/\//i, "mariadb://");
-      const url = new URL(sanitizedUrl);
-      if (url.hostname) host = url.hostname;
-      if (url.port) port = parseInt(url.port, 10);
-      if (url.username) user = decodeURIComponent(url.username);
-      if (url.password) password = decodeURIComponent(url.password);
-      if (url.pathname) {
-        const cleanPath = url.pathname.replace(/^\//, "").split("?")[0];
-        if (cleanPath) database = cleanPath;
-      }
-    } catch (err) {
-      console.error("[DB Config] Error parsing DATABASE_URL, using fallback config:", err);
+      url = new URL(dbUrl.replace(/^mysql:\/\//i, "mariadb://"));
+    } catch {
+      throw new Error(`${dbUrlEnvironmentVariable} is not a valid MySQL connection URL.`);
     }
+
+    host = url.hostname;
+    port = url.port ? parseInt(url.port, 10) : 3306;
+    user = decodeURIComponent(url.username);
+    password = decodeURIComponent(url.password);
+    database = decodeURIComponent(url.pathname.replace(/^\//, "").split("?")[0]);
+  }
+
+  if (!host || !user || !database) {
+    throw new Error("Database host, user, and database name must be configured.");
   }
 
   console.log(`[DB Config] Connecting to ${user}@${host}:${port}/${database}`);

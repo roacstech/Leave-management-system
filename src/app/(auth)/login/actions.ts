@@ -2,11 +2,13 @@
 
 import { signIn } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { isAllowedClientIp } from "@/lib/client-ip";
 import { AuthError } from "next-auth";
+import { headers } from "next/headers";
 
 export interface LoginResult {
   success: boolean;
-  error?: "INACTIVE_ACCOUNT" | "INVALID_CREDENTIALS" | "SERVER_ERROR";
+  error?: "INACTIVE_ACCOUNT" | "INVALID_CREDENTIALS" | "IP_NOT_ALLOWED" | "SERVER_ERROR";
   message?: string;
 }
 
@@ -54,6 +56,18 @@ export async function loginWithCredentials(formData: {
         success: false,
         error: "INVALID_CREDENTIALS",
         message: "Invalid email or password.",
+      };
+    }
+
+    if (
+      user.role === "EMPLOYEE" &&
+      !isAllowedClientIp(await headers(), user.allowedLoginIp)
+    ) {
+      return {
+        success: false,
+        error: "IP_NOT_ALLOWED",
+        message:
+          "This employee account can only sign in from its assigned public IP. Contact your administrator if your network has changed.",
       };
     }
 

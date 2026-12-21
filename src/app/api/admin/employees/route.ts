@@ -1,7 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
+import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { normalizeIpAddress } from "@/lib/client-ip";
 
 export const dynamic = "force-dynamic";
+
+async function requireAdmin() {
+  const session = await auth();
+  if (session?.user?.role === "ADMIN") return null;
+
+  return NextResponse.json(
+    { success: false, error: "You are not authorized to manage employees." },
+    { status: 403 }
+  );
+}
 
 let hasCheckedReportingCol = false;
 async function ensureReportingToColumn() {
@@ -19,6 +31,9 @@ async function ensureReportingToColumn() {
 // GET all employees, TLs, and teams with optional pagination & filtering
 export async function GET(request: NextRequest) {
   try {
+    const forbidden = await requireAdmin();
+    if (forbidden) return forbidden;
+
     await ensureReportingToColumn();
 
     const { searchParams } = new URL(request.url);
@@ -169,16 +184,50 @@ export async function GET(request: NextRequest) {
 // POST create a new employee
 export async function POST(request: NextRequest) {
   try {
+    const forbidden = await requireAdmin();
+    if (forbidden) return forbidden;
+
     await ensureReportingToColumn();
 
     const body = await request.json();
-    const { name, email, password, role, teamId, reportingToId, isActive } = body;
+    const {
+      name,
+      email,
+      password,
+      role,
+      teamId,
+      reportingToId,
+      isActive,
+      joiningDate,
+      allowedLoginIp,
+    } = body;
 
     if (!name || !email || !role || !password) {
       return NextResponse.json(
         { success: false, error: "Name, email, password, and role are required." },
         { status: 400 }
       );
+    }
+
+    let parsedJoiningDate: Date | null = null;
+    if (joiningDate !== undefined && joiningDate !== null && joiningDate !== "") {
+      if (typeof joiningDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(joiningDate)) {
+        return NextResponse.json(
+          { success: false, error: "Joining date must be a valid date." },
+          { status: 400 }
+        );
+      }
+
+      parsedJoiningDate = new Date(`${joiningDate}T00:00:00.000Z`);
+      if (
+        Number.isNaN(parsedJoiningDate.getTime()) ||
+        parsedJoiningDate.toISOString().slice(0, 10) !== joiningDate
+      ) {
+        return NextResponse.json(
+          { success: false, error: "Joining date must be a valid date." },
+          { status: 400 }
+        );
+      }
     }
 
     // Resolve user role from enum or RoleDefinition
@@ -199,6 +248,29 @@ export async function POST(request: NextRequest) {
       } else {
         userRole = "EMPLOYEE";
       }
+    }
+
+    const hasAllowedLoginIp =
+      allowedLoginIp !== undefined &&
+      allowedLoginIp !== null &&
+      allowedLoginIp !== "";
+    const normalizedAllowedLoginIp =
+      hasAllowedLoginIp && typeof allowedLoginIp === "string"
+        ? normalizeIpAddress(allowedLoginIp)
+        : null;
+
+    if (hasAllowedLoginIp && !normalizedAllowedLoginIp) {
+      return NextResponse.json(
+        { success: false, error: "Enter a valid public IP address." },
+        { status: 400 }
+      );
+    }
+
+    if (userRole === "EMPLOYEE" && !normalizedAllowedLoginIp) {
+      return NextResponse.json(
+        { success: false, error: "An allowed public IP address is required for employees." },
+        { status: 400 }
+      );
     }
 
     // Role-specific validation: Employee MUST report to a specific Manager
@@ -232,6 +304,9 @@ export async function POST(request: NextRequest) {
         email: email.trim().toLowerCase(),
         password: password.trim(),
         role: userRole as any,
+        joiningDate: parsedJoiningDate,
+        allowedLoginIp:
+          userRole === "EMPLOYEE" ? normalizedAllowedLoginIp : null,
         teamId: teamId ? Number(teamId) : null,
         reportingToId:
           userRole === "EMPLOYEE" && reportingToId ? Number(reportingToId) : null,
@@ -301,11 +376,24 @@ export async function POST(request: NextRequest) {
 // PATCH / PUT update employee details
 export async function PATCH(request: NextRequest) {
   try {
+    const forbidden = await requireAdmin();
+    if (forbidden) return forbidden;
+
     await ensureReportingToColumn();
 
     const body = await request.json();
-    const { id, name, email, role, teamId, reportingToId, isActive, password } =
-      body;
+    const {
+      id,
+      name,
+      email,
+      role,
+      teamId,
+      reportingToId,
+      isActive,
+      password,
+      joiningDate,
+      allowedLoginIp,
+    } = body;
 
     if (!id) {
       return NextResponse.json(
@@ -345,9 +433,70 @@ export async function PATCH(request: NextRequest) {
       updateData.role = userRole;
     }
 
+    if (role !== undefined && userRole === "EMPLOYEE" && allowedLoginIp === undefined) {
+      return NextResponse.json(
+        { success: false, error: "An allowed public IP address is required for employees." },
+        { status: 400 }
+      );
+    }
+
+    if (allowedLoginIp !== undefined) {
+      if (allowedLoginIp === null || allowedLoginIp === "") {
+        if (userRole === "EMPLOYEE") {
+          return NextResponse.json(
+            { success: false, error: "An allowed public IP address is required for employees." },
+            { status: 400 }
+          );
+        }
+        updateData.allowedLoginIp = null;
+      } else {
+        const normalizedAllowedLoginIp =
+          typeof allowedLoginIp === "string"
+            ? normalizeIpAddress(allowedLoginIp)
+            : null;
+        if (!normalizedAllowedLoginIp) {
+          return NextResponse.json(
+            { success: false, error: "Enter a valid public IP address." },
+            { status: 400 }
+          );
+        }
+        updateData.allowedLoginIp =
+          userRole === "EMPLOYEE" || userRole === undefined
+            ? normalizedAllowedLoginIp
+            : null;
+      }
+    } else if (userRole !== undefined && userRole !== "EMPLOYEE") {
+      updateData.allowedLoginIp = null;
+    }
+
     if (teamId !== undefined) updateData.teamId = teamId ? Number(teamId) : null;
     if (isActive !== undefined) updateData.isActive = Boolean(isActive);
     if (password) updateData.password = password.trim();
+    if (joiningDate !== undefined) {
+      if (joiningDate === null || joiningDate === "") {
+        updateData.joiningDate = null;
+      } else if (
+        typeof joiningDate !== "string" ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(joiningDate)
+      ) {
+        return NextResponse.json(
+          { success: false, error: "Joining date must be a valid date." },
+          { status: 400 }
+        );
+      } else {
+        const parsedJoiningDate = new Date(`${joiningDate}T00:00:00.000Z`);
+        if (
+          Number.isNaN(parsedJoiningDate.getTime()) ||
+          parsedJoiningDate.toISOString().slice(0, 10) !== joiningDate
+        ) {
+          return NextResponse.json(
+            { success: false, error: "Joining date must be a valid date." },
+            { status: 400 }
+          );
+        }
+        updateData.joiningDate = parsedJoiningDate;
+      }
+    }
 
     if (userRole !== undefined) {
       if (userRole === "EMPLOYEE") {
@@ -395,6 +544,9 @@ export async function PATCH(request: NextRequest) {
 // DELETE an employee
 export async function DELETE(request: NextRequest) {
   try {
+    const forbidden = await requireAdmin();
+    if (forbidden) return forbidden;
+
     const { searchParams } = new URL(request.url);
     const idParam = searchParams.get("id");
 

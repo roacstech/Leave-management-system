@@ -3,6 +3,19 @@
 import "dotenv/config";
 import { defineConfig } from "prisma/config";
 
+const isProduction = process.env.NODE_ENV === "production";
+const prismaCommand = process.argv.find((arg) =>
+  ["generate", "migrate", "db", "studio", "seed"].includes(arg)
+);
+const usesDatabase = ["migrate", "db", "studio", "seed"].includes(
+  prismaCommand ?? ""
+);
+const localDatabaseUrl = process.env.LOCAL_DATABASE_URL;
+
+if (usesDatabase && !isProduction && !localDatabaseUrl) {
+  throw new Error("Set LOCAL_DATABASE_URL before running local Prisma database commands.");
+}
+
 export default defineConfig({
   schema: "prisma/schema.prisma",
   migrations: {
@@ -10,6 +23,8 @@ export default defineConfig({
     seed: "npx tsx prisma/seed.ts",
   },
   datasource: {
-    url: process.env["DATABASE_URL"],
+    url: isProduction
+      ? process.env.DATABASE_URL
+      : localDatabaseUrl || process.env.DATABASE_URL,
   },
 });

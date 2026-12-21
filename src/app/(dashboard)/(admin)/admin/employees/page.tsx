@@ -66,6 +66,8 @@ interface EmployeeItem {
   role: string;
   teamId: number | null;
   reportingToId?: number | null;
+  joiningDate?: string | null;
+  allowedLoginIp?: string | null;
   isActive: boolean;
   team?: Team | null;
   reportingTo?: {
@@ -162,6 +164,8 @@ export default function EmployeesPage() {
     email: "",
     password: "",
     confirmPassword: "",
+    joiningDate: "",
+    allowedLoginIp: "",
     role: "EMPLOYEE",
     teamId: "",
     reportingToId: "",
@@ -516,6 +520,8 @@ export default function EmployeesPage() {
           name: formData.name,
           email: formData.email,
           role: formData.role,
+          joiningDate: formData.joiningDate,
+          allowedLoginIp: formData.allowedLoginIp,
           teamId: formData.teamId ? Number(formData.teamId) : null,
           reportingToId:
             isEmployeeRole && formData.reportingToId
@@ -611,6 +617,8 @@ export default function EmployeesPage() {
       email: emp.email,
       password: "",
       confirmPassword: "",
+      joiningDate: emp.joiningDate ? emp.joiningDate.slice(0, 10) : "",
+      allowedLoginIp: emp.allowedLoginIp || "",
       role: emp.role,
       teamId: emp.teamId ? String(emp.teamId) : "",
       reportingToId: emp.reportingToId
@@ -634,6 +642,8 @@ export default function EmployeesPage() {
       email: "",
       password: "",
       confirmPassword: "",
+      joiningDate: "",
+      allowedLoginIp: "",
       role: "EMPLOYEE",
       teamId: "",
       reportingToId: "",
@@ -790,6 +800,9 @@ export default function EmployeesPage() {
               ) : (
                 employees.map((emp) => {
                   const isActive = emp.isActive !== false;
+                  const joinedDate = emp.joiningDate
+                    ? new Date(`${emp.joiningDate.slice(0, 10)}T00:00:00`)
+                    : new Date(emp.createdAt);
                   const roleItem = rolesList.find((r) => r.code === emp.role);
                   const roleDisplayName = roleItem
                     ? roleItem.name
@@ -834,7 +847,7 @@ export default function EmployeesPage() {
 
                       {/* 4. Joined Date */}
                       <td className="py-3.5 px-3 text-slate-400">
-                        {new Date(emp.createdAt).toLocaleDateString("en-US", {
+                        {joinedDate.toLocaleDateString("en-US", {
                           month: "short",
                           day: "numeric",
                           year: "numeric",
@@ -1021,6 +1034,39 @@ export default function EmployeesPage() {
                     className="w-full px-3 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
                   />
                 </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-slate-700">
+                    Joining Date
+                  </label>
+                  <input
+                    type="date"
+                    value={formData.joiningDate}
+                    onChange={(e) => setFormData({ ...formData, joiningDate: e.target.value })}
+                    className="w-full px-3 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 shadow-2xs"
+                  />
+                </div>
+                {isFormEmployeeRole && (
+                  <div className="space-y-1">
+                    <label className="block text-xs font-medium text-slate-700">
+                      Allowed Public IP <span className="text-rose-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      inputMode="decimal"
+                      placeholder="e.g. 203.0.113.10"
+                      value={formData.allowedLoginIp}
+                      onChange={(e) => setFormData({ ...formData, allowedLoginIp: e.target.value })}
+                      className="w-full px-3 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
+                    />
+                    <p className="text-[10px] text-slate-500">
+                      Use the employee&apos;s public IP, not their local Wi-Fi address.
+                    </p>
+                  </div>
+                )}
               </div>
 
               {/* Password & Confirm Password */}
@@ -1262,6 +1308,39 @@ export default function EmployeesPage() {
                     className="w-full px-3 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
                   />
                 </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-slate-700">
+                    Joining Date
+                  </label>
+                  <input
+                    type="date"
+                    value={formData.joiningDate}
+                    onChange={(e) => setFormData({ ...formData, joiningDate: e.target.value })}
+                    className="w-full px-3 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 shadow-2xs"
+                  />
+                </div>
+                {isFormEmployeeRole && (
+                  <div className="space-y-1">
+                    <label className="block text-xs font-medium text-slate-700">
+                      Allowed Public IP <span className="text-rose-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      inputMode="decimal"
+                      placeholder="e.g. 203.0.113.10"
+                      value={formData.allowedLoginIp}
+                      onChange={(e) => setFormData({ ...formData, allowedLoginIp: e.target.value })}
+                      className="w-full px-3 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
+                    />
+                    <p className="text-[10px] text-slate-500">
+                      Use the employee&apos;s public IP, not their local Wi-Fi address.
+                    </p>
+                  </div>
+                )}
               </div>
 
               {/* Password & Confirm Password (Optional on edit) */}

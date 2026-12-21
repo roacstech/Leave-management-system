@@ -1,0 +1,1 @@
+ALTER TABLE `User` ADD COLUMN `allowedLoginIp` VARCHAR(45) NULL;
