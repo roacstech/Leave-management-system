@@ -3,12 +3,12 @@
 import React, { useState, useEffect } from "react";
 import { Cloud, CloudRain, Sun, CloudLightning, Snowflake, CloudFog, Loader2, MapPin } from "lucide-react";
 
-// Fallback to Embassy of India premise location: Washington, D.C.
-const DEFAULT_LAT = 38.8951;
-const DEFAULT_LON = -77.0364;
-const DEFAULT_CITY = "Washington, D.C.";
+// Fallback to ROACS office location: Kovilpalayam, Coimbatore
+const DEFAULT_LAT = 11.1583;
+const DEFAULT_LON = 77.0439;
+const DEFAULT_CITY = "Kovilpalayam, Coimbatore";
 
-export default function WeatherWidget() {
+export default function WeatherWidget({ dark = false }: { dark?: boolean } = {}) {
   const [weather, setWeather] = useState<{ temp: number; code: number; city: string } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -24,7 +24,7 @@ export default function WeatherWidget() {
         if (!weatherRes.ok) throw new Error("Weather fetch failed");
         const weatherData = await weatherRes.json();
 
-        let city = cityName || "Washington, D.C.";
+        let city = cityName || DEFAULT_CITY;
         if (!cityName) {
           try {
             const geoRes = await fetch(
@@ -79,7 +79,13 @@ export default function WeatherWidget() {
 
   if (loading) {
     return (
-      <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-500 font-medium animate-pulse">
+      <div
+        className={`hidden md:flex items-center gap-2 px-3 py-1.5 rounded-md border text-xs font-medium animate-pulse ${
+          dark
+            ? "bg-slate-800 border-slate-700 text-slate-400"
+            : "bg-slate-50 border-slate-200 text-slate-500"
+        }`}
+      >
         <Loader2 className="w-3.5 h-3.5 animate-spin" />
         <span>Loading weather...</span>
       </div>
@@ -101,13 +107,19 @@ export default function WeatherWidget() {
   };
 
   return (
-    <div className="hidden md:flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium hover:bg-slate-100 transition-colors cursor-default">
-      <div className="flex items-center gap-1.5 text-slate-700">
-        <MapPin className="w-3 h-3 text-slate-400" />
+    <div
+      className={`hidden md:flex items-center gap-2.5 px-3 py-1.5 rounded-md border text-xs font-normal transition-colors cursor-default ${
+        dark
+          ? "bg-slate-800/90 border-slate-700 text-slate-200 hover:bg-slate-800"
+          : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+      }`}
+    >
+      <div className={`flex items-center gap-1.5 ${dark ? "text-slate-200" : "text-slate-700"}`}>
+        <MapPin className={`w-3 h-3 ${dark ? "text-slate-400" : "text-slate-400"}`} />
         <span>{weather.city}</span>
       </div>
-      <div className="w-px h-3 bg-slate-300" />
-      <div className="flex items-center gap-1.5 text-slate-700" title="Current Temperature">
+      <div className={`w-px h-3 ${dark ? "bg-slate-700" : "bg-slate-300"}`} />
+      <div className={`flex items-center gap-1.5 ${dark ? "text-slate-200" : "text-slate-700"}`} title="Current Temperature">
         {getWeatherIcon(weather.code)}
         <span>{weather.temp}°C</span>
       </div>

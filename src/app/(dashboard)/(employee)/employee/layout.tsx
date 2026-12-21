@@ -10,6 +10,7 @@ import {
   LogOut,
   Settings,
 } from "lucide-react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { SettingsProvider } from "@/contexts/SettingsContext";
@@ -47,12 +48,12 @@ function EmployeeHeader({
   };
 
   return (
-    <header className="sticky top-0 z-30 h-14 shrink-0 bg-white border-b border-slate-200 px-3 sm:px-4 flex items-center justify-between">
+    <header className="sticky top-0 z-30 h-[64px] shrink-0 bg-white border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between">
       <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={onOpenMobile}
-          className="p-1.5 -ml-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-50 lg:hidden transition-colors cursor-pointer"
+          className="p-1.5 -ml-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-black/5 lg:hidden transition-colors cursor-pointer"
           aria-label="Open sidebar"
         >
           <Menu className="w-5 h-5" />
@@ -64,22 +65,22 @@ function EmployeeHeader({
         <WeatherWidget />
         <NotificationDropdown />
 
-        <div className="h-4 w-px bg-slate-200 hidden sm:block mx-1" />
+        <div className="h-4 w-px bg-slate-300 hidden sm:block mx-1" />
 
         <div className="relative">
           <button
             onClick={() => setProfileMenuOpen(!profileMenuOpen)}
-            className="flex items-center gap-2.5 pl-1.5 pr-1 py-1 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer text-left"
+            className="flex items-center gap-2.5 pl-1.5 pr-2 py-1 rounded-md hover:bg-black/5 transition-colors cursor-pointer text-left"
           >
-            <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-xs shadow-xs uppercase">
+            <div className="w-8 h-8 rounded-md bg-blue-600 flex items-center justify-center text-white font-medium text-xs shadow-xs uppercase">
               {userInitials}
             </div>
 
             <div className="hidden sm:block text-left">
-              <div className="text-xs font-bold text-slate-900 leading-tight uppercase">
+              <div className="text-xs font-medium text-slate-900 leading-tight uppercase">
                 {userName}
               </div>
-              <div className="text-[10px] text-slate-500 font-medium leading-none mt-0.5">
+              <div className="text-[10px] text-slate-500 font-normal leading-none mt-0.5">
                 {userRole}
               </div>
             </div>
@@ -127,10 +128,12 @@ export default function EmployeeLayout({
   children: React.ReactNode;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+  const isDashboard = pathname === "/employee/dashboard";
 
   return (
     <SettingsProvider>
-      <div className="min-h-screen bg-slate-50 text-slate-900 flex font-sans">
+      <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-slate-50 text-slate-900 flex font-sans">
         {/* Employee Sidebar */}
         <EmployeeSidebar
           mobileOpen={mobileOpen}
@@ -138,13 +141,19 @@ export default function EmployeeLayout({
         />
 
         {/* Main Content Area */}
-        <div className="flex-1 flex flex-col min-w-0">
+        <div className="flex-1 flex flex-col min-w-0 lg:h-full lg:overflow-hidden">
           <EmployeeHeader
             onOpenMobile={() => setMobileOpen(true)}
           />
 
           {/* Main Body */}
-          <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto min-h-[calc(100vh-3.5rem)] min-w-0">
+          <main
+            className={`flex-1 w-full min-h-0 min-w-0 ${
+              isDashboard
+                ? "lg:overflow-hidden p-0"
+                : "p-4 sm:p-6 lg:p-8 lg:overflow-y-auto"
+            }`}
+          >
             {children}
           </main>
         </div>

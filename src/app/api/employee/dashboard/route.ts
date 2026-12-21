@@ -142,13 +142,36 @@ export async function GET() {
       });
     }
 
-    // 3. Fetch Team Leader if assigned to a team
+    // 3. Fetch assigned Reporting Manager first, otherwise fall back to Team Leader
     let teamLead = null;
-    if (employee.teamId) {
+    if (employee.reportingToId) {
+      teamLead = await prisma.user.findUnique({
+        where: { id: employee.reportingToId },
+        select: {
+          id: true,
+          name: true,
+          email: true,
+        },
+      });
+    }
+    if (!teamLead && employee.teamId) {
       teamLead = await prisma.user.findFirst({
         where: {
           teamId: employee.teamId,
           role: "TL",
+          isActive: true,
+        },
+        select: {
+          id: true,
+          name: true,
+          email: true,
+        },
+      });
+    }
+    if (!teamLead) {
+      teamLead = await prisma.user.findFirst({
+        where: {
+          role: "ADMIN",
           isActive: true,
         },
         select: {

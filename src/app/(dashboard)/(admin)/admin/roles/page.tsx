@@ -302,7 +302,7 @@ export default function RolesManagementPage() {
       {/* Toast Notification */}
       {toastMessage && (
         <div
-          className={`fixed bottom-5 right-5 z-[9999] flex items-center gap-2.5 px-4 py-2.5 rounded-xl shadow-2xl border text-xs font-medium animate-in fade-in slide-in-from-bottom-3 ${
+          className={`fixed bottom-5 right-5 z-[9999] flex items-center gap-2.5 px-4 py-2.5 rounded-md shadow-2xl border text-xs font-medium animate-in fade-in slide-in-from-bottom-3 ${
             toastMessage.type === "success"
               ? "bg-slate-900 text-white border-slate-800"
               : "bg-rose-900 text-white border-rose-800"
@@ -324,10 +324,10 @@ export default function RolesManagementPage() {
       )}
 
       {/* UNIFIED HEADER & FILTER BOX */}
-      <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-white p-5 rounded-md border border-slate-200 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         {/* Left Section: Title & Description */}
         <div>
-          <h1 className="text-xl font-bold text-slate-900 tracking-tight">
+          <h1 className="text-xl font-medium text-slate-900 tracking-tight">
             Roles Management
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -338,10 +338,10 @@ export default function RolesManagementPage() {
         {/* Right Section: Filter Tabs & Create Button */}
         <div className="flex flex-wrap items-center gap-3">
           {/* Status Filter Tabs */}
-          <div className="flex items-center gap-1 p-1 bg-slate-100 border border-slate-200 rounded-xl text-xs font-medium">
+          <div className="flex items-center gap-1 p-1 bg-slate-100 border border-slate-200 rounded-md text-xs font-medium">
             <button
               onClick={() => handleStatusFilterChange("ALL")}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-semibold ${
+              className={`px-3 py-1.5 rounded-md transition-all cursor-pointer font-medium ${
                 filterStatus === "ALL"
                   ? "bg-indigo-600 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
@@ -351,7 +351,7 @@ export default function RolesManagementPage() {
             </button>
             <button
               onClick={() => handleStatusFilterChange("ACTIVE")}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-semibold ${
+              className={`px-3 py-1.5 rounded-md transition-all cursor-pointer font-medium ${
                 filterStatus === "ACTIVE"
                   ? "bg-indigo-600 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
@@ -361,7 +361,7 @@ export default function RolesManagementPage() {
             </button>
             <button
               onClick={() => handleStatusFilterChange("INACTIVE")}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-semibold ${
+              className={`px-3 py-1.5 rounded-md transition-all cursor-pointer font-medium ${
                 filterStatus === "INACTIVE"
                   ? "bg-indigo-600 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
@@ -376,7 +376,7 @@ export default function RolesManagementPage() {
               resetForm();
               setCreateModalOpen(true);
             }}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition-all active:scale-95 shrink-0 cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium shadow-xs transition-all active:scale-95 shrink-0 cursor-pointer"
           >
             <ShieldPlus className="w-4 h-4" />
             <span>Create New Role</span>
@@ -385,11 +385,11 @@ export default function RolesManagementPage() {
       </div>
 
       {/* ROLES TABLE UI: Same Table UI layout as Employee Management */}
-      <div className="rounded-xl bg-white border border-slate-200 overflow-hidden shadow-xs">
+      <div className="rounded-md bg-white border border-slate-200 overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-slate-200 bg-slate-50/70 text-[11px] font-medium uppercase tracking-wider text-slate-500">
                 <th className="py-3 px-4">Role Name</th>
                 <th className="py-3 px-3">Code</th>
                 <th className="py-3 px-3">Description</th>
@@ -422,11 +422,11 @@ export default function RolesManagementPage() {
                       {/* 1. Role Name */}
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700 font-bold text-xs shrink-0">
+                          <div className="w-7 h-7 rounded-md bg-slate-100 flex items-center justify-center text-slate-700 font-medium text-xs shrink-0">
                             <Shield className="w-3.5 h-3.5" />
                           </div>
                           <div>
-                            <div className="font-semibold text-slate-900 flex items-center gap-1.5">
+                            <div className="font-medium text-slate-900 flex items-center gap-1.5">
                               <span>{r.name}</span>
                               {r.isSystem && (
                                 <span className="text-[10px] font-medium px-1.5 py-0.2 rounded bg-slate-100 text-slate-500 border border-slate-200">
@@ -440,7 +440,7 @@ export default function RolesManagementPage() {
 
                       {/* 2. Code */}
                       <td className="py-3 px-3">
-                        <span className="inline-block px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px] font-semibold border border-slate-200">
+                        <span className="inline-block px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px] font-medium border border-slate-200">
                           {r.code}
                         </span>
                       </td>
@@ -564,7 +564,7 @@ export default function RolesManagementPage() {
                   key={pageNum}
                   onClick={() => setCurrentPage(pageNum)}
                   disabled={loading}
-                  className={`w-7 h-7 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  className={`w-7 h-7 rounded-md text-xs font-medium transition-all cursor-pointer ${
                     currentPage === pageNum
                       ? "bg-indigo-600 text-white shadow-xs"
                       : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"
@@ -592,10 +592,10 @@ export default function RolesManagementPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/30 backdrop-blur-2xs animate-fadeIn">
           <form
             onSubmit={handleCreateRole}
-            className="w-full max-w-md bg-white border border-slate-200 rounded-xl p-5 shadow-lg space-y-3.5 max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-md bg-white border border-slate-200 rounded-md p-5 shadow-lg space-y-3.5 max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
-              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <h3 className="text-sm font-medium text-slate-900 flex items-center gap-2">
                 <ShieldPlus className="w-4 h-4 text-slate-800" />
                 <span>Create New Role</span>
               </h3>
@@ -623,7 +623,7 @@ export default function RolesManagementPage() {
                     const autoCode = name.toUpperCase().replace(/\s+/g, "_");
                     setFormData({ ...formData, name, code: formData.code || autoCode });
                   }}
-                  className="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400"
+                  className="w-full px-3 py-1.5 rounded-md bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400"
                 />
               </div>
 
@@ -638,7 +638,7 @@ export default function RolesManagementPage() {
                     placeholder="e.g. HR_MGR"
                     value={formData.code}
                     onChange={(e) => setFormData({ ...formData, code: e.target.value.toUpperCase() })}
-                    className="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-900 font-mono focus:outline-none focus:border-slate-400"
+                    className="w-full px-3 py-1.5 rounded-md bg-white border border-slate-200 text-xs text-slate-900 font-mono focus:outline-none focus:border-slate-400"
                   />
                 </div>
 
@@ -663,7 +663,7 @@ export default function RolesManagementPage() {
                   placeholder="Describe the responsibilities and scope of this role..."
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400"
+                  className="w-full px-3 py-1.5 rounded-md bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400"
                 />
               </div>
             </div>
@@ -672,14 +672,14 @@ export default function RolesManagementPage() {
               <button
                 type="button"
                 onClick={() => setCreateModalOpen(false)}
-                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold disabled:opacity-50 shadow-xs cursor-pointer transition-colors"
+                className="px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium disabled:opacity-50 shadow-xs cursor-pointer transition-colors"
               >
                 {submitting ? "Saving..." : "Create Role"}
               </button>
@@ -693,10 +693,10 @@ export default function RolesManagementPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/30 backdrop-blur-2xs animate-fadeIn">
           <form
             onSubmit={handleEditRole}
-            className="w-full max-w-md bg-white border border-slate-200 rounded-xl p-5 shadow-lg space-y-3.5 max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-md bg-white border border-slate-200 rounded-md p-5 shadow-lg space-y-3.5 max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
-              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <h3 className="text-sm font-medium text-slate-900 flex items-center gap-2">
                 <Edit2 className="w-4 h-4 text-slate-800" />
                 <span>Edit Role: {selectedRole.name}</span>
               </h3>
@@ -719,7 +719,7 @@ export default function RolesManagementPage() {
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400"
+                  className="w-full px-3 py-1.5 rounded-md bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400"
                 />
               </div>
 
@@ -734,7 +734,7 @@ export default function RolesManagementPage() {
                     disabled={selectedRole.isSystem}
                     value={formData.code}
                     onChange={(e) => setFormData({ ...formData, code: e.target.value.toUpperCase() })}
-                    className={`w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-mono focus:outline-none ${
+                    className={`w-full px-3 py-1.5 rounded-md border border-slate-200 text-xs font-mono focus:outline-none ${
                       selectedRole.isSystem ? "bg-slate-50 text-slate-500 cursor-not-allowed" : "bg-white text-slate-900"
                     }`}
                   />
@@ -760,7 +760,7 @@ export default function RolesManagementPage() {
                   rows={2}
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400"
+                  className="w-full px-3 py-1.5 rounded-md bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400"
                 />
               </div>
 
@@ -780,14 +780,14 @@ export default function RolesManagementPage() {
               <button
                 type="button"
                 onClick={() => setEditModalOpen(false)}
-                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold disabled:opacity-50 shadow-xs cursor-pointer transition-colors"
+                className="px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium disabled:opacity-50 shadow-xs cursor-pointer transition-colors"
               >
                 {submitting ? "Saving Changes..." : "Save Changes"}
               </button>
@@ -799,9 +799,9 @@ export default function RolesManagementPage() {
       {/* DELETE CONFIRMATION MODAL */}
       {deleteModalOpen && selectedRole && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/30 backdrop-blur-2xs animate-fadeIn">
-          <div className="w-full max-w-sm bg-white border border-slate-200 rounded-xl p-5 shadow-lg space-y-3 max-h-[90vh] overflow-y-auto">
+          <div className="w-full max-w-sm bg-white border border-slate-200 rounded-md p-5 shadow-lg space-y-3 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-              <h3 className="text-sm font-bold text-rose-600 flex items-center gap-1.5">
+              <h3 className="text-sm font-medium text-rose-600 flex items-center gap-1.5">
                 <Trash2 className="w-4 h-4" />
                 <span>Delete Role</span>
               </h3>
@@ -822,7 +822,7 @@ export default function RolesManagementPage() {
               <button
                 type="button"
                 onClick={() => setDeleteModalOpen(false)}
-                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium"
+                className="px-3 py-1.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium"
               >
                 Cancel
               </button>
@@ -830,7 +830,7 @@ export default function RolesManagementPage() {
                 type="button"
                 onClick={handleDeleteRole}
                 disabled={submitting}
-                className="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium disabled:opacity-50"
+                className="px-3.5 py-1.5 rounded-md bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium disabled:opacity-50"
               >
                 {submitting ? "Deleting..." : "Confirm Delete"}
               </button>

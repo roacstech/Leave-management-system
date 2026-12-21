@@ -255,8 +255,8 @@ model SystemSettings {
   dateFormat                 String   @default("DD/MM/YYYY")
 
   // Attendance Settings
-  officeStartTime            String   @default("09:00 AM")
-  officeEndTime              String   @default("06:00 PM")
+  officeStartTime            String   @default("10:00 AM")
+  officeEndTime              String   @default("07:00 PM")
   gracePeriodMinutes         Int      @default(10)
   halfDayHours               Float    @default(4.0)
   workingDays                String   @default("Monday,Tuesday,Wednesday,Thursday,Friday")

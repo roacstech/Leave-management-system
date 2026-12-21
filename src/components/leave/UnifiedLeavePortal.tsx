@@ -264,30 +264,24 @@ export default function UnifiedLeavePortal({
   return (
     <div className="w-full space-y-5 animate-in fade-in duration-200">
       {/* 1. Page Header */}
-      <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white p-5 rounded-lg border border-slate-200/90 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl font-bold text-slate-900 tracking-tight">{title}</h1>
-            {/* <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
-              Personal Portal
-            </span> */}
+            <h1 className="text-2xl font-medium text-slate-900 tracking-tight">{title}</h1>
           </div>
-          {/* <p className="text-xs text-slate-500 mt-0.5">
-            View real-time leave balances, track request approvals, and submit new leave applications.
-          </p> */}
         </div>
 
         {/* Primary Actions */}
         <div className="flex items-center gap-3 self-start sm:self-auto flex-wrap">
           {/* Quick Status Filter Tabs */}
-          <div className="flex items-center gap-1.5 bg-slate-50 p-1 rounded-xl border border-slate-200 shrink-0">
+          <div className="flex items-center gap-1 bg-slate-50 p-1 rounded-md border border-slate-200 shrink-0">
             {["ALL", "Approved", "Pending", "Rejected"].map((st) => (
               <button
                 key={st}
                 type="button"
                 onClick={() => setSelectedStatus(st)}
-                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${selectedStatus === st
-                    ? "bg-white text-slate-900 shadow-2xs font-bold"
+                className={`px-3 py-1.5 rounded-sm text-[13px] font-medium transition-all cursor-pointer ${selectedStatus === st
+                    ? "bg-white text-slate-900 shadow-xs"
                     : "text-slate-500 hover:text-slate-900"
                   }`}
               >
@@ -298,7 +292,7 @@ export default function UnifiedLeavePortal({
           <button
             type="button"
             onClick={() => setIsApplyDrawerOpen(true)}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium shadow-xs transition-all active:scale-[0.99] cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Apply for Leave</span>
@@ -310,28 +304,27 @@ export default function UnifiedLeavePortal({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         {/* Left Column (3.5 / 12 cols): CLEAN LIST OF LEAVE TYPES (TOTAL & USED LEAVE) */}
         <div className="lg:col-span-4 xl:col-span-3">
-          <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-3 h-full flex flex-col justify-between">
+          <div className="bg-white border border-slate-200/90 rounded-lg p-5 shadow-xs space-y-3 h-full flex flex-col justify-between">
             {/* Top Content: Header, Table Header, List */}
             <div className="space-y-3">
-              {/* Clean Header without distracting badge */}
               <div className="pb-2.5 border-b border-slate-100">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                  <Briefcase className="w-3.5 h-3.5 text-indigo-600" />
+                <h3 className="text-sm font-medium uppercase tracking-wider text-slate-800 flex items-center gap-2">
+                  <Briefcase className="w-4 h-4 text-slate-400" />
                   <span>Leave Summary</span>
                 </h3>
               </div>
 
               {/* Clean List Table Header */}
-              <div className="grid grid-cols-12 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-black px-2 border-b border-slate-100">
+              <div className="grid grid-cols-12 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-slate-500 px-2 border-b border-slate-100">
                 <span className="col-span-7">Leave Type</span>
                 <span className="col-span-2 text-center">Used</span>
                 <span className="col-span-3 text-right">Total</span>
               </div>
 
               {/* Clean List of Leave Types */}
-              <div className="divide-y divide-slate-100 text-xs">
+              <div className="divide-y divide-slate-100 text-sm">
                 {balances.length === 0 ? (
-                  <div className="py-8 text-center text-xs text-slate-400">
+                  <div className="py-8 text-center text-sm text-slate-400">
                     No active leave policies found.
                   </div>
                 ) : (
@@ -344,16 +337,16 @@ export default function UnifiedLeavePortal({
                     return (
                       <div
                         key={item.name}
-                        className="grid grid-cols-12 items-center py-2.5 px-2 hover:bg-slate-50/80 rounded-lg transition-colors group"
+                        className="grid grid-cols-12 items-center py-3 px-2 hover:bg-slate-50/80 rounded-md transition-colors group"
                       >
                         {/* Leave Type Name + Bullet */}
                         <div className="col-span-7 flex items-center gap-2 min-w-0 pr-1">
                           <span className={`w-2 h-2 rounded-full shrink-0 ${theme.progressColor}`} />
                           <div className="truncate">
-                            <span className="font-semibold text-slate-900 truncate block text-xs" title={item.name}>
+                            <span className="font-medium text-slate-900 truncate block text-[13px]" title={item.name}>
                               {item.name}
                             </span>
-                            <span className="text-[10px] font-mono text-slate-400">
+                            <span className="text-xs text-slate-400 tabular-nums">
                               {remaining} {remaining === 1 ? 'Day' : 'Days'} left
                             </span>
                           </div>
@@ -362,17 +355,17 @@ export default function UnifiedLeavePortal({
                         {/* Used Leave */}
                         <div className="col-span-2 text-center">
                           <span
-                            className={`inline-block px-1.5 py-0.5 rounded text-[11px] font-semibold ${availed > 0
-                                ? "text-amber-700 bg-amber-50 font-bold"
+                            className={`inline-block px-1.5 py-0.5 rounded-sm text-xs font-medium tabular-nums ${availed > 0
+                                ? "text-amber-700 bg-amber-50"
                                 : "text-slate-400 bg-slate-50"
                               }`}
                           >
-                            {availed} {availed === 1 ? 'Day' : 'Days'}
+                            {availed}d
                           </span>
                         </div>
 
                         {/* Total Leave */}
-                        <div className="col-span-3 text-right font-bold text-slate-900 text-[11px]">
+                        <div className="col-span-3 text-right font-medium text-slate-900 text-[13px] tabular-nums">
                           {total} {total === 1 ? 'Day' : 'Days'}
                         </div>
                       </div>
@@ -381,23 +374,13 @@ export default function UnifiedLeavePortal({
                 )}
               </div>
             </div>
-
-            {/* Total Balance Summary Box */}
-            {/* {balances.length > 0 && (
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold px-1">
-                <span className="text-slate-500">Total Quota:</span>
-                <span className="text-indigo-600 font-bold">
-                  {balances.reduce((sum, b) => sum + ((b.balance || 0) + (b.availed || 0)), 0)} Days
-                </span>
-              </div>
-            )} */}
           </div>
         </div>
 
         {/* Right Column (8.5 / 12 cols): SEARCH, FILTERS & APPLICATION HISTORY TABLE */}
         <div className="lg:col-span-8 xl:col-span-9 flex flex-col justify-between space-y-4">
           {/* 3. Search & Filter Bar */}
-          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-2xs">
+          <div className="bg-white p-5 rounded-lg border border-slate-200/90 shadow-xs">
             {/* 
             <div className="flex flex-col md:flex-row items-stretch md:items-center justify-end gap-3 mb-4">
               <div className="relative flex-1 max-w-md">
@@ -416,8 +399,8 @@ export default function UnifiedLeavePortal({
             {/* Secondary Filter Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
               {/* Year */}
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+              <div className="space-y-1.5">
+                <label className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">
                   Year
                 </label>
                 <ThemedSelect
@@ -429,13 +412,13 @@ export default function UnifiedLeavePortal({
                     { value: String(currentYear - 1), label: String(currentYear - 1) },
                     { value: String(currentYear + 1), label: String(currentYear + 1) },
                   ]}
-                  size="xs"
+                  size="sm"
                 />
               </div>
 
               {/* Leave Type */}
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+              <div className="space-y-1.5">
+                <label className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">
                   Leave Type
                 </label>
                 <ThemedSelect
@@ -452,32 +435,32 @@ export default function UnifiedLeavePortal({
                         { value: "Compensatory Off", label: "Compensatory Off" },
                       ]),
                   ]}
-                  size="xs"
+                  size="sm"
                 />
               </div>
 
               {/* From Date */}
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+              <div className="space-y-1.5">
+                <label className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">
                   From Date
                 </label>
                 <DatePicker
                   value={fromDate}
                   onChange={setFromDate}
-                  size="xs"
+                  size="sm"
                   placeholder="From date"
                 />
               </div>
 
               {/* To Date (align right to prevent popup from causing horizontal scrollbar) */}
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+              <div className="space-y-1.5">
+                <label className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">
                   To Date
                 </label>
                 <DatePicker
                   value={toDate}
                   onChange={setToDate}
-                  size="xs"
+                  size="sm"
                   placeholder="To date"
                   align="right"
                 />
@@ -486,12 +469,12 @@ export default function UnifiedLeavePortal({
           </div>
 
           {/* 4. Full-Width Leave History Table */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden flex-1 flex flex-col justify-between">
+          <div className="bg-white rounded-lg border border-slate-200/90 shadow-xs overflow-hidden flex-1 flex flex-col justify-between">
             <div>
-              <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+              <div className="p-5 border-b border-slate-100 flex items-center justify-between">
                 <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
-                    Application History & Records
+                  <h3 className="text-sm font-medium uppercase tracking-wider text-slate-800">
+                    Application History &amp; Records
                   </h3>
                 </div>
                 <div className="flex items-center gap-3">
@@ -499,13 +482,13 @@ export default function UnifiedLeavePortal({
                     type="button"
                     onClick={handleDownloadExcel}
                     disabled={filteredList.length === 0}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-50 border border-slate-200 transition-all shadow-2xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-50 border border-slate-200 transition-all shadow-xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                     title="Download as CSV (Excel)"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span className="hidden sm:inline">Export CSV</span>
                   </button>
-                  <span className="text-xs font-bold text-slate-500 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200">
+                  <span className="text-xs font-medium text-slate-500 px-2.5 py-1 rounded-sm bg-slate-100 border border-slate-200 tabular-nums">
                     {filteredList.length} request{filteredList.length === 1 ? "" : "s"}
                   </span>
                 </div>
@@ -514,23 +497,23 @@ export default function UnifiedLeavePortal({
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-slate-50/70 text-slate-500 text-[11px] uppercase font-bold tracking-wider border-b border-slate-200">
-                      <th className="py-3.5 px-4 sm:px-5">Leave Type</th>
+                    <tr className="bg-slate-50/70 text-slate-500 text-xs uppercase font-medium tracking-wider border-b border-slate-200">
+                      <th className="py-3.5 px-5">Leave Type</th>
                       <th className="py-3.5 px-4">From</th>
                       <th className="py-3.5 px-4">To</th>
                       <th className="py-3.5 px-3 text-center">Status</th>
-                      <th className="py-3.5 px-4 sm:px-5 text-right">Details</th>
+                      <th className="py-3.5 px-5 text-right">Details</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 text-xs">
+                  <tbody className="divide-y divide-slate-100 text-sm">
                     {filteredList.length === 0 ? (
                       <tr>
                         <td colSpan={5} className="text-center py-24 text-slate-400">
-                          <div className="w-10 h-10 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center mx-auto mb-2 text-slate-400">
+                          <div className="w-11 h-11 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center mx-auto mb-2.5 text-slate-400">
                             <Layers className="w-5 h-5" />
                           </div>
-                          <p className="font-bold text-xs text-slate-800">No leave records found</p>
-                          <p className="text-[11px] text-slate-400 mt-0.5">
+                          <p className="font-medium text-sm text-slate-800">No leave records found</p>
+                          <p className="text-xs text-slate-400 mt-1">
                             Try adjusting your search criteria or submit a new leave application.
                           </p>
                         </td>
@@ -544,9 +527,9 @@ export default function UnifiedLeavePortal({
                             className="hover:bg-slate-50/60 transition-colors"
                           >
                             {/* Leave Type */}
-                            <td className="py-3.5 px-4 sm:px-5 font-bold text-slate-900">
+                            <td className="py-3.5 px-5 font-medium text-slate-900">
                               <div className="flex items-center gap-2.5">
-                                <div className="w-7 h-7 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0">
+                                <div className="w-8 h-8 rounded-md bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0">
                                   {theme.icon}
                                 </div>
                                 <div>
@@ -556,16 +539,16 @@ export default function UnifiedLeavePortal({
                             </td>
 
                             {/* From */}
-                            <td className="py-3.5 px-4 text-slate-700 font-medium whitespace-nowrap">
-                              <div className="flex items-center gap-1.5 text-xs">
+                            <td className="py-3.5 px-4 text-slate-700 font-normal whitespace-nowrap tabular-nums">
+                              <div className="flex items-center gap-1.5 text-[13px]">
                                 <Calendar className="w-3.5 h-3.5 text-slate-400" />
                                 <span>{item.from}</span>
                               </div>
                             </td>
 
                             {/* To */}
-                            <td className="py-3.5 px-4 text-slate-700 font-medium whitespace-nowrap">
-                              <div className="flex items-center gap-1.5 text-xs">
+                            <td className="py-3.5 px-4 text-slate-700 font-normal whitespace-nowrap tabular-nums">
+                              <div className="flex items-center gap-1.5 text-[13px]">
                                 <Calendar className="w-3.5 h-3.5 text-slate-400" />
                                 <span>{item.to}</span>
                               </div>
@@ -577,15 +560,14 @@ export default function UnifiedLeavePortal({
                             </td>
 
                             {/* Action: View Timeline */}
-                            <td className="py-3.5 px-4 sm:px-5 text-right">
+                            <td className="py-3.5 px-5 text-right">
                               <button
                                 type="button"
                                 onClick={() => setSelectedTimelineRecord(item)}
                                 title="View Approval Timeline"
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-slate-600 hover:text-indigo-600 hover:bg-indigo-50/80 border border-slate-200 hover:border-indigo-200 transition-all text-xs font-semibold cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-slate-600 hover:text-blue-600 hover:bg-blue-50/80 border border-slate-200 hover:border-blue-200 transition-all text-xs font-medium cursor-pointer"
                               >
                                 <Eye className="w-3.5 h-3.5" />
-                                {/* <span>Details</span> */}
                               </button>
                             </td>
                           </tr>
@@ -598,40 +580,40 @@ export default function UnifiedLeavePortal({
             </div>
 
             {/* Pagination Controls */}
-            <div className="px-4 py-3 border-t border-slate-100 flex items-center justify-between bg-slate-50/50">
-              <span className="text-xs text-slate-500 font-medium">
-                  Showing {(currentPage - 1) * itemsPerPage + 1} to {Math.min(currentPage * itemsPerPage, filteredList.length)} of {filteredList.length} requests
-                </span>
-                <div className="flex items-center gap-1">
-                  <button
-                    type="button"
-                    onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
-                    disabled={currentPage === 1}
-                    className="p-1 rounded text-slate-400 hover:bg-slate-200 hover:text-slate-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <div className="flex items-center gap-1 px-2">
-                    {Array.from({ length: totalPages }).map((_, i) => (
-                      <button
-                        key={i}
-                        type="button"
-                        onClick={() => setCurrentPage(i + 1)}
-                        className={`w-6 h-6 rounded flex items-center justify-center text-[11px] font-bold transition-colors ${
-                          currentPage === i + 1
-                            ? "bg-indigo-600 text-white shadow-xs"
-                            : "text-slate-600 hover:bg-slate-200"
-                        }`}
-                      >
-                        {i + 1}
-                      </button>
-                    ))}
-                  </div>
+            <div className="px-5 py-3.5 border-t border-slate-100 flex items-center justify-between bg-slate-50/50">
+              <span className="text-[13px] text-slate-500 font-normal tabular-nums">
+                Showing {(currentPage - 1) * itemsPerPage + 1} to {Math.min(currentPage * itemsPerPage, filteredList.length)} of {filteredList.length} requests
+              </span>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                  disabled={currentPage === 1}
+                  className="p-1.5 rounded-md text-slate-400 hover:bg-slate-200 hover:text-slate-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <div className="flex items-center gap-1 px-2">
+                  {Array.from({ length: totalPages }).map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => setCurrentPage(i + 1)}
+                      className={`w-7 h-7 rounded-md flex items-center justify-center text-xs font-medium transition-colors ${
+                        currentPage === i + 1
+                          ? "bg-blue-600 text-white shadow-xs"
+                          : "text-slate-600 hover:bg-slate-200"
+                      }`}
+                    >
+                      {i + 1}
+                    </button>
+                  ))}
+                </div>
                 <button
                   type="button"
                   onClick={() => setCurrentPage(prev => Math.min(prev + 1, Math.max(1, totalPages)))}
                   disabled={currentPage === Math.max(1, totalPages)}
-                  className="p-1 rounded text-slate-400 hover:bg-slate-200 hover:text-slate-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  className="p-1.5 rounded-md text-slate-400 hover:bg-slate-200 hover:text-slate-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>

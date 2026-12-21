@@ -35,6 +35,7 @@ import {
 } from "lucide-react";
 import ApplyLeaveDrawer, { LeaveTypeOption } from "@/components/leave/ApplyLeaveDrawer";
 import LeaveTimelineModal from "@/components/leave/LeaveTimelineModal";
+import DashboardPunchCard from "@/components/employee/DashboardPunchCard";
 
 interface LeaveBalance {
   id: number;
@@ -320,446 +321,525 @@ export default function EmployeeDashboardPage() {
     });
   }
 
+  const [activeTab, setActiveTab] = useState<"overview" | "leave" | "shift" | "calendar" | "holidays">("overview");
   const nextHoliday = upcomingHolidays[0] || null;
+  const [greeting, setGreeting] = useState("Hello");
+  const [todayLabel, setTodayLabel] = useState("");
+
+  useEffect(() => {
+    const now = new Date();
+    const hour = now.getHours();
+    if (hour >= 5 && hour < 12) setGreeting("Good morning");
+    else if (hour >= 12 && hour < 17) setGreeting("Good afternoon");
+    else if (hour >= 17 && hour < 21) setGreeting("Good evening");
+    else setGreeting("Good night");
+
+    setTodayLabel(
+      now.toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+      })
+    );
+  }, []);
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-300 pb-16">
-      {/* 1. HERO PROFILE & WELCOME CARD */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 sm:p-6">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          {/* Employee Avatar & Basic Info */}
-          <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-black text-xl shadow-xs shrink-0">
-              {employee?.name ? employee.name.substring(0, 2).toUpperCase() : "EM"}
-            </div>
+    <div className="animate-in fade-in duration-300 pb-16 lg:pb-0 lg:h-full lg:flex lg:flex-col lg:overflow-hidden">
+      {/* 1. FULL-WIDTH LEAVES BANNER (Flush top, left & right) */}
+      <div
+        className="w-full h-36 sm:h-40 shrink-0 bg-cover bg-center relative"
+        style={{ backgroundImage: 'url("/dashboard-banner.jpg")' }}
+      >
+        <div className="absolute inset-0 bg-slate-900/15" />
+      </div>
 
-            <div className="space-y-1">
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <h1 className="text-xl font-bold text-slate-900 tracking-tight">
-                  Welcome back, {employee?.name || "Employee"}
-                </h1>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
-                  EMP-{String(employee?.id || 1).padStart(4, "0")}
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  Active Staff
-                </span>
-              </div>
+      {/* 2. OVERLAPPING PROFILE CARD + FLOATING TAB BAR */}
+      <div className="relative z-10 -mt-14 px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row gap-5 items-stretch lg:flex-1 lg:min-h-0">
+        {/* LEFT COLUMN: Profile Avatar + Punch In/Out Timer Card (Fixed on desktop) */}
+        <div className="w-full lg:w-[290px] xl:w-[310px] shrink-0 self-start">
+          <DashboardPunchCard
+            employeeId={employee?.id}
+            employeeName={employee?.name}
+            hideBanner
+          />
+        </div>
 
-              <p className="text-xs text-slate-500 flex flex-wrap items-center gap-2">
-                <span>Department: <strong className="text-slate-700 font-semibold">{employee?.teamName || "Human Resources"}</strong></span>
-                <span>&bull;</span>
-                <span>Reporting Officer: <strong className="text-slate-700 font-semibold">{employee?.teamLead?.name || "Manager"}</strong></span>
-              </p>
-            </div>
-          </div>
-
-          {/* Action Buttons */}
-          <div className="flex items-center gap-2.5 self-start lg:self-auto shrink-0">
-            {/* <button
-              type="button"
-              onClick={() => {
-                fetchDashboardData();
-                fetchCalendarData(calMonth, calYear);
-              }}
-              title="Refresh Dashboard"
-              className="p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 shadow-2xs transition-all cursor-pointer"
-            >
-              <RotateCcw className={`w-4 h-4 ${loading ? "animate-spin text-indigo-600" : ""}`} />
-            </button> */}
-
-            {/* <Link
-              href="/employee/my-leaves"
-              className="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs transition-all cursor-pointer"
-            >
-              My Leave Portal
-            </Link>
+        {/* RIGHT COLUMN: Fixed Floating Tab Bar + Independently Scrollable Content */}
+        <div className="flex-1 min-w-0 flex flex-col lg:mt-6 lg:min-h-0 lg:overflow-hidden">
+          {/* Floating Horizontal White Tab Bar */}
+          <div className="bg-white rounded-lg border border-slate-200/90 shadow-xs px-4 flex items-center justify-between gap-4 overflow-x-auto shrink-0 mb-5">
+            <nav className="flex items-center gap-1 sm:gap-2 min-w-max">
+              {(
+                [
+                  { id: "overview", label: "Overview" },
+                  { id: "leave", label: "Leave" },
+                  { id: "shift", label: "Shift" },
+                  { id: "calendar", label: "Calendar" },
+                  { id: "holidays", label: "Holidays" },
+                ] as const
+              ).map((tab) => {
+                const active = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`px-3 py-4 text-sm font-medium border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
+                      active
+                        ? "border-blue-600 text-slate-900"
+                        : "border-transparent text-slate-500 hover:text-slate-900"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </nav>
 
             <button
               type="button"
               onClick={() => setIsApplyDrawerOpen(true)}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer"
+              className="hidden sm:inline-flex shrink-0 items-center gap-1.5 px-3.5 py-2 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium shadow-xs transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" />
-              <span>Apply for Leave</span>
-            </button> */}
+              <span>Apply Leave</span>
+            </button>
           </div>
-        </div>
-      </div>
 
-      {/* 2. KEY METRIC STRIP (4 Clean Modern Cards) */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
-        {/* Total Available Quota */}
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-1">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Available Quota</div>
-          <div className="text-2xl font-black text-slate-900">
-            {loading ? "--" : `${summary.remainingDays} Days`}
-          </div>
-          <div className="text-[11px] text-slate-400">Total Leave</div>
-        </div>
-
-        {/* Total Leaves Used */}
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-1">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Leaves Taken (2026)</div>
-          <div className="text-2xl font-black text-slate-900">
-            {loading ? "--" : `${summary.usedDays} Days`}
-          </div>
-          <div className="text-[11px] text-slate-400">Approved fiscal leaves</div>
-        </div>
-
-        {/* In Review Approvals */}
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-1">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">In Review</div>
-          <div className="text-2xl font-black text-slate-900">
-            {loading ? "--" : `${summary.pendingCount} Pending`}
-          </div>
-          <div className="text-[11px] text-slate-400">Awaiting Manager / HR review</div>
-        </div>
-
-        {/* Upcoming Public Holiday */}
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-1">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Next Public Holiday</div>
-          <div className="text-sm font-bold text-slate-900 truncate">
-            {nextHoliday ? (nextHoliday.title || nextHoliday.name) : "No upcoming holidays"}
-          </div>
-          <div className="text-[11px] text-slate-500 font-semibold flex items-center gap-1">
-            <Sparkles className="w-3 h-3 text-slate-400 shrink-0" />
-            <span>
-              {nextHoliday
-                ? new Date(nextHoliday.fromDate || nextHoliday.date || "").toLocaleDateString("en-US", { month: "short", day: "numeric", weekday: "short" })
-                : "Embassy open"}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* 3. MAIN WORKSPACE CONTENT: 2 COLUMNS (7 / 5) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* LEFT COLUMN (7 / 12 COLS): Recent Applications & Workstation (Swapped Order) */}
-        <div className="lg:col-span-7 space-y-5">
-          {/* Section A: Recent Application Status & Timeline */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-              <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-indigo-600" />
-                <h3 className="text-sm font-bold text-slate-900">My Recent Applications</h3>
+          {/* Scrollable Right Content Panel */}
+          <div className="space-y-5 lg:flex-1 lg:min-h-0 lg:overflow-y-auto lg:pr-1 lg:pb-8 [scrollbar-width:thin]">
+          {/* Greeting & Date Strip (shown on Overview) */}
+          {activeTab === "overview" && (
+            <div className="bg-white rounded-lg border border-slate-200/90 shadow-xs px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1 min-w-0">
+                {todayLabel && (
+                  <p className="text-sm font-normal text-slate-500">{todayLabel}</p>
+                )}
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <h1 className="text-2xl font-medium text-slate-900 tracking-tight">
+                    {greeting}, {employee?.name || "Employee"}
+                  </h1>
+                  <span className="px-2 py-0.5 rounded-sm text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200/80 tabular-nums">
+                    EMP-{String(employee?.id || 1).padStart(4, "0")}
+                  </span>
+                  <span className="px-2 py-0.5 rounded-sm text-[11px] font-medium bg-emerald-50/70 text-emerald-700 border border-emerald-200/70 inline-flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                    Active
+                  </span>
+                </div>
+                <p className="text-sm text-slate-500 flex flex-wrap items-center gap-2">
+                  <span>Department: <span className="text-slate-700 font-medium">{employee?.teamName || "General"}</span></span>
+                  <span className="text-slate-300">&bull;</span>
+                  <span>Reporting Officer: <span className="text-slate-700 font-medium">{employee?.teamLead?.name || "Admin"}</span></span>
+                </p>
               </div>
-              <Link
-                href="/employee/my-leaves"
-                className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 flex items-center gap-1 cursor-pointer"
+              <button
+                type="button"
+                onClick={() => setIsApplyDrawerOpen(true)}
+                className="sm:hidden shrink-0 self-start inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium shadow-xs cursor-pointer"
               >
-                <span>Full History &amp; Records</span>
-                <ChevronRight className="w-3.5 h-3.5" />
-              </Link>
+                <Plus className="w-4 h-4" />
+                <span>Apply Leave</span>
+              </button>
             </div>
+          )}
 
-            {recentRequests.length === 0 ? (
-              <div className="py-8 text-center text-slate-400 text-xs">
-                No leave applications submitted recently.
-              </div>
-            ) : (
-              <div className="space-y-2.5">
-                {recentRequests.slice(0, 5).map((req) => {
-                  const days = getDaysCount(req.startDate, req.endDate);
-                  const isApproved = req.status === "APPROVED";
-                  const isRejected = req.status === "REJECTED";
-
-                  return (
-                    <div
-                      key={req.id}
-                      className="p-3.5 rounded-xl border border-slate-100 bg-slate-50/40 hover:bg-slate-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
-                    >
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2">
-                          <span className="font-bold text-slate-900">{req.leaveType.name}</span>
-                          <span className="text-[10px] text-slate-400 font-mono">
-                            ({days} {days === 1 ? "Day" : "Days"})
-                          </span>
-                        </div>
-                        <div className="text-[11px] text-slate-500">
-                          {formatDate(req.startDate)} &rarr; {formatDate(req.endDate)}
-                          {req.reason && <span className="italic ml-2">&quot;{req.reason}&quot;</span>}
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2 self-start sm:self-auto">
-                        <span
-                          className={`px-2.5 py-1 rounded-full text-[10px] font-bold border ${
-                            isApproved
-                              ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                              : isRejected
-                              ? "bg-rose-50 text-rose-700 border-rose-200"
-                              : "bg-amber-50 text-amber-700 border-amber-200"
-                          }`}
-                        >
-                          {isApproved ? "Approved" : isRejected ? "Rejected" : "In Review"}
-                        </span>
-
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setTimelineRecord({
-                              id: req.id,
-                              leaveTypeName: req.leaveType.name,
-                              startDate: formatDate(req.startDate),
-                              endDate: formatDate(req.endDate),
-                              days,
-                              status: isApproved ? "Approved" : isRejected ? "Rejected" : "In Review",
-                              reason: req.reason || undefined,
-                            })
-                          }
-                          className="px-2.5 py-1 text-[11px] font-semibold text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors cursor-pointer"
-                        >
-                          Timeline
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          {/* Section B: Employment & Workstation Details */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-              <div className="flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-indigo-600" />
-                <h3 className="text-sm font-bold text-slate-900">Workstation &amp; Shift Schedule</h3>
-              </div>
-              <span className="text-[10px] font-bold bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full border border-indigo-200">
-                Embassy Standard
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                  Working Hours &amp; Shift
-                </span>
-                <span className="font-bold text-slate-900">
-                  09:00 AM &ndash; 05:30 PM (Mon&ndash;Fri)
-                </span>
-                <p className="text-[10px] text-slate-400">8.5 Hours standard duty</p>
+          {/* KPI Strip (shown on Overview & Leave) */}
+          {(activeTab === "overview" || activeTab === "leave") && (
+            <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
+              {/* Total Available Quota */}
+              <div className="bg-white px-5 py-4 rounded-lg border border-slate-200/90 shadow-xs flex flex-col justify-center">
+                <div className="text-xs font-normal text-slate-500 flex items-center justify-between">
+                  <span>Available Quota</span>
+                  <CalendarCheck className="w-4 h-4 text-slate-400" />
+                </div>
+                <div className="mt-2 text-3xl font-medium text-slate-900 tabular-nums">
+                  {loading ? "--" : `${summary.remainingDays}`}
+                  <span className="ml-1.5 text-sm font-normal text-slate-400">days</span>
+                </div>
+                <div className="mt-1 text-xs text-slate-400">Remaining leave balance</div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                  Reporting Officer / TL
-                </span>
-                <span className="font-bold text-slate-900">
-                  {employee?.teamLead?.name || "Team Lead"}
-                </span>
-                <p className="text-[10px] text-slate-400 truncate">{employee?.teamLead?.email || "manager@embassy.gov"}</p>
+              {/* Total Leaves Used */}
+              <div className="bg-white px-5 py-4 rounded-lg border border-slate-200/90 shadow-xs flex flex-col justify-center">
+                <div className="text-xs font-normal text-slate-500 flex items-center justify-between">
+                  <span>Leaves Taken (2026)</span>
+                  <CalendarDays className="w-4 h-4 text-slate-400" />
+                </div>
+                <div className="mt-2 text-3xl font-medium text-slate-900 tabular-nums">
+                  {loading ? "--" : `${summary.usedDays}`}
+                  <span className="ml-1.5 text-sm font-normal text-slate-400">days</span>
+                </div>
+                <div className="mt-1 text-xs text-slate-400">Approved this year</div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                  Official Email
-                </span>
-                <span className="font-bold text-slate-900 font-mono truncate block">
-                  {employee?.email || "employee@embassy.gov"}
-                </span>
-                <p className="text-[10px] text-slate-400">Primary Account Address</p>
+              {/* In Review Approvals */}
+              <div className="bg-white px-5 py-4 rounded-lg border border-slate-200/90 shadow-xs flex flex-col justify-center">
+                <div className="text-xs font-normal text-slate-500 flex items-center justify-between">
+                  <span>Pending Requests</span>
+                  <Clock3 className="w-4 h-4 text-slate-400" />
+                </div>
+                <div className="mt-2 text-3xl font-medium text-slate-900 tabular-nums">
+                  {loading ? "--" : `${summary.pendingCount}`}
+                  <span className="ml-1.5 text-sm font-normal text-slate-400">in review</span>
+                </div>
+                <div className="mt-1 text-xs text-slate-400">Awaiting approval</div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                  Work Location
-                </span>
-                <span className="font-bold text-slate-900">
-                  Embassy Building &bull; Section {employee?.teamName || "General"}
-                </span>
-                <p className="text-[10px] text-slate-400">Diplomatic Mission Premise</p>
+              {/* Upcoming Public Holiday */}
+              <div className="bg-white px-5 py-4 rounded-lg border border-slate-200/90 shadow-xs flex flex-col justify-center">
+                <div className="text-xs font-normal text-slate-500 flex items-center justify-between">
+                  <span>Next Public Holiday</span>
+                  <Calendar className="w-4 h-4 text-slate-400" />
+                </div>
+                <div className="mt-2 text-base font-medium text-slate-900 truncate">
+                  {nextHoliday ? (nextHoliday.title || nextHoliday.name) : "No upcoming holidays"}
+                </div>
+                <div className="mt-1 text-xs text-slate-400 tabular-nums">
+                  {nextHoliday
+                    ? new Date(nextHoliday.fromDate || nextHoliday.date || "").toLocaleDateString("en-US", { month: "short", day: "numeric", weekday: "short" })
+                    : "Office open"}
+                </div>
               </div>
             </div>
-          </div>
-        </div>
+          )}
 
-        {/* RIGHT COLUMN (5 / 12 COLS): Calendar & Upcoming Holidays */}
-        <div className="lg:col-span-5 space-y-5">
-          {/* Embedded Mini Calendar */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-5 space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-800">
-                {MONTH_NAMES[calMonth - 1]} {calYear}
-              </span>
-
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={prevMonth}
-                  className="p-1 rounded-lg hover:bg-slate-100 text-slate-600 transition-colors cursor-pointer"
-                  title="Previous Month"
+          {/* Recent Leave Requests (Overview & Leave) */}
+          {(activeTab === "overview" || activeTab === "leave") && (
+            <div className="bg-white rounded-lg border border-slate-200/90 shadow-xs p-5 space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div className="flex items-center gap-2">
+                  <FileText className="w-4 h-4 text-slate-400" />
+                  <h3 className="text-base font-medium text-slate-900">Recent Leave Requests</h3>
+                </div>
+                <Link
+                  href="/employee/my-leaves"
+                  className="text-sm font-medium text-blue-600 hover:text-blue-700 flex items-center gap-0.5 cursor-pointer"
                 >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={goToToday}
-                  className="px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
-                >
-                  Today
-                </button>
-                <button
-                  type="button"
-                  onClick={nextMonth}
-                  className="p-1 rounded-lg hover:bg-slate-100 text-slate-600 transition-colors cursor-pointer"
-                  title="Next Month"
-                >
+                  <span>View all</span>
                   <ChevronRight className="w-4 h-4" />
-                </button>
+                </Link>
               </div>
-            </div>
 
-            <div className="grid grid-cols-7 text-center text-[10px] font-bold uppercase text-slate-400">
-              {WEEK_DAYS.map((d) => (
-                <div key={d} className="py-1">{d.charAt(0)}</div>
-              ))}
-            </div>
+              {recentRequests.length === 0 ? (
+                <div className="py-10 text-center text-slate-400 text-sm">
+                  No leave applications submitted recently.
+                </div>
+              ) : (
+                <div className="divide-y divide-slate-100">
+                  {recentRequests.slice(0, 5).map((req) => {
+                    const days = getDaysCount(req.startDate, req.endDate);
+                    const isApproved = req.status === "APPROVED";
+                    const isRejected = req.status === "REJECTED";
 
-            <div className="grid grid-cols-7 gap-1">
-              {daysCells.map((cell, idx) => {
-                const isSelected =
-                  selectedCalDate &&
-                  selectedCalDate.getFullYear() === cell.dateObj.getFullYear() &&
-                  selectedCalDate.getMonth() === cell.dateObj.getMonth() &&
-                  selectedCalDate.getDate() === cell.dateObj.getDate();
-
-                const hasHoliday = Boolean(cell.holiday);
-                const hasLeave = cell.leaves.length > 0;
-
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => {
-                      if (cell.isCurrentMonth) {
-                        setSelectedCalDate(isSelected ? null : cell.dateObj);
-                        if (hasHoliday || hasLeave) {
-                          setSelectedDayModal({
-                            date: cell.dateObj,
-                            leaves: cell.leaves,
-                            holiday: cell.holiday,
-                          });
-                        }
-                      }
-                    }}
-                    disabled={!cell.isCurrentMonth}
-                    className={`h-8 rounded-xl flex flex-col items-center justify-center relative transition-all text-xs font-semibold cursor-pointer ${
-                      isSelected
-                        ? "bg-indigo-600 text-white shadow-xs font-bold scale-105"
-                        : cell.isToday
-                        ? "border border-indigo-600 text-indigo-700 bg-indigo-50/50 font-bold"
-                        : !cell.isCurrentMonth
-                        ? "text-slate-300 opacity-40 cursor-not-allowed"
-                        : cell.isWeekend
-                        ? "text-slate-400 hover:bg-slate-100"
-                        : "text-slate-800 hover:bg-slate-100"
-                    }`}
-                  >
-                    <span>{cell.dayNum}</span>
-
-                    <div className="flex items-center gap-0.5 -mt-0.5">
-                      {hasHoliday && (
-                        <span
-                          className={`w-1.5 h-1.5 rounded-full ${
-                            isSelected ? "bg-amber-300" : "bg-amber-500"
-                          }`}
-                        />
-                      )}
-                      {hasLeave && (
-                        <span
-                          className={`w-1.5 h-1.5 rounded-full ${
-                            isSelected ? "bg-emerald-300" : "bg-emerald-500"
-                          }`}
-                        />
-                      )}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="pt-2.5 border-t border-slate-100 grid grid-cols-2 gap-2 text-[10px] text-slate-500 font-medium">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-amber-500" />
-                <span>Public Holiday</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                <span>My Leaves</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Upcoming Embassy Holidays */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-3.5">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-              <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-indigo-600" />
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
-                  Upcoming Holidays (2026)
-                </h3>
-              </div>
-              <span className="text-[10px] font-bold text-slate-400">Embassy Closed</span>
-            </div>
-
-            {upcomingHolidays.length === 0 ? (
-              <div className="py-6 text-center text-xs text-slate-400">
-                No upcoming public holidays listed.
-              </div>
-            ) : (
-              <div className="space-y-2">
-                {upcomingHolidays.slice(0, 4).map((h) => {
-                  const hDate = new Date(h.fromDate || h.date || "");
-                  const monthShort = !isNaN(hDate.getTime())
-                    ? hDate.toLocaleDateString("en-US", { month: "short" }).toUpperCase()
-                    : "HOL";
-                  const dayNum = !isNaN(hDate.getTime()) ? hDate.getDate() : "-";
-                  const weekday = !isNaN(hDate.getTime())
-                    ? hDate.toLocaleDateString("en-US", { weekday: "short" })
-                    : "";
-
-                  return (
-                    <div
-                      key={h.id}
-                      className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100 hover:bg-amber-50/50 hover:border-amber-200 transition-colors"
-                    >
-                      <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex flex-col items-center justify-center text-center shrink-0 shadow-2xs">
-                        <span className="text-[8px] font-bold text-amber-600 leading-none">{monthShort}</span>
-                        <span className="text-sm font-black text-slate-900 leading-tight mt-0.5">{dayNum}</span>
-                      </div>
-
-                      <div className="min-w-0 flex-1">
-                        <div className="text-xs font-bold text-slate-900 truncate">
-                          {h.title || h.name}
+                    return (
+                      <div
+                        key={req.id}
+                        className="py-3 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm hover:bg-slate-50/60 -mx-2 px-2 rounded-md transition-colors"
+                      >
+                        <div className="space-y-0.5 min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="font-medium text-slate-900">{req.leaveType.name}</span>
+                            <span className="text-xs text-slate-400 tabular-nums">
+                              {days} {days === 1 ? "day" : "days"}
+                            </span>
+                          </div>
+                          <div className="text-xs text-slate-500 tabular-nums truncate">
+                            {formatDate(req.startDate)} &ndash; {formatDate(req.endDate)}
+                            {req.reason && <span className="ml-2 text-slate-400">&middot; {req.reason}</span>}
+                          </div>
                         </div>
-                        <div className="text-[10px] text-slate-400">
-                          {weekday} &bull; Official Holiday
+
+                        <div className="flex items-center gap-2.5 self-start sm:self-auto shrink-0">
+                          <span
+                            className={`px-2 py-0.5 rounded-sm text-[11px] font-medium border ${
+                              isApproved
+                                ? "bg-emerald-50/70 text-emerald-700 border-emerald-200/70"
+                                : isRejected
+                                ? "bg-rose-50/70 text-rose-700 border-rose-200/70"
+                                : "bg-slate-100 text-slate-600 border-slate-200/80"
+                            }`}
+                          >
+                            {isApproved ? "Approved" : isRejected ? "Rejected" : "In Review"}
+                          </span>
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setTimelineRecord({
+                                id: req.id,
+                                leaveTypeName: req.leaveType.name,
+                                startDate: formatDate(req.startDate),
+                                endDate: formatDate(req.endDate),
+                                days,
+                                status: isApproved ? "Approved" : isRejected ? "Rejected" : "In Review",
+                                reason: req.reason || undefined,
+                              })
+                            }
+                            className="px-2.5 py-1 text-xs font-medium text-slate-600 hover:text-blue-700 hover:bg-blue-50/70 rounded-md border border-slate-200/80 transition-colors cursor-pointer"
+                          >
+                            Timeline
+                          </button>
                         </div>
                       </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Workstation & Shift Schedule (Overview & Shift) */}
+          {(activeTab === "overview" || activeTab === "shift") && (
+            <div className="bg-white rounded-lg border border-slate-200/90 shadow-xs p-5 space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div className="flex items-center gap-2">
+                  <Building2 className="w-4 h-4 text-slate-400" />
+                  <h3 className="text-base font-medium text-slate-900">Workstation &amp; Shift Schedule</h3>
+                </div>
+                <span className="text-[11px] font-medium bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-sm border border-slate-200/80">
+                  ROACS Standard
+                </span>
               </div>
-            )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <div className="p-3.5 rounded-md bg-slate-50/80 border border-slate-100 space-y-1">
+                  <span className="text-[11px] font-normal uppercase tracking-wider text-slate-400 block">
+                    Working Hours &amp; Shift
+                  </span>
+                  <span className="font-medium text-slate-900 tabular-nums">
+                    10:00 AM &ndash; 07:00 PM (Mon&ndash;Fri)
+                  </span>
+                  <p className="text-xs text-slate-400">9 Hours standard duty</p>
+                </div>
+
+                <div className="p-3.5 rounded-md bg-slate-50/80 border border-slate-100 space-y-1">
+                  <span className="text-[11px] font-normal uppercase tracking-wider text-slate-400 block">
+                    Reporting Officer / TL
+                  </span>
+                  <span className="font-medium text-slate-900">
+                    {employee?.teamLead?.name || "Admin"}
+                  </span>
+                  <p className="text-xs text-slate-400 truncate">{employee?.teamLead?.email || "—"}</p>
+                </div>
+
+                <div className="p-3.5 rounded-md bg-slate-50/80 border border-slate-100 space-y-1">
+                  <span className="text-[11px] font-normal uppercase tracking-wider text-slate-400 block">
+                    Official Email
+                  </span>
+                  <span className="font-medium text-slate-900 truncate block">
+                    {employee?.email || "—"}
+                  </span>
+                  <p className="text-xs text-slate-400">Primary account address</p>
+                </div>
+
+                <div className="p-3.5 rounded-md bg-slate-50/80 border border-slate-100 space-y-1">
+                  <span className="text-[11px] font-normal uppercase tracking-wider text-slate-400 block">
+                    Work Location
+                  </span>
+                  <span className="font-medium text-slate-900">
+                    Kovilpalayam, Coimbatore
+                  </span>
+                  <p className="text-xs text-slate-400">
+                    {employee?.teamName ? `ROACS Office · ${employee.teamName}` : "ROACS Office"}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Calendar & Holidays Row (Overview, Calendar, Holidays) */}
+          {(activeTab === "overview" || activeTab === "calendar" || activeTab === "holidays") && (
+            <div className={`grid grid-cols-1 ${activeTab === "overview" ? "xl:grid-cols-2" : ""} gap-5`}>
+              {(activeTab === "overview" || activeTab === "calendar") && (
+                <div className="bg-white rounded-lg border border-slate-200/90 shadow-xs p-5 space-y-4">
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                    <span className="text-base font-medium text-slate-900">
+                      {MONTH_NAMES[calMonth - 1]} {calYear}
+                    </span>
+
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={prevMonth}
+                        className="p-1.5 rounded-md hover:bg-slate-100 text-slate-500 transition-colors cursor-pointer"
+                        title="Previous Month"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={goToToday}
+                        className="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 border border-slate-200/80 hover:bg-slate-50 transition-colors cursor-pointer"
+                      >
+                        Today
+                      </button>
+                      <button
+                        type="button"
+                        onClick={nextMonth}
+                        className="p-1.5 rounded-md hover:bg-slate-100 text-slate-500 transition-colors cursor-pointer"
+                        title="Next Month"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-7 text-center text-xs font-medium uppercase tracking-wider text-slate-400">
+                    {WEEK_DAYS.map((d) => (
+                      <div key={d} className="py-1">{d.charAt(0)}</div>
+                    ))}
+                  </div>
+
+                  <div className="grid grid-cols-7 gap-1">
+                    {daysCells.map((cell, idx) => {
+                      const isSelected =
+                        selectedCalDate &&
+                        selectedCalDate.getFullYear() === cell.dateObj.getFullYear() &&
+                        selectedCalDate.getMonth() === cell.dateObj.getMonth() &&
+                        selectedCalDate.getDate() === cell.dateObj.getDate();
+
+                      const hasHoliday = Boolean(cell.holiday);
+                      const hasLeave = cell.leaves.length > 0;
+
+                      return (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() => {
+                            if (cell.isCurrentMonth) {
+                              setSelectedCalDate(isSelected ? null : cell.dateObj);
+                              if (hasHoliday || hasLeave) {
+                                setSelectedDayModal({
+                                  date: cell.dateObj,
+                                  leaves: cell.leaves,
+                                  holiday: cell.holiday,
+                                });
+                              }
+                            }
+                          }}
+                          disabled={!cell.isCurrentMonth}
+                          className={`h-9 rounded-md flex flex-col items-center justify-center relative transition-colors text-sm tabular-nums cursor-pointer ${
+                            isSelected
+                              ? "bg-blue-600 text-white font-medium"
+                              : cell.isToday
+                              ? "border border-blue-600/60 text-blue-700 bg-blue-50/60 font-medium"
+                              : !cell.isCurrentMonth
+                              ? "text-slate-300 opacity-40 cursor-not-allowed"
+                              : cell.isWeekend
+                              ? "text-slate-400 hover:bg-slate-50"
+                              : "text-slate-700 hover:bg-slate-100"
+                          }`}
+                        >
+                          <span>{cell.dayNum}</span>
+
+                          {(hasHoliday || hasLeave) && (
+                            <div className="flex items-center gap-0.5 absolute bottom-1">
+                              {hasHoliday && (
+                                <span
+                                  className={`w-1 h-1 rounded-full ${
+                                    isSelected ? "bg-white" : "bg-amber-500"
+                                  }`}
+                                />
+                              )}
+                              {hasLeave && (
+                                <span
+                                  className={`w-1 h-1 rounded-full ${
+                                    isSelected ? "bg-blue-200" : "bg-blue-600"
+                                  }`}
+                                />
+                              )}
+                            </div>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="pt-3 border-t border-slate-100 flex items-center gap-5 text-xs text-slate-500">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-amber-500" />
+                      <span>Public Holiday</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-blue-600" />
+                      <span>My Leave</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {(activeTab === "overview" || activeTab === "holidays") && (
+                <div className="bg-white rounded-lg border border-slate-200/90 shadow-xs p-5 space-y-3.5">
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                    <div className="flex items-center gap-2">
+                      <CalendarRange className="w-4 h-4 text-slate-400" />
+                      <h3 className="text-base font-medium text-slate-900">
+                        Upcoming Holidays
+                      </h3>
+                    </div>
+                    <span className="text-xs text-slate-400">Office closed</span>
+                  </div>
+
+                  {upcomingHolidays.length === 0 ? (
+                    <div className="py-6 text-center text-sm text-slate-400">
+                      No upcoming public holidays listed.
+                    </div>
+                  ) : (
+                    <div className="divide-y divide-slate-100">
+                      {upcomingHolidays.slice(0, activeTab === "holidays" ? 10 : 4).map((h) => {
+                        const hDate = new Date(h.fromDate || h.date || "");
+                        const monthShort = !isNaN(hDate.getTime())
+                          ? hDate.toLocaleDateString("en-US", { month: "short" }).toUpperCase()
+                          : "HOL";
+                        const dayNum = !isNaN(hDate.getTime()) ? hDate.getDate() : "-";
+                        const weekday = !isNaN(hDate.getTime())
+                          ? hDate.toLocaleDateString("en-US", { weekday: "short" })
+                          : "";
+
+                        return (
+                          <div
+                            key={h.id}
+                            className="flex items-center gap-3 py-2.5 first:pt-1 last:pb-1"
+                          >
+                            <div className="w-11 h-11 rounded-md bg-slate-50 border border-slate-200/80 flex flex-col items-center justify-center text-center shrink-0">
+                              <span className="text-[10px] font-medium text-slate-400 leading-none">{monthShort}</span>
+                              <span className="text-base font-medium text-slate-900 leading-tight mt-0.5 tabular-nums">{dayNum}</span>
+                            </div>
+
+                            <div className="min-w-0 flex-1">
+                              <div className="text-sm font-medium text-slate-900 truncate">
+                                {h.title || h.name}
+                              </div>
+                              <div className="text-xs text-slate-400">
+                                {weekday} &middot; Public Holiday
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
           </div>
         </div>
       </div>
 
       {/* Day Details Inspector Modal */}
       {selectedDayModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-sm w-full overflow-hidden text-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/30 backdrop-blur-xs animate-in fade-in">
+          <div className="bg-white rounded-lg border border-slate-200 shadow-xl max-w-sm w-full overflow-hidden text-sm">
             <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/75">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xs">
+                <div className="w-9 h-9 rounded-md bg-blue-600 text-white flex items-center justify-center font-medium text-sm tabular-nums">
                   {selectedDayModal.date.getDate()}
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900">
+                  <h3 className="font-medium text-slate-900">
                     {selectedDayModal.date.toLocaleDateString("en-US", {
                       weekday: "long",
                       month: "short",
@@ -767,13 +847,13 @@ export default function EmployeeDashboardPage() {
                       year: "numeric",
                     })}
                   </h3>
-                  <p className="text-[10px] text-slate-400">Day Details &amp; Schedule</p>
+                  <p className="text-xs text-slate-400">Schedule details</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedDayModal(null)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+                className="p-1.5 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -781,25 +861,24 @@ export default function EmployeeDashboardPage() {
 
             <div className="p-4 space-y-3">
               {selectedDayModal.holiday && (
-                <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-amber-900 space-y-1">
-                  <div className="flex items-center gap-1.5 font-bold text-xs">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                    <span>{selectedDayModal.holiday.title || selectedDayModal.holiday.name}</span>
+                <div className="p-3 bg-slate-50 rounded-md border border-slate-200/80 text-slate-800 space-y-1">
+                  <div className="font-medium text-sm">
+                    {selectedDayModal.holiday.title || selectedDayModal.holiday.name}
                   </div>
-                  <div className="text-[11px] text-amber-700">Official Embassy Public Holiday</div>
+                  <div className="text-xs text-slate-500">Official Public Holiday</div>
                 </div>
               )}
 
               {selectedDayModal.leaves.map((l) => (
-                <div key={l.id} className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-emerald-900 space-y-1">
+                <div key={l.id} className="p-3 bg-blue-50/60 rounded-md border border-blue-200/70 text-slate-800 space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-xs">{l.leaveType.name}</span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-emerald-700 border border-emerald-200">
+                    <span className="font-medium text-sm">{l.leaveType.name}</span>
+                    <span className="text-[11px] font-medium px-2 py-0.5 rounded-sm bg-white text-blue-700 border border-blue-200/70">
                       {l.status}
                     </span>
                   </div>
                   {l.reason && (
-                    <p className="text-[11px] text-emerald-800 italic">&quot;{l.reason}&quot;</p>
+                    <p className="text-xs text-slate-600">{l.reason}</p>
                   )}
                 </div>
               ))}
@@ -809,7 +888,7 @@ export default function EmployeeDashboardPage() {
               <button
                 type="button"
                 onClick={() => setSelectedDayModal(null)}
-                className="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer"
+                className="px-4 py-1.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium cursor-pointer"
               >
                 Close
               </button>

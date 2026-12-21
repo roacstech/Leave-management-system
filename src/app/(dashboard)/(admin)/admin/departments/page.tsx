@@ -271,7 +271,7 @@ export default function DepartmentsPage() {
       {/* Toast Notification */}
       {toastMessage && (
         <div
-          className={`fixed bottom-5 right-5 z-[9999] flex items-center gap-2.5 px-4 py-2.5 rounded-xl shadow-2xl border text-xs font-medium animate-in fade-in slide-in-from-bottom-5 ${
+          className={`fixed bottom-5 right-5 z-[9999] flex items-center gap-2.5 px-4 py-2.5 rounded-md shadow-2xl border text-xs font-medium animate-in fade-in slide-in-from-bottom-5 ${
             toastMessage.type === "success"
               ? "bg-slate-900 text-white border-slate-800"
               : "bg-rose-900 text-white border-rose-800"
@@ -287,14 +287,14 @@ export default function DepartmentsPage() {
       )}
 
       {/* Page Header */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-white p-6 rounded-md border border-slate-200/80 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs">
+            <div className="w-9 h-9 rounded-md bg-indigo-600 text-white flex items-center justify-center shadow-xs">
               <Network className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-xl font-extrabold text-slate-900 tracking-tight">
+              <h1 className="text-xl font-medium text-slate-900 tracking-tight">
                 Departments Management
               </h1>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -306,14 +306,14 @@ export default function DepartmentsPage() {
 
         <div className="flex flex-wrap items-center gap-3">
           {/* Status Tabs */}
-          <div className="flex items-center gap-1 p-1 bg-slate-100 border border-slate-200 rounded-xl text-xs font-medium">
+          <div className="flex items-center gap-1 p-1 bg-slate-100 border border-slate-200 rounded-md text-xs font-medium">
             <button
               type="button"
               onClick={() => {
                 setFilterStatus("ALL");
                 setPage(1);
               }}
-              className={`px-3 py-1 rounded-lg transition-all font-semibold cursor-pointer ${
+              className={`px-3 py-1 rounded-md transition-all font-medium cursor-pointer ${
                 filterStatus === "ALL"
                   ? "bg-indigo-600 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
@@ -327,7 +327,7 @@ export default function DepartmentsPage() {
                 setFilterStatus("ACTIVE");
                 setPage(1);
               }}
-              className={`px-3 py-1 rounded-lg transition-all font-semibold cursor-pointer ${
+              className={`px-3 py-1 rounded-md transition-all font-medium cursor-pointer ${
                 filterStatus === "ACTIVE"
                   ? "bg-indigo-600 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
@@ -341,7 +341,7 @@ export default function DepartmentsPage() {
                 setFilterStatus("INACTIVE");
                 setPage(1);
               }}
-              className={`px-3 py-1 rounded-lg transition-all font-semibold cursor-pointer ${
+              className={`px-3 py-1 rounded-md transition-all font-medium cursor-pointer ${
                 filterStatus === "INACTIVE"
                   ? "bg-indigo-600 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
@@ -357,7 +357,7 @@ export default function DepartmentsPage() {
               setFormData({ name: "", description: "", isActive: true });
               setCreateModalOpen(true);
             }}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-xs shrink-0 cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium transition-all shadow-xs shrink-0 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Create Department</span>
@@ -366,12 +366,12 @@ export default function DepartmentsPage() {
       </div>
 
       {/* Main Table Card */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-md border border-slate-200/80 shadow-xs overflow-hidden">
         {/* Table */}
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-100 bg-slate-50/80 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              <tr className="border-b border-slate-100 bg-slate-50/80 text-[11px] font-medium text-slate-500 uppercase tracking-wider">
                 <th className="py-3 px-4">Department</th>
                 <th className="py-3 px-4">Description</th>
                 <th className="py-3 px-4 text-center">Staff Members</th>
@@ -410,11 +410,11 @@ export default function DepartmentsPage() {
                       {/* Department Name */}
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 font-bold text-xs shrink-0">
+                          <div className="w-8 h-8 rounded-md bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 font-medium text-xs shrink-0">
                             {dept.name.charAt(0).toUpperCase()}
                           </div>
                           <div>
-                            <span className="font-bold text-slate-900">
+                            <span className="font-medium text-slate-900">
                               {dept.name}
                             </span>
                           </div>
@@ -428,7 +428,7 @@ export default function DepartmentsPage() {
 
                       {/* Staff Count */}
                       <td className="py-3.5 px-4 text-center">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-semibold border border-indigo-200">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-medium border border-indigo-200">
                           <Users className="w-3 h-3 text-indigo-500" />
                           <span>{memberCount} staff</span>
                         </span>
@@ -486,7 +486,7 @@ export default function DepartmentsPage() {
                             type="button"
                             onClick={() => openEditModal(dept)}
                             title="Edit Department"
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+                            className="p-1.5 rounded-md text-slate-400 hover:text-slate-900 hover:bg-slate-100 transition-colors"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
                           </button>
@@ -496,7 +496,7 @@ export default function DepartmentsPage() {
                             type="button"
                             onClick={() => openDeleteModal(dept)}
                             title="Delete Department"
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                            className="p-1.5 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -513,15 +513,15 @@ export default function DepartmentsPage() {
         {/* Pagination Footer */}
         <div className="flex items-center justify-between bg-white px-5 py-3.5 border-t border-slate-200/80 rounded-b-2xl">
           <div className="text-xs text-slate-500">
-            Showing <span className="font-semibold text-slate-700">{totalItems === 0 ? 0 : (page - 1) * 10 + 1}</span> to{" "}
-            <span className="font-semibold text-slate-700">{Math.min(page * 10, totalItems)}</span> of{" "}
-            <span className="font-semibold text-slate-700">{totalItems}</span> departments
+            Showing <span className="font-medium text-slate-700">{totalItems === 0 ? 0 : (page - 1) * 10 + 1}</span> to{" "}
+            <span className="font-medium text-slate-700">{Math.min(page * 10, totalItems)}</span> of{" "}
+            <span className="font-medium text-slate-700">{totalItems}</span> departments
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page === 1}
-              className="px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-md hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               Previous
             </button>
@@ -530,9 +530,9 @@ export default function DepartmentsPage() {
                 <button
                   key={p}
                   onClick={() => setPage(p)}
-                  className={`w-7 h-7 flex items-center justify-center rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                  className={`w-7 h-7 flex items-center justify-center rounded-md text-xs font-medium transition-colors cursor-pointer ${
                     page === p
-                      ? "bg-indigo-600 text-white font-bold shadow-2xs"
+                      ? "bg-indigo-600 text-white font-medium shadow-2xs"
                       : "text-slate-600 hover:bg-slate-100"
                   }`}
                 >
@@ -543,7 +543,7 @@ export default function DepartmentsPage() {
             <button
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={page === totalPages || totalPages === 0}
-              className="px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-md hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               Next
             </button>
@@ -556,17 +556,17 @@ export default function DepartmentsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-2xs animate-in fade-in">
           <form
             onSubmit={handleCreate}
-            className="w-full max-w-md bg-white border border-slate-200 rounded-2xl p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-md bg-white border border-slate-200 rounded-md p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <h3 className="text-sm font-medium text-slate-900 flex items-center gap-2">
                 <Network className="w-4 h-4 text-slate-700" />
                 <span>Create New Department</span>
               </h3>
               <button
                 type="button"
                 onClick={() => setCreateModalOpen(false)}
-                className="text-slate-400 hover:text-slate-700 p-1 rounded-lg"
+                className="text-slate-400 hover:text-slate-700 p-1 rounded-md"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -574,7 +574,7 @@ export default function DepartmentsPage() {
 
             <div className="space-y-3.5">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1">
                   Department Name <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -583,12 +583,12 @@ export default function DepartmentsPage() {
                   placeholder="e.g. Engineering, Sales, HR"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400"
+                  className="w-full px-3.5 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1">
                   Description <span className="text-slate-400 font-normal">(Optional)</span>
                 </label>
                 <textarea
@@ -596,7 +596,7 @@ export default function DepartmentsPage() {
                   placeholder="Brief description of responsibilities or team function..."
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400"
+                  className="w-full px-3.5 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400"
                 />
               </div>
             </div>
@@ -605,14 +605,14 @@ export default function DepartmentsPage() {
               <button
                 type="button"
                 onClick={() => setCreateModalOpen(false)}
-                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold"
+                className="px-4 py-2 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold disabled:opacity-50 shadow-xs cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium disabled:opacity-50 shadow-xs cursor-pointer"
               >
                 {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>Create Department</span>
@@ -627,17 +627,17 @@ export default function DepartmentsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-2xs animate-in fade-in">
           <form
             onSubmit={handleEdit}
-            className="w-full max-w-md bg-white border border-slate-200 rounded-2xl p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-md bg-white border border-slate-200 rounded-md p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <h3 className="text-sm font-medium text-slate-900 flex items-center gap-2">
                 <Edit2 className="w-4 h-4 text-slate-700" />
                 <span>Edit Department: {selectedDept.name}</span>
               </h3>
               <button
                 type="button"
                 onClick={() => setEditModalOpen(false)}
-                className="text-slate-400 hover:text-slate-700 p-1 rounded-lg"
+                className="text-slate-400 hover:text-slate-700 p-1 rounded-md"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -645,7 +645,7 @@ export default function DepartmentsPage() {
 
             <div className="space-y-3.5">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1">
                   Department Name <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -653,24 +653,24 @@ export default function DepartmentsPage() {
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400"
+                  className="w-full px-3.5 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1">
                   Description <span className="text-slate-400 font-normal">(Optional)</span>
                 </label>
                 <textarea
                   rows={2}
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400"
+                  className="w-full px-3.5 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1">
                   Active Status
                 </label>
                 <ThemedSelect
@@ -687,14 +687,14 @@ export default function DepartmentsPage() {
               <button
                 type="button"
                 onClick={() => setEditModalOpen(false)}
-                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold"
+                className="px-4 py-2 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold disabled:opacity-50 shadow-xs cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium disabled:opacity-50 shadow-xs cursor-pointer"
               >
                 {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>Save Changes</span>
@@ -707,9 +707,9 @@ export default function DepartmentsPage() {
       {/* DELETE MODAL */}
       {deleteModalOpen && selectedDept && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-2xs animate-in fade-in">
-          <div className="w-full max-w-sm bg-white border border-slate-200 rounded-2xl p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+          <div className="w-full max-w-sm bg-white border border-slate-200 rounded-md p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
-              <h3 className="text-sm font-bold text-rose-600 flex items-center gap-1.5">
+              <h3 className="text-sm font-medium text-rose-600 flex items-center gap-1.5">
                 <Trash2 className="w-4 h-4" />
                 <span>Delete Department</span>
               </h3>
@@ -732,7 +732,7 @@ export default function DepartmentsPage() {
               <button
                 type="button"
                 onClick={() => setDeleteModalOpen(false)}
-                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold"
+                className="px-4 py-2 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium"
               >
                 Cancel
               </button>
@@ -740,7 +740,7 @@ export default function DepartmentsPage() {
                 type="button"
                 onClick={handleDelete}
                 disabled={submitting}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold disabled:opacity-50 shadow-xs"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-md bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium disabled:opacity-50 shadow-xs"
               >
                 {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>Confirm Delete</span>

@@ -15,11 +15,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Embassy of India Leave Management System",
-  description: "Employee Leave Management System",
+  title: "roacs-leave-management",
+  description: "ROACS Leave Management System",
   icons: {
-    icon: "/title_logo.png", // Replace with your actual logo path, e.g., "/logo.png" or "/logo.svg"
-  }
+    icon: "/title_logo.png",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

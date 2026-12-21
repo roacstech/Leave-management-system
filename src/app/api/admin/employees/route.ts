@@ -109,16 +109,18 @@ export async function GET(request: NextRequest) {
           },
         }),
         prisma.user.findMany({
-          where: { role: "TL", isActive: true },
+          where: { role: { in: ["TL", "ADMIN"] }, isActive: true },
           select: {
             id: true,
             name: true,
             email: true,
+            role: true,
             teamId: true,
           },
-          orderBy: {
-            name: "asc",
-          },
+          orderBy: [
+            { role: "asc" },
+            { name: "asc" },
+          ],
         }),
         prisma.roleDefinition.findMany({
           where: { isActive: true, code: { notIn: ["ADMIN", "CEO"] } },

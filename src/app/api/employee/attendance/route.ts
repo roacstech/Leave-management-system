@@ -201,9 +201,9 @@ export async function GET(request: NextRequest) {
         : null,
       logs: filteredLogs.reverse(), // Most recent days first
       settings: {
-        officeStartTime: settings.officeStartTime || "09:00 AM",
-        officeEndTime: settings.officeEndTime || "06:00 PM",
-        gracePeriodMinutes: settings.gracePeriodMinutes || 10,
+        officeStartTime: settings.officeStartTime || "10:00 AM",
+        officeEndTime: settings.officeEndTime || "07:00 PM",
+        gracePeriodMinutes: settings.gracePeriodMinutes ?? 10,
       },
     });
   } catch (error: any) {
@@ -228,11 +228,11 @@ export async function POST(request: NextRequest) {
 
     const userId = Number(session.user.id);
     const body = await request.json();
-    const { action } = body; // "CHECK_IN" | "CHECK_OUT"
+    const { action } = body; // "CHECK_IN" | "CHECK_OUT" | "RESET"
 
-    if (!action || (action !== "CHECK_IN" && action !== "CHECK_OUT")) {
+    if (!action || (action !== "CHECK_IN" && action !== "CHECK_OUT" && action !== "RESET")) {
       return NextResponse.json(
-        { success: false, error: "Invalid action. Specify CHECK_IN or CHECK_OUT." },
+        { success: false, error: "Invalid action. Specify CHECK_IN, CHECK_OUT, or RESET." },
         { status: 400 }
       );
     }
@@ -262,18 +262,28 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      // Determine if check-in is late (officeStartTime + gracePeriodMinutes)
+      // Determine if check-in is late (officeStartTime + gracePeriodMinutes) in configured timezone
       let status = "PRESENT";
       try {
-        const [timePart, meridiem] = (settings.officeStartTime || "09:00 AM").split(" ");
+        const tz = settings.timezone || "Asia/Kolkata";
+        const tzParts = new Intl.DateTimeFormat("en-US", {
+          timeZone: tz,
+          hour12: false,
+          hour: "2-digit",
+          minute: "2-digit",
+        }).formatToParts(now);
+        const nowHour = parseInt(tzParts.find((p) => p.type === "hour")?.value || "0", 10) % 24;
+        const nowMin = parseInt(tzParts.find((p) => p.type === "minute")?.value || "0", 10);
+        const nowTotalMins = nowHour * 60 + nowMin;
+
+        const [timePart, meridiem] = (settings.officeStartTime || "10:00 AM").trim().split(/\s+/);
         let [startHour, startMin] = timePart.split(":").map(Number);
-        if (meridiem === "PM" && startHour < 12) startHour += 12;
-        if (meridiem === "AM" && startHour === 12) startHour = 0;
+        if (meridiem?.toUpperCase() === "PM" && startHour < 12) startHour += 12;
+        if (meridiem?.toUpperCase() === "AM" && startHour === 12) startHour = 0;
 
-        const lateThreshold = new Date(now);
-        lateThreshold.setHours(startHour, startMin + (settings.gracePeriodMinutes || 10), 0, 0);
+        const graceLimitMins = startHour * 60 + startMin + (settings.gracePeriodMinutes ?? 10);
 
-        if (now > lateThreshold) {
+        if (nowTotalMins > graceLimitMins) {
           status = "LATE";
         }
       } catch (err) {
@@ -300,9 +310,24 @@ export async function POST(request: NextRequest) {
         });
       }
 
+      // Log punch-in for admin monitoring
+      try {
+        await prisma.auditLog.create({
+          data: {
+            userId,
+            action: "PUNCH_IN",
+            entity: "Attendance",
+            entityId: attendanceRecord.id,
+            details: `Punched in at ${now.toISOString()} (${status})`.substring(0, 191),
+          },
+        });
+      } catch (auditErr) {
+        console.warn("Audit log error on punch in:", auditErr);
+      }
+
       return NextResponse.json({
         success: true,
-        message: status === "LATE" ? "Checked in (Marked Late)" : "Checked in successfully!",
+        message: status === "LATE" ? "Punched in (Marked Late)" : "Punched in successfully!",
         attendance: attendanceRecord,
       });
     }
@@ -310,10 +335,24 @@ export async function POST(request: NextRequest) {
     if (action === "CHECK_OUT") {
       if (!existing?.checkIn) {
         return NextResponse.json(
-          { success: false, error: "Please check in first before checking out." },
+          { success: false, error: "Please punch in first before punching out." },
           { status: 400 }
         );
       }
+
+      if (existing.checkOut) {
+        return NextResponse.json(
+          { success: false, error: "You have already punched out for today." },
+          { status: 400 }
+        );
+      }
+
+      const diffMs = Math.max(0, now.getTime() - new Date(existing.checkIn).getTime());
+      const workHours = Math.round((diffMs / (1000 * 60 * 60)) * 100) / 100;
+      const totalMins = Math.floor(diffMs / 60000);
+      const hrs = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
+      const formattedDuration = `${hrs}h ${mins}m`;
 
       const attendanceRecord = await prisma.attendance.update({
         where: { id: existing.id },
@@ -322,10 +361,40 @@ export async function POST(request: NextRequest) {
         },
       });
 
+      // Log punch-out and calculated hours for admin monitoring
+      try {
+        await prisma.auditLog.create({
+          data: {
+            userId,
+            action: "PUNCH_OUT",
+            entity: "Attendance",
+            entityId: attendanceRecord.id,
+            details: `Punched out at ${now.toISOString()} (Worked: ${formattedDuration} / ${workHours} hrs)`.substring(0, 191),
+          },
+        });
+      } catch (auditErr) {
+        console.warn("Audit log error on punch out:", auditErr);
+      }
+
       return NextResponse.json({
         success: true,
-        message: "Checked out successfully!",
+        message: `Punched out! Total worked: ${formattedDuration}`,
+        workHours,
+        formattedDuration,
         attendance: attendanceRecord,
+      });
+    }
+
+    if (action === "RESET") {
+      if (existing) {
+        await prisma.attendance.delete({
+          where: { id: existing.id },
+        });
+      }
+
+      return NextResponse.json({
+        success: true,
+        message: "Today's punch reset.",
       });
     }
 

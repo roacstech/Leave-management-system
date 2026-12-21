@@ -37,8 +37,8 @@ export const DEFAULT_SYSTEM_SETTINGS: SystemSettingsData = {
   timezone: "Asia/Kolkata",
   dateFormat: "DD/MM/YYYY",
 
-  officeStartTime: "09:00 AM",
-  officeEndTime: "06:00 PM",
+  officeStartTime: "10:00 AM",
+  officeEndTime: "07:00 PM",
   gracePeriodMinutes: 10,
   halfDayHours: 4.0,
   workingDays: "Monday,Tuesday,Wednesday,Thursday,Friday",
@@ -177,9 +177,18 @@ export function calculateAttendanceStatus(
   }
 
   const checkInDate = typeof checkIn === "string" ? new Date(checkIn) : checkIn;
-  const checkInMinutes = checkInDate.getHours() * 60 + checkInDate.getMinutes();
+  const tz = settings.timezone || "Asia/Kolkata";
+  const tzParts = new Intl.DateTimeFormat("en-US", {
+    timeZone: tz,
+    hour12: false,
+    hour: "2-digit",
+    minute: "2-digit",
+  }).formatToParts(checkInDate);
+  const checkInHour = parseInt(tzParts.find((p) => p.type === "hour")?.value || "0", 10) % 24;
+  const checkInMinute = parseInt(tzParts.find((p) => p.type === "minute")?.value || "0", 10);
+  const checkInMinutes = checkInHour * 60 + checkInMinute;
 
-  const officeStartMinutes = parseTimeStringToMinutes(settings.officeStartTime || "09:00 AM");
+  const officeStartMinutes = parseTimeStringToMinutes(settings.officeStartTime || "10:00 AM");
   const graceLimitMinutes = officeStartMinutes + (settings.gracePeriodMinutes ?? 10);
 
   // Check if half day based on duration
@@ -188,7 +197,7 @@ export function calculateAttendanceStatus(
     const durationMs = checkOutDate.getTime() - checkInDate.getTime();
     const durationMinutes = Math.max(0, Math.round(durationMs / 60000));
     const halfDayMinutes = (settings.halfDayHours ?? 4) * 60;
-    const officeEndMinutes = parseTimeStringToMinutes(settings.officeEndTime || "06:00 PM");
+    const officeEndMinutes = parseTimeStringToMinutes(settings.officeEndTime || "07:00 PM");
     const fullDayMinutes = Math.max(halfDayMinutes + 60, officeEndMinutes - officeStartMinutes);
 
     if (durationMinutes >= halfDayMinutes && durationMinutes < fullDayMinutes) {

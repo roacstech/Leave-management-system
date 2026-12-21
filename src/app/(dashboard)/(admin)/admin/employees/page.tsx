@@ -39,6 +39,7 @@ interface TeamLead {
   id: number;
   name: string;
   email: string;
+  role?: string;
   teamId?: number | null;
 }
 
@@ -656,7 +657,7 @@ export default function EmployeesPage() {
       {/* Toast Notification */}
       {toastMessage && (
         <div
-          className={`fixed bottom-5 right-5 z-[9999] flex items-center gap-2.5 px-4 py-2.5 rounded-xl shadow-2xl border text-xs font-medium animate-in fade-in slide-in-from-bottom-3 ${
+          className={`fixed bottom-5 right-5 z-[9999] flex items-center gap-2.5 px-4 py-2.5 rounded-md shadow-2xl border text-xs font-medium animate-in fade-in slide-in-from-bottom-3 ${
             toastMessage.type === "success"
               ? "bg-slate-900 text-white border-slate-800"
               : "bg-rose-900 text-white border-rose-800"
@@ -676,10 +677,10 @@ export default function EmployeesPage() {
           </button>
         </div>
       )}
-      <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-white p-5 rounded-md border border-slate-200 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         {/* Left Section: Title & Description */}
         <div>
-          <h1 className="text-xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-xl font-medium text-slate-900 tracking-tight">
             Officers Management
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -690,10 +691,10 @@ export default function EmployeesPage() {
         {/* Right Section: Filter Tabs, Role Select & Create Button */}
         <div className="flex flex-wrap items-center gap-3">
           {/* Status filter */}
-          <div className="flex items-center gap-1 p-1 bg-slate-100 border border-slate-200 rounded-xl text-xs font-medium">
+          <div className="flex items-center gap-1 p-1 bg-slate-100 border border-slate-200 rounded-md text-xs font-medium">
             <button
               onClick={() => handleStatusChange("ALL")}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-semibold ${
+              className={`px-3 py-1.5 rounded-md transition-all cursor-pointer font-medium ${
                 filterStatus === "ALL"
                   ? "bg-indigo-600 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
@@ -703,7 +704,7 @@ export default function EmployeesPage() {
             </button>
             <button
               onClick={() => handleStatusChange("ACTIVE")}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-semibold ${
+              className={`px-3 py-1.5 rounded-md transition-all cursor-pointer font-medium ${
                 filterStatus === "ACTIVE"
                   ? "bg-indigo-600 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
@@ -713,7 +714,7 @@ export default function EmployeesPage() {
             </button>
             <button
               onClick={() => handleStatusChange("INACTIVE")}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-semibold ${
+              className={`px-3 py-1.5 rounded-md transition-all cursor-pointer font-medium ${
                 filterStatus === "INACTIVE"
                   ? "bg-indigo-600 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
@@ -746,7 +747,7 @@ export default function EmployeesPage() {
               resetForm();
               setCreateModalOpen(true);
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition-all active:scale-95 cursor-pointer shrink-0"
+            className="flex items-center gap-2 px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium shadow-xs transition-all active:scale-95 cursor-pointer shrink-0"
           >
             <UserPlus className="w-4 h-4" />
             <span>Create New Officer</span>
@@ -755,11 +756,11 @@ export default function EmployeesPage() {
       </div>
 
       {/* OFFICERS TABLE UI */}
-      <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs">
+      <div className="rounded-md bg-white border border-slate-200 overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-100 bg-slate-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-slate-100 bg-slate-50/80 text-[11px] font-medium uppercase tracking-wider text-slate-500">
                 <th className="py-3 px-4">Officer</th>
                 <th className="py-3 px-3">Role</th>
                 <th className="py-3 px-3">Department / Team</th>
@@ -780,7 +781,7 @@ export default function EmployeesPage() {
                 <tr>
                   <td colSpan={6} className="py-12 text-center text-slate-400">
                     <Users className="w-8 h-8 mx-auto mb-2 text-slate-300" />
-                    <p className="font-semibold text-slate-700">No officers found.</p>
+                    <p className="font-medium text-slate-700">No officers found.</p>
                     <p className="text-[11px] text-slate-400 mt-0.5">
                       Click &quot;Create New Officer&quot; to add organization members.
                     </p>
@@ -804,7 +805,7 @@ export default function EmployeesPage() {
                       {/* 1. Employee Name & Email */}
                       <td className="py-3.5 px-4">
                         <div>
-                          <div className="font-bold text-slate-900">
+                          <div className="font-medium text-slate-900">
                             {emp.name}
                           </div>
                           <div className="text-[11px] text-slate-400">
@@ -813,7 +814,7 @@ export default function EmployeesPage() {
                           {emp.role === "EMPLOYEE" && (
                             <div className="text-[10px] text-indigo-600 font-medium mt-0.5 flex items-center gap-1">
                               <span className="text-slate-400">Reporting Manager:</span>
-                              <span className="font-semibold text-slate-700">
+                              <span className="font-medium text-slate-700">
                                 {emp.reportingTo ? emp.reportingTo.name : "Unassigned"}
                               </span>
                             </div>
@@ -886,7 +887,7 @@ export default function EmployeesPage() {
                           <button
                             onClick={() => openEditModal(emp)}
                             title="Edit Employee"
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-md text-slate-400 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
                           </button>
@@ -895,7 +896,7 @@ export default function EmployeesPage() {
                           <button
                             onClick={() => openDeleteModal(emp)}
                             title="Delete Employee"
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -927,7 +928,7 @@ export default function EmployeesPage() {
             <button
               onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
               disabled={currentPage === 1 || loading}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer font-medium"
+              className="flex items-center gap-1 px-3 py-1.5 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer font-medium"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               <span>Previous</span>
@@ -939,7 +940,7 @@ export default function EmployeesPage() {
                   key={pageNum}
                   onClick={() => setCurrentPage(pageNum)}
                   disabled={loading}
-                  className={`w-7 h-7 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  className={`w-7 h-7 rounded-md text-xs font-medium transition-all cursor-pointer ${
                     currentPage === pageNum
                       ? "bg-indigo-600 text-white shadow-xs"
                       : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"
@@ -953,7 +954,7 @@ export default function EmployeesPage() {
             <button
               onClick={() => setCurrentPage((prev) => Math.min(paginationInfo.totalPages, prev + 1))}
               disabled={currentPage >= paginationInfo.totalPages || loading}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer font-medium"
+              className="flex items-center gap-1 px-3 py-1.5 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer font-medium"
             >
               <span>Next</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -967,15 +968,15 @@ export default function EmployeesPage() {
       {/* ========================================================================= */}
       {createModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="w-full max-w-2xl bg-white border border-slate-200/90 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150">
+          <div className="w-full max-w-2xl bg-white border border-slate-200/90 rounded-md shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150">
             {/* Modal Header */}
             <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs">
+                <div className="w-9 h-9 rounded-md bg-indigo-600 text-white flex items-center justify-center shadow-xs">
                   <UserPlus className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">Create New Officer</h3>
+                  <h3 className="text-sm font-medium text-slate-900">Create New Officer</h3>
                   <p className="text-[11px] text-slate-500">
                     Add officer profile, credentials, organization role, and department.
                   </p>
@@ -983,7 +984,7 @@ export default function EmployeesPage() {
               </div>
               <button
                 onClick={() => setCreateModalOpen(false)}
-                className="text-slate-400 hover:text-slate-700 p-1.5 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer"
+                className="text-slate-400 hover:text-slate-700 p-1.5 rounded-md hover:bg-slate-100 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -994,7 +995,7 @@ export default function EmployeesPage() {
               {/* Basic Details: Full Name & Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-medium text-slate-700">
                     Full Name <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -1003,12 +1004,12 @@ export default function EmployeesPage() {
                     placeholder="e.g. Sarah Jenkins"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
+                    className="w-full px-3 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-medium text-slate-700">
                     Work Email <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -1017,7 +1018,7 @@ export default function EmployeesPage() {
                     placeholder="sarah.jenkins@company.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
+                    className="w-full px-3 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
                   />
                 </div>
               </div>
@@ -1025,7 +1026,7 @@ export default function EmployeesPage() {
               {/* Password & Confirm Password */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-medium text-slate-700">
                     Initial Password <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -1034,12 +1035,12 @@ export default function EmployeesPage() {
                     placeholder="Minimum 6 characters"
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
+                    className="w-full px-3 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-medium text-slate-700">
                     Confirm Password <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -1048,7 +1049,7 @@ export default function EmployeesPage() {
                     placeholder="Re-type password"
                     value={formData.confirmPassword}
                     onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
+                    className="w-full px-3 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
                   />
                 </div>
               </div>
@@ -1058,13 +1059,13 @@ export default function EmployeesPage() {
                 {/* Role selection */}
                 <div className="space-y-1">
                   <div className="flex items-center justify-between">
-                    <label className="block text-xs font-semibold text-slate-700">
+                    <label className="block text-xs font-medium text-slate-700">
                       System Role <span className="text-rose-500">*</span>
                     </label>
                     <button
                       type="button"
                       onClick={() => setIsAddingRole(!isAddingRole)}
-                      className="text-[11px] font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-0.5 cursor-pointer"
+                      className="text-[11px] font-medium text-indigo-600 hover:text-indigo-700 flex items-center gap-0.5 cursor-pointer"
                     >
                       <Plus className="w-3 h-3" />
                       <span>{isAddingRole ? "Cancel" : "Add Role"}</span>
@@ -1078,13 +1079,13 @@ export default function EmployeesPage() {
                         placeholder="New Role (e.g. HR Manager)"
                         value={newRoleName}
                         onChange={(e) => setNewRoleName(e.target.value)}
-                        className="flex-1 px-3 py-1.5 rounded-xl bg-white border border-indigo-300 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
+                        className="flex-1 px-3 py-1.5 rounded-md bg-white border border-indigo-300 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
                       />
                       <button
                         type="button"
                         disabled={creatingRole}
                         onClick={handleQuickCreateRole}
-                        className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold disabled:opacity-50 cursor-pointer shadow-2xs"
+                        className="px-3 py-1.5 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium disabled:opacity-50 cursor-pointer shadow-2xs"
                       >
                         {creatingRole ? "..." : "Save"}
                       </button>
@@ -1107,13 +1108,13 @@ export default function EmployeesPage() {
                 {/* Department Selection */}
                 <div className="space-y-1">
                   <div className="flex items-center justify-between">
-                    <label className="block text-xs font-semibold text-slate-700">
+                    <label className="block text-xs font-medium text-slate-700">
                       Department / Team
                     </label>
                     <button
                       type="button"
                       onClick={() => setIsAddingDept(!isAddingDept)}
-                      className="text-[11px] font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-0.5 cursor-pointer"
+                      className="text-[11px] font-medium text-indigo-600 hover:text-indigo-700 flex items-center gap-0.5 cursor-pointer"
                     >
                       <Plus className="w-3 h-3" />
                       <span>{isAddingDept ? "Cancel" : "Add Dept"}</span>
@@ -1127,13 +1128,13 @@ export default function EmployeesPage() {
                         placeholder="New Dept (e.g. Marketing)"
                         value={newDeptName}
                         onChange={(e) => setNewDeptName(e.target.value)}
-                        className="flex-1 px-3 py-1.5 rounded-xl bg-white border border-indigo-300 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
+                        className="flex-1 px-3 py-1.5 rounded-md bg-white border border-indigo-300 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
                       />
                       <button
                         type="button"
                         disabled={creatingDept}
                         onClick={handleQuickCreateDepartment}
-                        className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold disabled:opacity-50 cursor-pointer shadow-2xs"
+                        className="px-3 py-1.5 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium disabled:opacity-50 cursor-pointer shadow-2xs"
                       >
                         {creatingDept ? "..." : "Save"}
                       </button>
@@ -1157,8 +1158,8 @@ export default function EmployeesPage() {
 
               {/* Reporting Manager (If Employee Role) */}
               {isFormEmployeeRole && (
-                <div className="space-y-1 p-3.5 rounded-xl bg-indigo-50/50 border border-indigo-100 animate-in fade-in">
-                  <label className="block text-xs font-semibold text-slate-800">
+                <div className="space-y-1 p-3.5 rounded-md bg-indigo-50/50 border border-indigo-100 animate-in fade-in">
+                  <label className="block text-xs font-medium text-slate-800">
                     Reporting Manager (Team Lead / Admin) <span className="text-rose-500">*</span>
                   </label>
                   <p className="text-[11px] text-slate-500 mb-1.5">
@@ -1171,7 +1172,7 @@ export default function EmployeesPage() {
                       { value: "", label: "Select Reporting Manager..." },
                       ...teamLeads.map((tl) => ({
                         value: String(tl.id),
-                        label: `${tl.name} (${tl.email})`,
+                        label: `${tl.name} (${tl.email})${tl.role === "ADMIN" ? " — Admin" : tl.role === "TL" ? " — Team Lead" : ""}`,
                       })),
                     ]}
                     size="md"
@@ -1185,14 +1186,14 @@ export default function EmployeesPage() {
                 <button
                   type="button"
                   onClick={() => setCreateModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer transition-colors"
+                  className="px-4 py-2 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium cursor-pointer transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex items-center gap-1.5 px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold disabled:opacity-50 shadow-xs cursor-pointer transition-all active:scale-95"
+                  className="flex items-center gap-1.5 px-5 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium disabled:opacity-50 shadow-xs cursor-pointer transition-all active:scale-95"
                 >
                   {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Create Officer</span>
@@ -1208,15 +1209,15 @@ export default function EmployeesPage() {
       {/* ========================================================================= */}
       {editModalOpen && selectedEmployee && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="w-full max-w-2xl bg-white border border-slate-200/90 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150">
+          <div className="w-full max-w-2xl bg-white border border-slate-200/90 rounded-md shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150">
             {/* Modal Header */}
             <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs">
+                <div className="w-9 h-9 rounded-md bg-indigo-600 text-white flex items-center justify-center shadow-xs">
                   <Edit2 className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">
+                  <h3 className="text-sm font-medium text-slate-900">
                     Edit Officer: {selectedEmployee.name}
                   </h3>
                   <p className="text-[11px] text-slate-500">
@@ -1226,7 +1227,7 @@ export default function EmployeesPage() {
               </div>
               <button
                 onClick={() => setEditModalOpen(false)}
-                className="text-slate-400 hover:text-slate-700 p-1.5 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer"
+                className="text-slate-400 hover:text-slate-700 p-1.5 rounded-md hover:bg-slate-100 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1237,7 +1238,7 @@ export default function EmployeesPage() {
               {/* Basic Details: Full Name & Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-medium text-slate-700">
                     Full Name <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -1245,12 +1246,12 @@ export default function EmployeesPage() {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
+                    className="w-full px-3 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-medium text-slate-700">
                     Work Email <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -1258,7 +1259,7 @@ export default function EmployeesPage() {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
+                    className="w-full px-3 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
                   />
                 </div>
               </div>
@@ -1266,7 +1267,7 @@ export default function EmployeesPage() {
               {/* Password & Confirm Password (Optional on edit) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-medium text-slate-700">
                     Change Password <span className="text-slate-400 font-normal">(Leave blank to keep current)</span>
                   </label>
                   <input
@@ -1274,12 +1275,12 @@ export default function EmployeesPage() {
                     placeholder="New password"
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
+                    className="w-full px-3 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-medium text-slate-700">
                     Confirm New Password
                   </label>
                   <input
@@ -1287,7 +1288,7 @@ export default function EmployeesPage() {
                     placeholder="Re-type new password"
                     value={formData.confirmPassword}
                     onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
+                    className="w-full px-3 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
                   />
                 </div>
               </div>
@@ -1297,13 +1298,13 @@ export default function EmployeesPage() {
                 {/* Role selection */}
                 <div className="space-y-1">
                   <div className="flex items-center justify-between">
-                    <label className="block text-xs font-semibold text-slate-700">
+                    <label className="block text-xs font-medium text-slate-700">
                       System Role <span className="text-rose-500">*</span>
                     </label>
                     <button
                       type="button"
                       onClick={() => setIsAddingRole(!isAddingRole)}
-                      className="text-[11px] font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-0.5 cursor-pointer"
+                      className="text-[11px] font-medium text-indigo-600 hover:text-indigo-700 flex items-center gap-0.5 cursor-pointer"
                     >
                       <Plus className="w-3 h-3" />
                       <span>{isAddingRole ? "Cancel" : "Add Role"}</span>
@@ -1317,13 +1318,13 @@ export default function EmployeesPage() {
                         placeholder="New Role (e.g. HR Manager)"
                         value={newRoleName}
                         onChange={(e) => setNewRoleName(e.target.value)}
-                        className="flex-1 px-3 py-1.5 rounded-xl bg-white border border-indigo-300 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
+                        className="flex-1 px-3 py-1.5 rounded-md bg-white border border-indigo-300 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
                       />
                       <button
                         type="button"
                         disabled={creatingRole}
                         onClick={handleQuickCreateRole}
-                        className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold disabled:opacity-50 cursor-pointer shadow-2xs"
+                        className="px-3 py-1.5 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium disabled:opacity-50 cursor-pointer shadow-2xs"
                       >
                         {creatingRole ? "..." : "Save"}
                       </button>
@@ -1346,13 +1347,13 @@ export default function EmployeesPage() {
                 {/* Department Selection */}
                 <div className="space-y-1">
                   <div className="flex items-center justify-between">
-                    <label className="block text-xs font-semibold text-slate-700">
+                    <label className="block text-xs font-medium text-slate-700">
                       Department / Team
                     </label>
                     <button
                       type="button"
                       onClick={() => setIsAddingDept(!isAddingDept)}
-                      className="text-[11px] font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-0.5 cursor-pointer"
+                      className="text-[11px] font-medium text-indigo-600 hover:text-indigo-700 flex items-center gap-0.5 cursor-pointer"
                     >
                       <Plus className="w-3 h-3" />
                       <span>{isAddingDept ? "Cancel" : "Add Dept"}</span>
@@ -1366,13 +1367,13 @@ export default function EmployeesPage() {
                         placeholder="New Dept (e.g. Marketing)"
                         value={newDeptName}
                         onChange={(e) => setNewDeptName(e.target.value)}
-                        className="flex-1 px-3 py-1.5 rounded-xl bg-white border border-indigo-300 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
+                        className="flex-1 px-3 py-1.5 rounded-md bg-white border border-indigo-300 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
                       />
                       <button
                         type="button"
                         disabled={creatingDept}
                         onClick={handleQuickCreateDepartment}
-                        className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold disabled:opacity-50 cursor-pointer shadow-2xs"
+                        className="px-3 py-1.5 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium disabled:opacity-50 cursor-pointer shadow-2xs"
                       >
                         {creatingDept ? "..." : "Save"}
                       </button>
@@ -1396,8 +1397,8 @@ export default function EmployeesPage() {
 
               {/* Reporting Manager (If Employee Role) */}
               {isFormEmployeeRole && (
-                <div className="space-y-1 p-3.5 rounded-xl bg-indigo-50/50 border border-indigo-100 animate-in fade-in">
-                  <label className="block text-xs font-semibold text-slate-800">
+                <div className="space-y-1 p-3.5 rounded-md bg-indigo-50/50 border border-indigo-100 animate-in fade-in">
+                  <label className="block text-xs font-medium text-slate-800">
                     Reporting Manager (Team Lead / Admin) <span className="text-rose-500">*</span>
                   </label>
                   <p className="text-[11px] text-slate-500 mb-1.5">
@@ -1410,7 +1411,7 @@ export default function EmployeesPage() {
                       { value: "", label: "Select Reporting Manager..." },
                       ...teamLeads.map((tl) => ({
                         value: String(tl.id),
-                        label: `${tl.name} (${tl.email})`,
+                        label: `${tl.name} (${tl.email})${tl.role === "ADMIN" ? " — Admin" : tl.role === "TL" ? " — Team Lead" : ""}`,
                       })),
                     ]}
                     size="md"
@@ -1419,9 +1420,9 @@ export default function EmployeesPage() {
               )}
 
               {/* Status Switch */}
-              <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div className="flex items-center justify-between p-3.5 rounded-md bg-slate-50 border border-slate-200/80">
                 <div>
-                  <span className="text-xs font-bold text-slate-800">Account Status</span>
+                  <span className="text-xs font-medium text-slate-800">Account Status</span>
                   <p className="text-[11px] text-slate-500">
                     Active officers can log in and submit leave requests.
                   </p>
@@ -1446,14 +1447,14 @@ export default function EmployeesPage() {
                 <button
                   type="button"
                   onClick={() => setEditModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer transition-colors"
+                  className="px-4 py-2 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium cursor-pointer transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex items-center gap-1.5 px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold disabled:opacity-50 shadow-xs cursor-pointer transition-all active:scale-95"
+                  className="flex items-center gap-1.5 px-5 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium disabled:opacity-50 shadow-xs cursor-pointer transition-all active:scale-95"
                 >
                   {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Save Changes</span>
@@ -1469,9 +1470,9 @@ export default function EmployeesPage() {
       {/* ========================================================================= */}
       {deleteModalOpen && selectedEmployee && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="w-full max-w-sm bg-white border border-slate-200 rounded-2xl p-6 shadow-2xl space-y-4">
+          <div className="w-full max-w-sm bg-white border border-slate-200 rounded-md p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <h3 className="text-sm font-bold text-rose-600 flex items-center gap-2">
+              <h3 className="text-sm font-medium text-rose-600 flex items-center gap-2">
                 <Trash2 className="w-4 h-4" />
                 <span>Delete Officer</span>
               </h3>
@@ -1493,7 +1494,7 @@ export default function EmployeesPage() {
               <button
                 type="button"
                 onClick={() => setDeleteModalOpen(false)}
-                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium cursor-pointer"
               >
                 Cancel
               </button>
@@ -1501,7 +1502,7 @@ export default function EmployeesPage() {
                 type="button"
                 onClick={handleDeleteEmployee}
                 disabled={submitting}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold disabled:opacity-50 shadow-xs cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-md bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium disabled:opacity-50 shadow-xs cursor-pointer"
               >
                 {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>Confirm Delete</span>
@@ -1516,15 +1517,15 @@ export default function EmployeesPage() {
       {/* ========================================================================= */}
       {manageRolesModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="w-full max-w-2xl bg-white border border-slate-200/80 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+          <div className="w-full max-w-2xl bg-white border border-slate-200/80 rounded-md shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
             {/* Modal Header */}
             <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs">
+                <div className="w-9 h-9 rounded-md bg-indigo-600 text-white flex items-center justify-center shadow-xs">
                   <Shield className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">Manage Roles</h3>
+                  <h3 className="text-sm font-medium text-slate-900">Manage Roles</h3>
                   <p className="text-[11px] text-slate-500">
                     Create, edit, or delete role definitions and access permissions.
                   </p>
@@ -1535,7 +1536,7 @@ export default function EmployeesPage() {
                 <button
                   type="button"
                   onClick={() => setIsAddingRole(!isAddingRole)}
-                  className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition-colors cursor-pointer border border-indigo-200"
+                  className="flex items-center gap-1 px-3 py-1.5 rounded-md bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-medium transition-colors cursor-pointer border border-indigo-200"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>New Role</span>
@@ -1548,7 +1549,7 @@ export default function EmployeesPage() {
                     setDeletingRoleId(null);
                     setIsAddingRole(false);
                   }}
-                  className="text-slate-400 hover:text-slate-700 p-1.5 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer"
+                  className="text-slate-400 hover:text-slate-700 p-1.5 rounded-md hover:bg-slate-100 transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1559,9 +1560,9 @@ export default function EmployeesPage() {
             <div className="flex-1 overflow-y-auto p-6 space-y-4 max-h-[65vh] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:bg-slate-300 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-slate-400 pr-3">
               {/* Inline Role Creator */}
               {isAddingRole && (
-                <div className="p-4 bg-indigo-50/70 border border-indigo-200/80 rounded-xl space-y-3 animate-in fade-in duration-150">
+                <div className="p-4 bg-indigo-50/70 border border-indigo-200/80 rounded-md space-y-3 animate-in fade-in duration-150">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-900">
+                    <div className="flex items-center gap-1.5 text-xs font-medium text-indigo-900">
                       <ShieldPlus className="w-4 h-4 text-indigo-600" />
                       <span>Create New Role</span>
                     </div>
@@ -1579,7 +1580,7 @@ export default function EmployeesPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                      <label className="block text-[11px] font-medium text-slate-700 mb-1">
                         Role Name <span className="text-rose-500">*</span>
                       </label>
                       <input
@@ -1587,11 +1588,11 @@ export default function EmployeesPage() {
                         placeholder="e.g. Senior QA Engineer, DevOps Lead"
                         value={newRoleName}
                         onChange={(e) => setNewRoleName(e.target.value)}
-                        className="w-full px-3 py-1.5 text-xs bg-white border border-indigo-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                        className="w-full px-3 py-1.5 text-xs bg-white border border-indigo-200 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                      <label className="block text-[11px] font-medium text-slate-700 mb-1">
                         Access Scope
                       </label>
                       <ThemedSelect
@@ -1614,7 +1615,7 @@ export default function EmployeesPage() {
                         setIsAddingRole(false);
                         setNewRoleName("");
                       }}
-                      className="px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-lg cursor-pointer"
+                      className="px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-md cursor-pointer"
                     >
                       Cancel
                     </button>
@@ -1622,7 +1623,7 @@ export default function EmployeesPage() {
                       type="button"
                       disabled={creatingRole || !newRoleName.trim()}
                       onClick={handleQuickCreateRole}
-                      className="px-3.5 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg disabled:opacity-50 flex items-center gap-1 cursor-pointer shadow-2xs"
+                      className="px-3.5 py-1.5 text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-md disabled:opacity-50 flex items-center gap-1 cursor-pointer shadow-2xs"
                     >
                       {creatingRole && <Loader2 className="w-3 h-3 animate-spin" />}
                       <span>Save Role</span>
@@ -1633,7 +1634,7 @@ export default function EmployeesPage() {
 
               {/* Roles List */}
               <div className="space-y-2.5">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <div className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
                   Active Roles ({rolesList.length})
                 </div>
 
@@ -1648,10 +1649,10 @@ export default function EmployeesPage() {
                     return (
                       <div
                         key={role.code}
-                        className="p-3.5 bg-slate-50 border border-slate-300 rounded-xl space-y-3 shadow-2xs animate-in fade-in"
+                        className="p-3.5 bg-slate-50 border border-slate-300 rounded-md space-y-3 shadow-2xs animate-in fade-in"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-slate-800">
+                          <span className="text-xs font-medium text-slate-800">
                             Edit Role: {role.name}
                           </span>
                           <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-200 text-slate-700">
@@ -1661,19 +1662,19 @@ export default function EmployeesPage() {
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                           <div>
-                            <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                            <label className="block text-[11px] font-medium text-slate-700 mb-1">
                               Role Title
                             </label>
                             <input
                               type="text"
                               value={editRoleName}
                               onChange={(e) => setEditRoleName(e.target.value)}
-                              className="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400"
+                              className="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400"
                             />
                           </div>
 
                           <div>
-                            <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                            <label className="block text-[11px] font-medium text-slate-700 mb-1">
                               Access Level
                             </label>
                             <ThemedSelect
@@ -1693,7 +1694,7 @@ export default function EmployeesPage() {
                           <button
                             type="button"
                             onClick={() => setEditingRoleId(null)}
-                            className="px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-lg cursor-pointer"
+                            className="px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-md cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -1701,7 +1702,7 @@ export default function EmployeesPage() {
                             type="button"
                             disabled={actionLoading || !editRoleName.trim()}
                             onClick={handleUpdateRole}
-                            className="px-3.5 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg disabled:opacity-50 flex items-center gap-1 cursor-pointer shadow-2xs"
+                            className="px-3.5 py-1.5 text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-md disabled:opacity-50 flex items-center gap-1 cursor-pointer shadow-2xs"
                           >
                             {actionLoading && <Loader2 className="w-3 h-3 animate-spin" />}
                             <span>Save Changes</span>
@@ -1714,24 +1715,24 @@ export default function EmployeesPage() {
                   return (
                     <div
                       key={role.code}
-                      className="flex items-center justify-between p-3 bg-white border border-slate-200/90 hover:border-slate-300 rounded-xl transition-all shadow-2xs group"
+                      className="flex items-center justify-between p-3 bg-white border border-slate-200/90 hover:border-slate-300 rounded-md transition-all shadow-2xs group"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200/70 flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-md bg-slate-50 border border-slate-200/70 flex items-center justify-center shrink-0">
                           <Shield className="w-4 h-4 text-slate-600" />
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-slate-900">{role.name}</span>
+                            <span className="text-xs font-medium text-slate-900">{role.name}</span>
                             <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
                               {role.code}
                             </span>
                             {isSystemRole ? (
-                              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                              <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
                                 System
                               </span>
                             ) : (
-                              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                              <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
                                 Custom
                               </span>
                             )}
@@ -1755,7 +1756,7 @@ export default function EmployeesPage() {
                           <button
                             type="button"
                             onClick={() => startEditingRole(role)}
-                            className="p-1.5 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+                            className="p-1.5 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-colors cursor-pointer"
                             title="Edit Role"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
@@ -1764,13 +1765,13 @@ export default function EmployeesPage() {
 
                         {!isSystemRole && role.id ? (
                           isDeletingThis ? (
-                            <div className="flex items-center gap-1 bg-rose-50 border border-rose-200 p-1 rounded-lg animate-in fade-in">
-                              <span className="text-[10px] font-bold text-rose-700 px-1">Delete?</span>
+                            <div className="flex items-center gap-1 bg-rose-50 border border-rose-200 p-1 rounded-md animate-in fade-in">
+                              <span className="text-[10px] font-medium text-rose-700 px-1">Delete?</span>
                               <button
                                 type="button"
                                 disabled={actionLoading}
                                 onClick={() => handleDeleteRole(role.id!)}
-                                className="px-2 py-0.5 text-[10px] font-bold text-white bg-rose-600 hover:bg-rose-700 rounded cursor-pointer disabled:opacity-50"
+                                className="px-2 py-0.5 text-[10px] font-medium text-white bg-rose-600 hover:bg-rose-700 rounded cursor-pointer disabled:opacity-50"
                               >
                                 Yes
                               </button>
@@ -1786,7 +1787,7 @@ export default function EmployeesPage() {
                             <button
                               type="button"
                               onClick={() => setDeletingRoleId(role.id!)}
-                              className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                              className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-md transition-colors cursor-pointer"
                               title="Delete Role"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -1810,7 +1811,7 @@ export default function EmployeesPage() {
                   setDeletingRoleId(null);
                   setIsAddingRole(false);
                 }}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer transition-colors shadow-xs"
+                className="px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium cursor-pointer transition-colors shadow-xs"
               >
                 Done
               </button>
@@ -1824,15 +1825,15 @@ export default function EmployeesPage() {
       {/* ========================================================================= */}
       {manageDeptsModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="w-full max-w-2xl bg-white border border-slate-200/80 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+          <div className="w-full max-w-2xl bg-white border border-slate-200/80 rounded-md shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
             {/* Modal Header */}
             <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs">
+                <div className="w-9 h-9 rounded-md bg-indigo-600 text-white flex items-center justify-center shadow-xs">
                   <Building2 className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">Manage Departments</h3>
+                  <h3 className="text-sm font-medium text-slate-900">Manage Departments</h3>
                   <p className="text-[11px] text-slate-500">
                     Create, rename, or delete organizational departments & teams.
                   </p>
@@ -1843,7 +1844,7 @@ export default function EmployeesPage() {
                 <button
                   type="button"
                   onClick={() => setIsAddingDept(!isAddingDept)}
-                  className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition-colors cursor-pointer border border-indigo-200"
+                  className="flex items-center gap-1 px-3 py-1.5 rounded-md bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-medium transition-colors cursor-pointer border border-indigo-200"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>New Dept</span>
@@ -1856,7 +1857,7 @@ export default function EmployeesPage() {
                     setDeletingDeptId(null);
                     setIsAddingDept(false);
                   }}
-                  className="text-slate-400 hover:text-slate-700 p-1.5 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer"
+                  className="text-slate-400 hover:text-slate-700 p-1.5 rounded-md hover:bg-slate-100 transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1867,9 +1868,9 @@ export default function EmployeesPage() {
             <div className="flex-1 overflow-y-auto p-6 space-y-4 max-h-[65vh] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:bg-slate-300 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-slate-400 pr-3">
               {/* Inline Department Creator */}
               {isAddingDept && (
-                <div className="p-4 bg-indigo-50/70 border border-indigo-200/80 rounded-xl space-y-3 animate-in fade-in duration-150">
+                <div className="p-4 bg-indigo-50/70 border border-indigo-200/80 rounded-md space-y-3 animate-in fade-in duration-150">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-900">
+                    <div className="flex items-center gap-1.5 text-xs font-medium text-indigo-900">
                       <Building2 className="w-4 h-4 text-indigo-600" />
                       <span>Create New Department</span>
                     </div>
@@ -1886,7 +1887,7 @@ export default function EmployeesPage() {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                    <label className="block text-[11px] font-medium text-slate-700 mb-1">
                       Department Name <span className="text-rose-500">*</span>
                     </label>
                     <input
@@ -1894,7 +1895,7 @@ export default function EmployeesPage() {
                       placeholder="e.g. Quality Assurance, Operations, Sales"
                       value={newDeptName}
                       onChange={(e) => setNewDeptName(e.target.value)}
-                      className="w-full px-3 py-1.5 text-xs bg-white border border-indigo-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                      className="w-full px-3 py-1.5 text-xs bg-white border border-indigo-200 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
                     />
                   </div>
 
@@ -1905,7 +1906,7 @@ export default function EmployeesPage() {
                         setIsAddingDept(false);
                         setNewDeptName("");
                       }}
-                      className="px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-lg cursor-pointer"
+                      className="px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-md cursor-pointer"
                     >
                       Cancel
                     </button>
@@ -1913,7 +1914,7 @@ export default function EmployeesPage() {
                       type="button"
                       disabled={creatingDept || !newDeptName.trim()}
                       onClick={handleQuickCreateDepartment}
-                      className="px-3.5 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg disabled:opacity-50 flex items-center gap-1 cursor-pointer shadow-2xs"
+                      className="px-3.5 py-1.5 text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-md disabled:opacity-50 flex items-center gap-1 cursor-pointer shadow-2xs"
                     >
                       {creatingDept && <Loader2 className="w-3 h-3 animate-spin" />}
                       <span>Save Department</span>
@@ -1924,7 +1925,7 @@ export default function EmployeesPage() {
 
               {/* Departments List */}
               <div className="space-y-2.5">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <div className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
                   Existing Departments ({teams.length})
                 </div>
 
@@ -1941,29 +1942,29 @@ export default function EmployeesPage() {
                       return (
                         <div
                           key={dept.id}
-                          className="p-3.5 bg-slate-50 border border-slate-300 rounded-xl space-y-3 shadow-2xs animate-in fade-in"
+                          className="p-3.5 bg-slate-50 border border-slate-300 rounded-md space-y-3 shadow-2xs animate-in fade-in"
                         >
                           <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold text-slate-800">
+                            <span className="text-xs font-medium text-slate-800">
                               Edit Department: {dept.name}
                             </span>
                           </div>
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <div>
-                              <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                              <label className="block text-[11px] font-medium text-slate-700 mb-1">
                                 Department Name
                               </label>
                               <input
                                 type="text"
                                 value={editDeptName}
                                 onChange={(e) => setEditDeptName(e.target.value)}
-                                className="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400"
+                                className="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400"
                               />
                             </div>
 
                             <div>
-                              <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                              <label className="block text-[11px] font-medium text-slate-700 mb-1">
                                 Description (Optional)
                               </label>
                               <input
@@ -1971,7 +1972,7 @@ export default function EmployeesPage() {
                                 placeholder="Short description"
                                 value={editDeptDescription}
                                 onChange={(e) => setEditDeptDescription(e.target.value)}
-                                className="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400"
+                                className="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400"
                               />
                             </div>
                           </div>
@@ -1980,7 +1981,7 @@ export default function EmployeesPage() {
                             <button
                               type="button"
                               onClick={() => setEditingDeptId(null)}
-                              className="px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-lg cursor-pointer"
+                              className="px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-md cursor-pointer"
                             >
                               Cancel
                             </button>
@@ -1988,7 +1989,7 @@ export default function EmployeesPage() {
                               type="button"
                               disabled={actionLoading || !editDeptName.trim()}
                               onClick={handleUpdateDepartment}
-                              className="px-3.5 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg disabled:opacity-50 flex items-center gap-1 cursor-pointer shadow-2xs"
+                              className="px-3.5 py-1.5 text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-md disabled:opacity-50 flex items-center gap-1 cursor-pointer shadow-2xs"
                             >
                               {actionLoading && <Loader2 className="w-3 h-3 animate-spin" />}
                               <span>Save Changes</span>
@@ -2001,17 +2002,17 @@ export default function EmployeesPage() {
                     return (
                       <div
                         key={dept.id}
-                        className="flex items-center justify-between p-3 bg-white border border-slate-200/90 hover:border-slate-300 rounded-xl transition-all shadow-2xs group"
+                        className="flex items-center justify-between p-3 bg-white border border-slate-200/90 hover:border-slate-300 rounded-md transition-all shadow-2xs group"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-lg bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">
+                          <div className="w-8 h-8 rounded-md bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">
                             <Building2 className="w-4 h-4 text-indigo-600" />
                           </div>
                           <div>
                             <div className="flex items-center gap-2">
-                              <span className="text-xs font-bold text-slate-900">{dept.name}</span>
+                              <span className="text-xs font-medium text-slate-900">{dept.name}</span>
                               {dept._count?.users !== undefined && (
-                                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
                                   {dept._count.users} {dept._count.users === 1 ? "member" : "members"}
                                 </span>
                               )}
@@ -2029,20 +2030,20 @@ export default function EmployeesPage() {
                           <button
                             type="button"
                             onClick={() => startEditingDept(dept)}
-                            className="p-1.5 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+                            className="p-1.5 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-colors cursor-pointer"
                             title="Edit Department"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
                           </button>
 
                           {isDeletingThis ? (
-                            <div className="flex items-center gap-1 bg-rose-50 border border-rose-200 p-1 rounded-lg animate-in fade-in">
-                              <span className="text-[10px] font-bold text-rose-700 px-1">Delete?</span>
+                            <div className="flex items-center gap-1 bg-rose-50 border border-rose-200 p-1 rounded-md animate-in fade-in">
+                              <span className="text-[10px] font-medium text-rose-700 px-1">Delete?</span>
                               <button
                                 type="button"
                                 disabled={actionLoading}
                                 onClick={() => handleDeleteDepartment(dept.id)}
-                                className="px-2 py-0.5 text-[10px] font-bold text-white bg-rose-600 hover:bg-rose-700 rounded cursor-pointer disabled:opacity-50"
+                                className="px-2 py-0.5 text-[10px] font-medium text-white bg-rose-600 hover:bg-rose-700 rounded cursor-pointer disabled:opacity-50"
                               >
                                 Yes
                               </button>
@@ -2058,7 +2059,7 @@ export default function EmployeesPage() {
                             <button
                               type="button"
                               onClick={() => setDeletingDeptId(dept.id)}
-                              className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                              className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-md transition-colors cursor-pointer"
                               title="Delete Department"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -2082,7 +2083,7 @@ export default function EmployeesPage() {
                   setDeletingDeptId(null);
                   setIsAddingDept(false);
                 }}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer transition-colors shadow-xs"
+                className="px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium cursor-pointer transition-colors shadow-xs"
               >
                 Done
               </button>

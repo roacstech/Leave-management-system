@@ -284,7 +284,7 @@ export default function DatePicker({
         onClick={() => {
           if (!disabled) setIsOpen(!isOpen);
         }}
-        className={`w-full flex items-center justify-between rounded-xl border text-xs bg-slate-50 text-slate-900 cursor-pointer transition-all select-none shadow-2xs ${
+        className={`w-full flex items-center justify-between rounded-md border text-sm bg-slate-50 text-slate-900 cursor-pointer transition-all select-none shadow-2xs ${
           size === "xs" ? "px-3 py-1.5" : "px-3.5 py-2"
         } ${
           disabled
@@ -324,7 +324,7 @@ export default function DatePicker({
       {/* Modern Popover Calendar */}
       {isOpen && (
         <div
-          className={`absolute z-[100] w-64 bg-white rounded-2xl border border-slate-200 shadow-xl p-3 animate-in fade-in zoom-in-95 duration-150 ${
+          className={`absolute z-[100] w-64 bg-white rounded-lg border border-slate-200 shadow-xl p-3 animate-in fade-in zoom-in-95 duration-150 ${
             openUpwards ? "bottom-full mb-1.5" : "top-full mt-1.5"
           } ${
             align === "right" ? "right-0" : "left-0"
@@ -335,7 +335,7 @@ export default function DatePicker({
             <button
               type="button"
               onClick={prevMonth}
-              className="w-6 h-6 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-600 transition-colors cursor-pointer"
+              className="w-6 h-6 flex items-center justify-center rounded-md hover:bg-slate-100 text-slate-600 transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
             </button>
@@ -348,7 +348,7 @@ export default function DatePicker({
             <button
               type="button"
               onClick={nextMonth}
-              className="w-6 h-6 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-600 transition-colors cursor-pointer"
+              className="w-6 h-6 flex items-center justify-center rounded-md hover:bg-slate-100 text-slate-600 transition-colors cursor-pointer"
             >
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
@@ -382,7 +382,7 @@ export default function DatePicker({
                   type="button"
                   disabled={isCellDisabled}
                   onClick={() => handleSelectDate(cell.date, isCellDisabled)}
-                  className={`h-7 w-7 text-[11px] font-medium rounded-lg flex items-center justify-center transition-all cursor-pointer ${
+                  className={`h-7 w-7 text-[11px] font-medium rounded-md flex items-center justify-center transition-all cursor-pointer ${
                     isCellSelected
                       ? "bg-indigo-600 text-white font-bold shadow-2xs"
                       : isCellDisabled

@@ -106,8 +106,8 @@ export default function EmployeeAttendancePage() {
     officeEndTime: string;
     gracePeriodMinutes: number;
   }>({
-    officeStartTime: "09:00 AM",
-    officeEndTime: "06:00 PM",
+    officeStartTime: "10:00 AM",
+    officeEndTime: "07:00 PM",
     gracePeriodMinutes: 10,
   });
 
@@ -231,6 +231,12 @@ export default function EmployeeAttendancePage() {
     fetchAttendance();
   }, [fetchAttendance]);
 
+  useEffect(() => {
+    const onUpdated = () => fetchAttendance();
+    window.addEventListener("attendance-updated", onUpdated);
+    return () => window.removeEventListener("attendance-updated", onUpdated);
+  }, [fetchAttendance]);
+
   // Handle Check In / Check Out Punch
   const handlePunch = async (action: "CHECK_IN" | "CHECK_OUT") => {
     try {
@@ -246,6 +252,7 @@ export default function EmployeeAttendancePage() {
       if (data.success) {
         showToast(data.message || "Attendance recorded successfully!");
         fetchAttendance();
+        window.dispatchEvent(new Event("attendance-updated"));
       } else {
         showToast(data.error || "Failed to process punch", "error");
       }

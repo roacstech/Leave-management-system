@@ -79,27 +79,27 @@ export default function EmployeeHolidaysPage() {
   return (
     <div className="space-y-6">
       {/* 1. TOP HEADER & FILTER BAR */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-lg bg-white border border-slate-200/90 shadow-xs">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-            <CalendarDays className="w-5 h-5 text-indigo-600" />
+          <h1 className="text-2xl font-medium text-slate-900 tracking-tight flex items-center gap-2.5">
+            <CalendarDays className="w-5 h-5 text-blue-600" />
             <span>Company Holidays</span>
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-sm text-slate-500 mt-1">
             Official public holidays and company observances for {new Date().getFullYear()}
           </p>
         </div>
 
         {/* Filter Tabs in Top Card */}
-        <div className="flex items-center gap-1.5 p-1 bg-slate-100/80 rounded-xl border border-slate-200/80 text-xs self-start sm:self-auto">
+        <div className="flex items-center gap-1 p-1 bg-slate-100/80 rounded-md border border-slate-200/80 text-[13px] self-start sm:self-auto">
           <button
             onClick={() => {
               setFilterStatus("ALL");
               setPage(1);
             }}
-            className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-semibold ${
+            className={`px-3.5 py-1.5 rounded-sm transition-all cursor-pointer font-medium ${
               filterStatus === "ALL"
-                ? "bg-indigo-600 text-white shadow-xs"
+                ? "bg-blue-600 text-white shadow-xs"
                 : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
             }`}
           >
@@ -110,9 +110,9 @@ export default function EmployeeHolidaysPage() {
               setFilterStatus("UPCOMING");
               setPage(1);
             }}
-            className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-semibold ${
+            className={`px-3.5 py-1.5 rounded-sm transition-all cursor-pointer font-medium ${
               filterStatus === "UPCOMING"
-                ? "bg-indigo-600 text-white shadow-xs"
+                ? "bg-blue-600 text-white shadow-xs"
                 : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
             }`}
           >
@@ -123,9 +123,9 @@ export default function EmployeeHolidaysPage() {
               setFilterStatus("PAST");
               setPage(1);
             }}
-            className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-semibold ${
+            className={`px-3.5 py-1.5 rounded-sm transition-all cursor-pointer font-medium ${
               filterStatus === "PAST"
-                ? "bg-indigo-600 text-white shadow-xs"
+                ? "bg-blue-600 text-white shadow-xs"
                 : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
             }`}
           >
@@ -135,16 +135,16 @@ export default function EmployeeHolidaysPage() {
       </div>
 
       {/* 2. HOLIDAYS TABLE UI */}
-      <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs relative">
+      <div className="rounded-lg bg-white border border-slate-200/90 overflow-hidden shadow-xs relative">
         <div className="overflow-x-auto min-h-[220px]">
           {isLoading && (
             <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/50 backdrop-blur-xs">
-              <Loader2 className="w-6 h-6 text-indigo-600 animate-spin" />
+              <Loader2 className="w-6 h-6 text-blue-600 animate-spin" />
             </div>
           )}
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium uppercase tracking-wider text-slate-500">
                 <th className="py-3.5 px-5">Holiday Name</th>
                 <th className="py-3.5 px-4">From Date</th>
                 <th className="py-3.5 px-4">To Date</th>
@@ -152,10 +152,10 @@ export default function EmployeeHolidaysPage() {
                 <th className="py-3.5 px-5 text-right">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-xs">
+            <tbody className="divide-y divide-slate-100 text-sm">
               {!isLoading && holidays.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-12 text-center text-slate-400 font-medium">
+                  <td colSpan={5} className="py-12 text-center text-slate-400 font-normal">
                     No company holidays found for the selected filter.
                   </td>
                 </tr>
@@ -169,40 +169,40 @@ export default function EmployeeHolidaysPage() {
                     >
                       <td className="py-3.5 px-5">
                         <div className="flex items-center gap-3">
-                          <div className="p-2 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 shrink-0">
+                          <div className="p-2 rounded-md bg-slate-50 border border-slate-200/80 text-slate-500 shrink-0">
                             <Calendar className="w-4 h-4" />
                           </div>
                           <div>
-                            <div className="font-semibold text-slate-900">
+                            <div className="font-medium text-slate-900">
                               {h.name}
                             </div>
                             {h.description && (
-                              <div className="text-[11px] text-slate-500 font-normal mt-0.5">
+                              <div className="text-xs text-slate-500 font-normal mt-0.5">
                                 {h.description}
                               </div>
                             )}
                           </div>
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 text-slate-600 font-medium whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-slate-700 font-normal whitespace-nowrap tabular-nums">
                         {formatDateString(h.fromDate)}
                       </td>
-                      <td className="py-3.5 px-4 text-slate-600 font-medium whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-slate-700 font-normal whitespace-nowrap tabular-nums">
                         {formatDateString(h.toDate)}
                       </td>
                       <td className="py-3.5 px-4">
-                        <span className="inline-block px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold border border-slate-200 whitespace-nowrap">
+                        <span className="inline-block px-2.5 py-0.5 rounded-sm bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200 whitespace-nowrap">
                           {formatDayString(h.fromDate, h.toDate)}
                         </span>
                       </td>
                       <td className="py-3.5 px-5 text-right">
                         {isUpcoming ? (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-emerald-50/80 text-emerald-700 border border-emerald-200/80 text-xs font-medium">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                             <span>Upcoming</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200 text-[11px] font-medium">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-slate-100 text-slate-600 border border-slate-200 text-xs font-medium">
                             <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
                             <span>Past</span>
                           </span>
@@ -217,17 +217,17 @@ export default function EmployeeHolidaysPage() {
         </div>
 
         {/* Pagination Footer */}
-        <div className="flex items-center justify-between bg-white px-5 py-3.5 border-t border-slate-200/80 rounded-b-2xl">
-          <div className="text-xs text-slate-500">
-            Showing <span className="font-semibold text-slate-700">{totalItems === 0 ? 0 : (page - 1) * 10 + 1}</span> to{" "}
-            <span className="font-semibold text-slate-700">{Math.min(page * 10, totalItems)}</span> of{" "}
-            <span className="font-semibold text-slate-700">{totalItems}</span> holidays
+        <div className="flex items-center justify-between bg-white px-5 py-3.5 border-t border-slate-200/80 rounded-b-lg">
+          <div className="text-[13px] text-slate-500 tabular-nums">
+            Showing <span className="font-medium text-slate-700">{totalItems === 0 ? 0 : (page - 1) * 10 + 1}</span> to{" "}
+            <span className="font-medium text-slate-700">{Math.min(page * 10, totalItems)}</span> of{" "}
+            <span className="font-medium text-slate-700">{totalItems}</span> holidays
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page === 1}
-              className="px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="px-3 py-1.5 text-[13px] font-medium text-slate-600 bg-white border border-slate-200 rounded-md hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               Previous
             </button>
@@ -236,9 +236,9 @@ export default function EmployeeHolidaysPage() {
                 <button
                   key={p}
                   onClick={() => setPage(p)}
-                  className={`w-7 h-7 flex items-center justify-center rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                  className={`w-8 h-8 flex items-center justify-center rounded-md text-[13px] font-medium transition-colors cursor-pointer ${
                     page === p
-                      ? "bg-indigo-600 text-white font-bold shadow-2xs"
+                      ? "bg-blue-600 text-white shadow-xs"
                       : "text-slate-600 hover:bg-slate-100"
                   }`}
                 >
@@ -249,7 +249,7 @@ export default function EmployeeHolidaysPage() {
             <button
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={page === totalPages || totalPages === 0}
-              className="px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="px-3 py-1.5 text-[13px] font-medium text-slate-600 bg-white border border-slate-200 rounded-md hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               Next
             </button>

@@ -71,18 +71,18 @@ export default function EmployeeSidebar({
       )}
 
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-50 flex flex-col h-screen ${isMinimized ? 'w-20' : 'w-64'} shrink-0 bg-white text-slate-800 border-r border-slate-200 shadow-xs transition-all duration-300 ease-in-out ${
+        className={`fixed lg:sticky top-0 left-0 z-50 flex flex-col h-screen ${isMinimized ? 'w-20' : 'w-64'} shrink-0 bg-[#013F7C] text-white border-r border-white/10 transition-all duration-300 ease-in-out ${
           mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
         {/* Brand Header */}
-        <div className={`py-4 border-b border-slate-100 bg-white flex items-center ${isMinimized ? 'flex-col justify-center gap-2 px-2' : 'justify-between px-5'}`}>
+        <div className={`h-[64px] shrink-0 border-b border-slate-200/80 bg-white flex items-center ${isMinimized ? 'flex-col justify-center gap-1 px-2' : 'justify-between px-4'}`}>
           {isMinimized ? (
             <>
-              <img src="/title_logo.png" alt="LMS Logo" className="h-8 w-8 object-contain rounded-lg shrink-0" />
+              <img src="/title_logo.png" alt="ROACS Logo" className="h-8 w-8 object-contain shrink-0" />
               <button
                 onClick={() => setIsMinimized(!isMinimized)}
-                className="hidden lg:flex p-1 rounded-lg hover:bg-slate-100 text-slate-500 transition-colors shrink-0 cursor-pointer"
+                className="hidden lg:flex p-1 rounded-md hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors shrink-0 cursor-pointer"
                 title="Expand sidebar"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -90,22 +90,22 @@ export default function EmployeeSidebar({
             </>
           ) : (
             <>
-              <img src="/logo.png" alt="ROACS" className="h-10 w-auto object-contain" />
+              <img src="/logo.png" alt="ROACS" className="h-9 w-auto object-contain" />
               <button
                 onClick={() => setIsMinimized(!isMinimized)}
-                className="hidden lg:flex p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 transition-colors shrink-0 cursor-pointer"
+                className="hidden lg:flex p-1.5 rounded-md hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors shrink-0 cursor-pointer"
                 title="Collapse sidebar"
               >
-                <ChevronLeft className="w-5 h-5" />
+                <ChevronLeft className="w-4 h-4" />
               </button>
             </>
           )}
         </div>
 
         {/* Menu Navigation */}
-        <div className="flex-1 overflow-y-auto px-3.5 py-4 space-y-1.5 scrollbar-thin">
+        <div className="flex-1 overflow-y-auto px-3 py-4 space-y-1 scrollbar-thin">
           {!isMinimized && (
-            <div className="px-3 pb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">
+            <div className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-white/90 whitespace-nowrap">
               Employee Workspace
             </div>
           )}
@@ -122,17 +122,17 @@ export default function EmployeeSidebar({
                 key={item.name}
                 href={item.href}
                 onClick={onCloseMobile}
-                className={`group flex items-center ${isMinimized ? 'justify-center' : 'justify-between'} px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-150 cursor-pointer active:scale-[0.98] ${
+                className={`group flex items-center ${isMinimized ? 'justify-center' : 'justify-between'} px-3 py-2.5 rounded-md text-[15px] font-medium transition-colors duration-150 cursor-pointer ${
                   isActive
-                    ? "bg-indigo-600 text-white shadow-xs"
-                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/80"
+                    ? "bg-white/20 text-white"
+                    : "text-white/75 hover:text-white hover:bg-white/10"
                 }`}
                 title={isMinimized ? item.name : undefined}
               >
                 <div className="flex items-center gap-3">
                   <Icon
-                    className={`w-4 h-4 transition-colors ${
-                      isActive ? "text-white" : "text-slate-400 group-hover:text-slate-700"
+                    className={`w-[18px] h-[18px] transition-colors ${
+                      isActive ? "text-white" : "text-white/70 group-hover:text-white"
                     }`}
                   />
                   {!isMinimized && <span>{item.name}</span>}

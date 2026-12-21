@@ -45,7 +45,7 @@ function AdminHeader({
   };
 
   return (
-    <header className="sticky top-0 z-30 h-14 shrink-0 bg-white border-b border-slate-200 px-3 sm:px-4 flex items-center justify-between">
+    <header className="sticky top-0 z-30 h-[64px] shrink-0 bg-white border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between">
       <div className="flex items-center gap-3">
         <button
           type="button"
@@ -69,12 +69,12 @@ function AdminHeader({
             onClick={() => setProfileMenuOpen(!profileMenuOpen)}
             className="flex items-center gap-2.5 pl-1.5 pr-1 py-1 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer text-left"
           >
-            <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-xs shadow-xs uppercase">
+            <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-medium text-xs shadow-xs uppercase">
               {userInitials}
             </div>
 
             <div className="hidden sm:block text-left">
-              <div className="text-xs font-bold text-slate-900 leading-tight uppercase">
+              <div className="text-xs font-medium text-slate-900 leading-tight uppercase">
                 {userName}
               </div>
               <div className="text-[10px] text-slate-500 font-medium leading-none mt-0.5">
@@ -91,13 +91,13 @@ function AdminHeader({
               />
               <div className="absolute right-0 top-full mt-1.5 w-40 bg-white border border-slate-200 rounded-2xl shadow-xl p-1.5 z-50 animate-in fade-in zoom-in-95 duration-100">
                 <div className="px-3 py-2.5 border-b border-slate-100 mb-1">
-                  <p className="text-xs font-bold text-slate-900 truncate uppercase">{userName}</p>
-                  <p className="text-[10px] text-slate-500 font-semibold">{userRole}</p>
+                  <p className="text-xs font-medium text-slate-900 truncate uppercase">{userName}</p>
+                  <p className="text-[10px] text-slate-500 font-medium">{userRole}</p>
                 </div>
                 <Link
                   href="/admin/settings"
                   onClick={() => setProfileMenuOpen(false)}
-                  className="flex items-center w-full text-left px-3 py-2 text-xs text-slate-700 hover:bg-slate-50 hover:text-indigo-600 transition-colors font-semibold cursor-pointer rounded-xl gap-2 active:scale-95"
+                  className="flex items-center w-full text-left px-3 py-2 text-xs text-slate-700 hover:bg-slate-50 hover:text-indigo-600 transition-colors font-medium cursor-pointer rounded-xl gap-2 active:scale-95"
                 >
                   <Settings className="w-4 h-4 text-slate-400 group-hover:text-indigo-500" />
                   <span>Settings</span>
@@ -105,7 +105,7 @@ function AdminHeader({
                 <div className="h-px bg-slate-100 my-1 mx-2" />
                 <button
                   onClick={handleLogout}
-                  className="flex items-center w-full text-left px-3 py-2 text-xs text-rose-600 hover:bg-rose-50 hover:text-rose-700 transition-colors font-semibold cursor-pointer rounded-xl gap-2 active:scale-95"
+                  className="flex items-center w-full text-left px-3 py-2 text-xs text-rose-600 hover:bg-rose-50 hover:text-rose-700 transition-colors font-medium cursor-pointer rounded-xl gap-2 active:scale-95"
                 >
                   <LogOut className="w-4 h-4 text-rose-500" />
                   <span>Sign Out</span>

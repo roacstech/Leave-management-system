@@ -118,16 +118,16 @@ export default function ThemedSelect({
 
   const sizeClasses =
     size === "xs"
-      ? "px-2.5 py-1 text-xs rounded-lg min-h-[28px]"
+      ? "px-2.5 py-1 text-xs rounded-md min-h-[28px]"
       : size === "sm"
-      ? "px-2.5 py-1.5 text-xs rounded-lg min-h-[32px]"
-      : "px-3 py-2 text-xs rounded-xl min-h-[36px]";
+      ? "px-2.5 py-1.5 text-xs rounded-md min-h-[32px]"
+      : "px-3 py-2 text-sm rounded-md min-h-[38px]";
 
   const dropdownMenu = isOpen && mounted && (
     <div
       ref={dropdownRef}
       style={dropdownStyle}
-      className="bg-white border border-slate-200 rounded-xl shadow-2xl overflow-hidden py-1 overflow-y-auto animate-in fade-in zoom-in-95 duration-100"
+      className="bg-white border border-slate-200 rounded-md shadow-2xl overflow-hidden py-1 overflow-y-auto animate-in fade-in zoom-in-95 duration-100"
     >
       {options.length === 0 ? (
         <div className="px-3.5 py-2 text-xs text-slate-400 text-center">

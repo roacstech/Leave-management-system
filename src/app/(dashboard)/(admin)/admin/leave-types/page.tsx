@@ -397,7 +397,7 @@ export default function LeaveTypesPage() {
       {/* Toast Notification Alert */}
       {toastMessage && (
         <div
-          className={`fixed bottom-5 right-5 z-[9999] flex items-center gap-2.5 px-4 py-2.5 rounded-xl shadow-2xl border text-xs font-medium animate-in fade-in slide-in-from-bottom-3 ${
+          className={`fixed bottom-5 right-5 z-[9999] flex items-center gap-2.5 px-4 py-2.5 rounded-md shadow-2xl border text-xs font-medium animate-in fade-in slide-in-from-bottom-3 ${
             toastMessage.type === "success"
               ? "bg-white text-slate-800 border-slate-200"
               : "bg-white text-rose-700 border-rose-200"
@@ -419,9 +419,9 @@ export default function LeaveTypesPage() {
       )}
 
       {/* 1. PAGE HEADER */}
-      <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-white p-5 rounded-md border border-slate-200 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 tracking-tight">
+          <h1 className="text-xl font-medium text-slate-900 tracking-tight">
             Leave Types & Policies
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -432,13 +432,13 @@ export default function LeaveTypesPage() {
         {/* Right Controls: Filter Tabs + Dropdowns + Create Button */}
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Status Filter Tabs */}
-          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl text-xs font-medium border border-slate-200">
+          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-md text-xs font-medium border border-slate-200">
             <button
               onClick={() => {
                 setFilterStatus("ALL");
                 setPage(1);
               }}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-semibold ${
+              className={`px-3 py-1.5 rounded-md transition-all cursor-pointer font-medium ${
                 filterStatus === "ALL"
                   ? "bg-indigo-600 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
@@ -451,7 +451,7 @@ export default function LeaveTypesPage() {
                 setFilterStatus("ACTIVE");
                 setPage(1);
               }}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-semibold ${
+              className={`px-3 py-1.5 rounded-md transition-all cursor-pointer font-medium ${
                 filterStatus === "ACTIVE"
                   ? "bg-indigo-600 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
@@ -464,7 +464,7 @@ export default function LeaveTypesPage() {
                 setFilterStatus("INACTIVE");
                 setPage(1);
               }}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-semibold ${
+              className={`px-3 py-1.5 rounded-md transition-all cursor-pointer font-medium ${
                 filterStatus === "INACTIVE"
                   ? "bg-indigo-600 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
@@ -505,7 +505,7 @@ export default function LeaveTypesPage() {
               setModalError(null);
               setCreateModalOpen(true);
             }}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition-all active:scale-95 shrink-0 cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium shadow-xs transition-all active:scale-95 shrink-0 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Create Leave Type</span>
@@ -515,22 +515,22 @@ export default function LeaveTypesPage() {
 
       {/* 4. LEAVE TYPES TABLE */}
       {loading && leaveTypes.length === 0 ? (
-        <div className="p-12 text-center text-xs text-slate-400 bg-white border border-slate-200 rounded-xl">
+        <div className="p-12 text-center text-xs text-slate-400 bg-white border border-slate-200 rounded-md">
           Loading leave types and policy settings...
         </div>
       ) : leaveTypes.length === 0 ? (
-        <div className="p-12 text-center bg-white border border-slate-200 rounded-xl">
+        <div className="p-12 text-center bg-white border border-slate-200 rounded-md">
           <FileSpreadsheet className="w-8 h-8 text-slate-300 mx-auto mb-2" />
-          <p className="font-semibold text-xs text-slate-700">No leave types found</p>
+          <p className="font-medium text-xs text-slate-700">No leave types found</p>
           <p className="text-[11px] text-slate-400 mt-0.5">
             Try adjusting your search criteria or create a new leave policy.
           </p>
         </div>
       ) : (
-        <div className={`rounded-xl bg-white border border-slate-200 overflow-hidden shadow-xs transition-opacity duration-150 ${loading ? "opacity-60 pointer-events-none" : "opacity-100"}`}>
+        <div className={`rounded-md bg-white border border-slate-200 overflow-hidden shadow-xs transition-opacity duration-150 ${loading ? "opacity-60 pointer-events-none" : "opacity-100"}`}>
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-slate-200 bg-slate-50/70 text-[11px] font-medium uppercase tracking-wider text-slate-500">
                 <th className="py-3 px-4">Leave Type</th>
                 <th className="py-3 px-4">Description</th>
                 <th className="py-3 px-3 text-center">Annual Allocation</th>
@@ -550,11 +550,11 @@ export default function LeaveTypesPage() {
                     {/* Leave Type: Code + Name + Category Tag */}
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-2.5">
-                        <span className="font-mono font-bold text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-200 shrink-0">
+                        <span className="font-mono font-medium text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-200 shrink-0">
                           {lt.code}
                         </span>
                         <div>
-                          <div className="font-bold text-slate-900 leading-snug">{lt.name}</div>
+                          <div className="font-medium text-slate-900 leading-snug">{lt.name}</div>
                           <span className="inline-block px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 text-[10px] font-medium mt-0.5">
                             {lt.category}
                           </span>
@@ -571,11 +571,11 @@ export default function LeaveTypesPage() {
 
                     {/* Annual Allocation & Compensation */}
                     <td className="py-3 px-3 text-center">
-                      <div className="font-bold text-slate-800">
+                      <div className="font-medium text-slate-800">
                         {lt.annualAllocation > 0 ? `${lt.annualAllocation} Days` : "0 / Variable"}
                       </div>
                       <span
-                        className={`inline-block px-1.5 py-0.2 rounded text-[10px] font-semibold mt-0.5 ${
+                        className={`inline-block px-1.5 py-0.2 rounded text-[10px] font-medium mt-0.5 ${
                           lt.isPaid
                             ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                             : "bg-slate-100 text-slate-600 border border-slate-200"
@@ -588,7 +588,7 @@ export default function LeaveTypesPage() {
                     {/* Carry Forward */}
                     <td className="py-3 px-3 text-center text-slate-600">
                       {lt.carryForward ? (
-                        <span className="text-indigo-700 font-semibold text-[11px]">
+                        <span className="text-indigo-700 font-medium text-[11px]">
                           Yes ({lt.maxCarryForwardDays}d)
                         </span>
                       ) : (
@@ -599,7 +599,7 @@ export default function LeaveTypesPage() {
                     {/* Attachment Required */}
                     <td className="py-3 px-3 text-center">
                       {lt.requiresAttachment ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-semibold">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-medium">
                           <Paperclip className="w-2.5 h-2.5" />
                           Required
                         </span>
@@ -611,7 +611,7 @@ export default function LeaveTypesPage() {
                     {/* Status */}
                     <td className="py-3 px-3 text-center">
                       <span
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-medium ${
                           lt.isActive
                             ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                             : "bg-slate-100 text-slate-500 border border-slate-200"
@@ -632,7 +632,7 @@ export default function LeaveTypesPage() {
                         <button
                           type="button"
                           onClick={() => openViewModal(lt)}
-                          className="p-1.5 text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+                          className="p-1.5 text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-md transition-colors cursor-pointer"
                           title="View Policy Details"
                         >
                           <Eye className="w-3.5 h-3.5" />
@@ -640,7 +640,7 @@ export default function LeaveTypesPage() {
                         <button
                           type="button"
                           onClick={() => openEditModal(lt)}
-                          className="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors cursor-pointer"
+                          className="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-md transition-colors cursor-pointer"
                           title="Edit Policy"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -648,7 +648,7 @@ export default function LeaveTypesPage() {
                         <button
                           type="button"
                           onClick={() => openDeleteModal(lt)}
-                          className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                          className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-md transition-colors cursor-pointer"
                           title="Delete Policy"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -664,15 +664,15 @@ export default function LeaveTypesPage() {
           {/* Pagination Footer */}
           <div className="flex items-center justify-between bg-white px-5 py-3.5 border-t border-slate-200/80 rounded-b-xl">
             <div className="text-xs text-slate-500">
-              Showing <span className="font-semibold text-slate-700">{totalItems === 0 ? 0 : (page - 1) * 10 + 1}</span> to{" "}
-              <span className="font-semibold text-slate-700">{Math.min(page * 10, totalItems)}</span> of{" "}
-              <span className="font-semibold text-slate-700">{totalItems}</span> leave types
+              Showing <span className="font-medium text-slate-700">{totalItems === 0 ? 0 : (page - 1) * 10 + 1}</span> to{" "}
+              <span className="font-medium text-slate-700">{Math.min(page * 10, totalItems)}</span> of{" "}
+              <span className="font-medium text-slate-700">{totalItems}</span> leave types
             </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page === 1}
-                className="px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-md hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 Previous
               </button>
@@ -681,9 +681,9 @@ export default function LeaveTypesPage() {
                   <button
                     key={p}
                     onClick={() => setPage(p)}
-                    className={`w-7 h-7 flex items-center justify-center rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                    className={`w-7 h-7 flex items-center justify-center rounded-md text-xs font-medium transition-colors cursor-pointer ${
                       page === p
-                        ? "bg-indigo-600 text-white font-bold shadow-2xs"
+                        ? "bg-indigo-600 text-white font-medium shadow-2xs"
                         : "text-slate-600 hover:bg-slate-100"
                     }`}
                   >
@@ -694,7 +694,7 @@ export default function LeaveTypesPage() {
               <button
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={page === totalPages || totalPages === 0}
-                className="px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-md hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 Next
               </button>
@@ -708,10 +708,10 @@ export default function LeaveTypesPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs animate-fadeIn">
           <form
             onSubmit={handleCreateLeaveType}
-            className="w-full max-w-lg bg-white border border-slate-200 rounded-2xl p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-lg bg-white border border-slate-200 rounded-md p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <h3 className="text-sm font-medium text-slate-900 flex items-center gap-2">
                 <FileSpreadsheet className="w-4 h-4 text-indigo-600" />
                 <span>Create New Leave Type & Policy</span>
               </h3>
@@ -721,7 +721,7 @@ export default function LeaveTypesPage() {
                   setModalError(null);
                   setCreateModalOpen(false);
                 }}
-                className="text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+                className="text-slate-400 hover:text-slate-700 p-1 rounded-md hover:bg-slate-100 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -729,7 +729,7 @@ export default function LeaveTypesPage() {
 
             {/* In-Modal Error Alert Banner */}
             {modalError && (
-              <div className="flex items-center gap-2 p-3 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold animate-in fade-in">
+              <div className="flex items-center gap-2 p-3 rounded-md bg-rose-50 text-rose-700 border border-rose-200 text-xs font-medium animate-in fade-in">
                 <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
                 <span>{modalError}</span>
               </div>
@@ -738,12 +738,12 @@ export default function LeaveTypesPage() {
             <div className="space-y-4">
               {/* SECTION: Basic Information */}
               <div>
-                <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                <h4 className="text-[11px] font-medium uppercase tracking-wider text-slate-400 mb-2">
                   Basic Information
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Leave Code <span className="text-rose-500">*</span>
                     </label>
                     <input
@@ -752,12 +752,12 @@ export default function LeaveTypesPage() {
                       placeholder="e.g. MAT, PAT, AL"
                       value={formData.code}
                       onChange={(e) => setFormData({ ...formData, code: e.target.value.toUpperCase() })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 font-mono focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
+                      className="w-full px-3 py-2 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-900 font-mono focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Leave Name <span className="text-rose-500">*</span>
                     </label>
                     <input
@@ -766,12 +766,12 @@ export default function LeaveTypesPage() {
                       placeholder="e.g. Maternity Leave"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
+                      className="w-full px-3 py-2 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Category
                     </label>
                     <ThemedSelect
@@ -782,7 +782,7 @@ export default function LeaveTypesPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Annual Allocation (Days)
                     </label>
                     <input
@@ -790,12 +790,12 @@ export default function LeaveTypesPage() {
                       min="0"
                       value={formData.annualAllocation}
                       onChange={(e) => setFormData({ ...formData, annualAllocation: Number(e.target.value) })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
+                      className="w-full px-3 py-2 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Compensation
                     </label>
                     <ThemedSelect
@@ -806,7 +806,7 @@ export default function LeaveTypesPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Initial Status
                     </label>
                     <ThemedSelect
@@ -817,7 +817,7 @@ export default function LeaveTypesPage() {
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Description
                     </label>
                     <textarea
@@ -825,7 +825,7 @@ export default function LeaveTypesPage() {
                       placeholder="Brief purpose, eligibility, and policy details..."
                       value={formData.description}
                       onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
+                      className="w-full px-3 py-2 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
                     />
                   </div>
                 </div>
@@ -833,14 +833,14 @@ export default function LeaveTypesPage() {
 
               {/* SECTION: Policy Settings */}
               <div className="pt-2 border-t border-slate-100">
-                <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                <h4 className="text-[11px] font-medium uppercase tracking-wider text-slate-400 mb-2">
                   Policy Rules & Restrictions
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
 
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Max Consecutive Days
                     </label>
                     <input
@@ -848,12 +848,12 @@ export default function LeaveTypesPage() {
                       min="1"
                       value={formData.maxConsecutiveDays}
                       onChange={(e) => setFormData({ ...formData, maxConsecutiveDays: Number(e.target.value) })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
+                      className="w-full px-3 py-2 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Minimum Notice Period (Days)
                     </label>
                     <input
@@ -861,12 +861,12 @@ export default function LeaveTypesPage() {
                       min="0"
                       value={formData.minimumNoticeDays}
                       onChange={(e) => setFormData({ ...formData, minimumNoticeDays: Number(e.target.value) })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
+                      className="w-full px-3 py-2 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Requires Manager Approval?
                     </label>
                     <ThemedSelect
@@ -877,7 +877,7 @@ export default function LeaveTypesPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Requires Document Attachment?
                     </label>
                     <ThemedSelect
@@ -894,14 +894,14 @@ export default function LeaveTypesPage() {
               <button
                 type="button"
                 onClick={() => setCreateModalOpen(false)}
-                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
+                className="px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
               >
                 {submitting ? "Saving..." : "Create Leave Type"}
               </button>
@@ -913,48 +913,48 @@ export default function LeaveTypesPage() {
       {/* VIEW LEAVE TYPE MODAL */}
       {viewModalOpen && selectedLeaveType && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs animate-fadeIn">
-          <div className="w-full max-w-xl bg-white border border-slate-200 rounded-2xl p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+          <div className="w-full max-w-xl bg-white border border-slate-200 rounded-md p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
-                <span className="font-mono font-bold text-xs px-2.5 py-1 rounded bg-slate-100 text-slate-800 border border-slate-200">
+                <span className="font-mono font-medium text-xs px-2.5 py-1 rounded bg-slate-100 text-slate-800 border border-slate-200">
                   {selectedLeaveType.code}
                 </span>
-                <h3 className="text-sm font-bold text-slate-900">{selectedLeaveType.name}</h3>
+                <h3 className="text-sm font-medium text-slate-900">{selectedLeaveType.name}</h3>
               </div>
               <button
                 onClick={() => setViewModalOpen(false)}
-                className="text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+                className="text-slate-400 hover:text-slate-700 p-1 rounded-md hover:bg-slate-100 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <p className="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-md border border-slate-200">
               {selectedLeaveType.description || "No description provided."}
             </p>
 
             {/* Policy Breakdown Grid */}
-            <div className="grid grid-cols-2 gap-3 text-xs bg-slate-50/80 p-3.5 rounded-xl border border-slate-200">
+            <div className="grid grid-cols-2 gap-3 text-xs bg-slate-50/80 p-3.5 rounded-md border border-slate-200">
               <div>
                 <span className="text-slate-400 block text-[10px]">Annual Allocation</span>
-                <span className="font-semibold text-slate-900">
+                <span className="font-medium text-slate-900">
                   {selectedLeaveType.annualAllocation} Days / Year
                 </span>
               </div>
               <div>
                 <span className="text-slate-400 block text-[10px]">Leave Category</span>
-                <span className="font-semibold text-slate-900">{selectedLeaveType.category}</span>
+                <span className="font-medium text-slate-900">{selectedLeaveType.category}</span>
               </div>
               <div>
                 <span className="text-slate-400 block text-[10px]">Compensation Type</span>
-                <span className="font-semibold text-slate-900">
+                <span className="font-medium text-slate-900">
                   {selectedLeaveType.isPaid ? "Paid Leave" : "Unpaid Leave"}
                 </span>
               </div>
               <div>
                 <span className="text-slate-400 block text-[10px]">Status</span>
                 <span
-                  className={`inline-flex items-center gap-1 font-semibold ${
+                  className={`inline-flex items-center gap-1 font-medium ${
                     selectedLeaveType.isActive ? "text-emerald-700" : "text-slate-500"
                   }`}
                 >
@@ -970,11 +970,11 @@ export default function LeaveTypesPage() {
 
             {/* Policy Rules */}
             <div className="space-y-2 text-xs">
-              <h4 className="font-bold text-[11px] uppercase tracking-wider text-slate-400">
+              <h4 className="font-medium text-[11px] uppercase tracking-wider text-slate-400">
                 Rule Restrictions
               </h4>
               <div className="grid grid-cols-2 gap-2 text-slate-700">
-                <div className="p-2.5 bg-white border border-slate-200 rounded-xl">
+                <div className="p-2.5 bg-white border border-slate-200 rounded-md">
                   <span className="text-[10px] text-slate-400 block">Carry Forward</span>
                   <span className="font-medium">
                     {selectedLeaveType.carryForward
@@ -982,23 +982,23 @@ export default function LeaveTypesPage() {
                       : "Not Allowed"}
                   </span>
                 </div>
-                <div className="p-2.5 bg-white border border-slate-200 rounded-xl">
+                <div className="p-2.5 bg-white border border-slate-200 rounded-md">
                   <span className="text-[10px] text-slate-400 block">Max Consecutive Days</span>
                   <span className="font-medium">{selectedLeaveType.maxConsecutiveDays} Days</span>
                 </div>
-                <div className="p-2.5 bg-white border border-slate-200 rounded-xl">
+                <div className="p-2.5 bg-white border border-slate-200 rounded-md">
                   <span className="text-[10px] text-slate-400 block">Notice Period</span>
                   <span className="font-medium">
                     {selectedLeaveType.minimumNoticeDays} {selectedLeaveType.minimumNoticeDays === 1 ? "day" : "days"} in advance
                   </span>
                 </div>
-                <div className="p-2.5 bg-white border border-slate-200 rounded-xl">
+                <div className="p-2.5 bg-white border border-slate-200 rounded-md">
                   <span className="text-[10px] text-slate-400 block">Approval Required</span>
                   <span className="font-medium">
                     {selectedLeaveType.requiresApproval ? "Yes (Manager/TL)" : "No (Auto-approved)"}
                   </span>
                 </div>
-                <div className="p-2.5 bg-white border border-slate-200 rounded-xl sm:col-span-2">
+                <div className="p-2.5 bg-white border border-slate-200 rounded-md sm:col-span-2">
                   <span className="text-[10px] text-slate-400 block">Documentation</span>
                   <span className="font-medium">
                     {selectedLeaveType.requiresAttachment
@@ -1029,7 +1029,7 @@ export default function LeaveTypesPage() {
               <button
                 type="button"
                 onClick={() => setViewModalOpen(false)}
-                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer transition-colors"
+                className="px-4 py-2 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium cursor-pointer transition-colors"
               >
                 Close
               </button>
@@ -1039,7 +1039,7 @@ export default function LeaveTypesPage() {
                   setViewModalOpen(false);
                   openEditModal(selectedLeaveType);
                 }}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer transition-colors shadow-xs"
+                className="px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium cursor-pointer transition-colors shadow-xs"
               >
                 Edit Policy
               </button>
@@ -1053,10 +1053,10 @@ export default function LeaveTypesPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs animate-fadeIn">
           <form
             onSubmit={handleEditLeaveType}
-            className="w-full max-w-lg bg-white border border-slate-200 rounded-2xl p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-lg bg-white border border-slate-200 rounded-md p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <h3 className="text-sm font-medium text-slate-900 flex items-center gap-2">
                 <Edit2 className="w-4 h-4 text-indigo-600" />
                 <span>Edit Leave Policy: {selectedLeaveType.name}</span>
               </h3>
@@ -1066,7 +1066,7 @@ export default function LeaveTypesPage() {
                   setModalError(null);
                   setEditModalOpen(false);
                 }}
-                className="text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+                className="text-slate-400 hover:text-slate-700 p-1 rounded-md hover:bg-slate-100 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1074,7 +1074,7 @@ export default function LeaveTypesPage() {
 
             {/* In-Modal Error Alert Banner */}
             {modalError && (
-              <div className="flex items-center gap-2 p-3 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold animate-in fade-in">
+              <div className="flex items-center gap-2 p-3 rounded-md bg-rose-50 text-rose-700 border border-rose-200 text-xs font-medium animate-in fade-in">
                 <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
                 <span>{modalError}</span>
               </div>
@@ -1083,12 +1083,12 @@ export default function LeaveTypesPage() {
             <div className="space-y-4">
               {/* Basic Information */}
               <div>
-                <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                <h4 className="text-[11px] font-medium uppercase tracking-wider text-slate-400 mb-2">
                   Basic Information
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Leave Code
                     </label>
                     <input
@@ -1097,7 +1097,7 @@ export default function LeaveTypesPage() {
                       disabled={isReferenced(selectedLeaveType)}
                       value={formData.code}
                       onChange={(e) => setFormData({ ...formData, code: e.target.value.toUpperCase() })}
-                      className={`w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none transition-all ${
+                      className={`w-full px-3 py-2 rounded-md border border-slate-200 text-xs font-mono focus:outline-none transition-all ${
                         isReferenced(selectedLeaveType)
                           ? "bg-slate-100 text-slate-500 cursor-not-allowed"
                           : "bg-slate-50 text-slate-900 focus:bg-white focus:border-slate-400"
@@ -1111,7 +1111,7 @@ export default function LeaveTypesPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Leave Name
                     </label>
                     <input
@@ -1119,12 +1119,12 @@ export default function LeaveTypesPage() {
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
+                      className="w-full px-3 py-2 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Category
                     </label>
                     <ThemedSelect
@@ -1135,7 +1135,7 @@ export default function LeaveTypesPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Annual Allocation (Days)
                     </label>
                     <input
@@ -1143,12 +1143,12 @@ export default function LeaveTypesPage() {
                       min="0"
                       value={formData.annualAllocation}
                       onChange={(e) => setFormData({ ...formData, annualAllocation: Number(e.target.value) })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
+                      className="w-full px-3 py-2 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Compensation
                     </label>
                     <ThemedSelect
@@ -1159,7 +1159,7 @@ export default function LeaveTypesPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Status
                     </label>
                     <ThemedSelect
@@ -1170,14 +1170,14 @@ export default function LeaveTypesPage() {
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Description
                     </label>
                     <textarea
                       rows={2}
                       value={formData.description}
                       onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
+                      className="w-full px-3 py-2 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
                     />
                   </div>
                 </div>
@@ -1185,14 +1185,14 @@ export default function LeaveTypesPage() {
 
               {/* Policy Settings */}
               <div className="pt-2 border-t border-slate-100">
-                <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                <h4 className="text-[11px] font-medium uppercase tracking-wider text-slate-400 mb-2">
                   Policy Rules & Restrictions
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
 
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Max Consecutive Days
                     </label>
                     <input
@@ -1200,12 +1200,12 @@ export default function LeaveTypesPage() {
                       min="1"
                       value={formData.maxConsecutiveDays}
                       onChange={(e) => setFormData({ ...formData, maxConsecutiveDays: Number(e.target.value) })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
+                      className="w-full px-3 py-2 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Minimum Notice Period (Days)
                     </label>
                     <input
@@ -1213,12 +1213,12 @@ export default function LeaveTypesPage() {
                       min="0"
                       value={formData.minimumNoticeDays}
                       onChange={(e) => setFormData({ ...formData, minimumNoticeDays: Number(e.target.value) })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
+                      className="w-full px-3 py-2 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Requires Manager Approval?
                     </label>
                     <ThemedSelect
@@ -1229,7 +1229,7 @@ export default function LeaveTypesPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       Requires Document Attachment?
                     </label>
                     <ThemedSelect
@@ -1246,14 +1246,14 @@ export default function LeaveTypesPage() {
               <button
                 type="button"
                 onClick={() => setEditModalOpen(false)}
-                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer transition-colors"
+                className="px-4 py-2 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium cursor-pointer transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
+                className="px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
               >
                 {submitting ? "Saving Changes..." : "Save Changes"}
               </button>
@@ -1265,15 +1265,15 @@ export default function LeaveTypesPage() {
       {/* DELETE CONFIRMATION MODAL */}
       {deleteModalOpen && selectedLeaveType && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs animate-fadeIn">
-          <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl p-6 shadow-2xl space-y-4">
+          <div className="w-full max-w-md bg-white border border-slate-200 rounded-md p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <h3 className="text-sm font-bold text-rose-600 flex items-center gap-1.5">
+              <h3 className="text-sm font-medium text-rose-600 flex items-center gap-1.5">
                 <Trash2 className="w-4 h-4" />
                 <span>Delete Leave Type</span>
               </h3>
               <button
                 onClick={() => setDeleteModalOpen(false)}
-                className="text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+                className="text-slate-400 hover:text-slate-700 p-1 rounded-md hover:bg-slate-100 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1282,10 +1282,10 @@ export default function LeaveTypesPage() {
             {/* Check if referenced by records */}
             {isReferenced(selectedLeaveType) ? (
               <div className="space-y-3">
-                <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-2.5 text-xs text-amber-900">
+                <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-md flex items-start gap-2.5 text-xs text-amber-900">
                   <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="block font-semibold">Cannot Delete Leave Type</strong>
+                    <strong className="block font-medium">Cannot Delete Leave Type</strong>
                     <span>
                       This leave type is already associated with employee leave balances (
                       {selectedLeaveType._count?.leaveBalances || 0}) or leave requests (
@@ -1303,7 +1303,7 @@ export default function LeaveTypesPage() {
                   <button
                     type="button"
                     onClick={() => setDeleteModalOpen(false)}
-                    className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer transition-colors"
+                    className="px-4 py-2 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium cursor-pointer transition-colors"
                   >
                     Cancel
                   </button>
@@ -1313,7 +1313,7 @@ export default function LeaveTypesPage() {
                       setDeleteModalOpen(false);
                       handleToggleStatus(selectedLeaveType);
                     }}
-                    className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer transition-colors shadow-xs"
+                    className="px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium cursor-pointer transition-colors shadow-xs"
                   >
                     Deactivate Instead
                   </button>
@@ -1331,7 +1331,7 @@ export default function LeaveTypesPage() {
                   <button
                     type="button"
                     onClick={() => setDeleteModalOpen(false)}
-                    className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer transition-colors"
+                    className="px-4 py-2 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium cursor-pointer transition-colors"
                   >
                     Cancel
                   </button>
@@ -1339,7 +1339,7 @@ export default function LeaveTypesPage() {
                     type="button"
                     onClick={handleDeleteLeaveType}
                     disabled={submitting}
-                    className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold disabled:opacity-50 cursor-pointer transition-colors shadow-xs"
+                    className="px-4 py-2 rounded-md bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium disabled:opacity-50 cursor-pointer transition-colors shadow-xs"
                   >
                     {submitting ? "Deleting..." : "Permanently Delete"}
                   </button>

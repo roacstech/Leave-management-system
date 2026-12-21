@@ -71,12 +71,6 @@ export default function AdminSidebar({
       badge: null,
     },
     {
-      name: "My Leave",
-      href: "/admin/my-leave",
-      icon: CalendarCheck,
-      badge: null,
-    },
-    {
       name: "Leave Requests",
       href: "/admin/leaves",
       icon: CalendarCheck2,
@@ -89,7 +83,7 @@ export default function AdminSidebar({
       subItems: [
         { name: "Departments", href: "/admin/departments" },
         { name: "Roles", href: "/admin/roles" },
-        { name: "Officers", href: "/admin/employees" },
+        { name: "Employees", href: "/admin/employees" },
         { name: "Leave Types", href: "/admin/leave-types" },
         { name: "Holidays", href: "/admin/holidays" },
       ],
@@ -107,18 +101,18 @@ export default function AdminSidebar({
       )}
 
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-50 flex flex-col h-screen ${isMinimized ? 'w-20' : 'w-64'} shrink-0 bg-white text-slate-800 transition-all duration-300 ease-in-out ${
+        className={`fixed lg:sticky top-0 left-0 z-50 flex flex-col h-screen ${isMinimized ? 'w-20' : 'w-64'} shrink-0 bg-[#013F7C] text-white border-r border-white/10 transition-all duration-300 ease-in-out ${
           mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
         {/* Brand Header */}
-        <div className={`py-4 bg-white flex items-center ${isMinimized ? 'flex-col justify-center gap-2 px-2' : 'justify-between px-5'}`}>
+        <div className={`h-[64px] shrink-0 border-b border-slate-200/80 bg-white flex items-center ${isMinimized ? 'flex-col justify-center gap-1 px-2' : 'justify-between px-4'}`}>
           {isMinimized ? (
             <>
-              <img src="/title_logo.png" alt="LMS Logo" className="h-8 w-8 object-contain rounded-lg shrink-0" />
+              <img src="/title_logo.png" alt="ROACS Logo" className="h-8 w-8 object-contain shrink-0" />
               <button
                 onClick={() => setIsMinimized(!isMinimized)}
-                className="hidden lg:flex p-1 rounded-lg hover:bg-slate-100 text-slate-500 transition-colors shrink-0 cursor-pointer"
+                className="hidden lg:flex p-1 rounded-md hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors shrink-0 cursor-pointer"
                 title="Expand sidebar"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -126,22 +120,22 @@ export default function AdminSidebar({
             </>
           ) : (
             <>
-              <img src="/logo.png" alt="ROACS" className="h-10 w-auto object-contain" />
+              <img src="/logo.png" alt="ROACS" className="h-9 w-auto object-contain" />
               <button
                 onClick={() => setIsMinimized(!isMinimized)}
-                className="hidden lg:flex p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 transition-colors shrink-0 cursor-pointer"
+                className="hidden lg:flex p-1.5 rounded-md hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors shrink-0 cursor-pointer"
                 title="Collapse sidebar"
               >
-                <ChevronLeft className="w-5 h-5" />
+                <ChevronLeft className="w-4 h-4" />
               </button>
             </>
           )}
         </div>
 
         {/* Navigation */}
-        <div className="flex-1 overflow-y-auto px-3.5 py-4 space-y-1.5 scrollbar-thin">
+        <div className="flex-1 overflow-y-auto px-3 py-4 space-y-1 scrollbar-thin">
           {!isMinimized && (
-            <div className="px-3 pb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">
+            <div className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-white/90 whitespace-nowrap">
               Navigation
             </div>
           )}
@@ -160,28 +154,28 @@ export default function AdminSidebar({
                       if (isMinimized) setIsMinimized(false);
                       setOpenMenus(prev => ({ ...prev, [item.name]: !isOpen }));
                     }}
-                    className={`w-full group flex items-center ${isMinimized ? 'justify-center' : 'justify-between'} px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-150 cursor-pointer active:scale-[0.98] ${
+                    className={`w-full group flex items-center ${isMinimized ? 'justify-center' : 'justify-between'} px-3 py-2.5 rounded-md text-[15px] font-medium transition-colors duration-150 cursor-pointer ${
                       isAnyChildActive
-                        ? "bg-indigo-50 text-indigo-700"
-                        : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/80"
+                        ? "bg-white/15 text-white"
+                        : "text-white/75 hover:text-white hover:bg-white/10"
                     }`}
                     title={isMinimized ? item.name : undefined}
                   >
                     <div className="flex items-center gap-3">
                       <Icon
-                        className={`w-4 h-4 transition-colors ${
-                          isAnyChildActive ? "text-indigo-600" : "text-slate-400 group-hover:text-slate-700"
+                        className={`w-[18px] h-[18px] transition-colors ${
+                          isAnyChildActive ? "text-white" : "text-white/70 group-hover:text-white"
                         }`}
                       />
                       {!isMinimized && <span>{item.name}</span>}
                     </div>
                     {!isMinimized && (
-                      <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                      <ChevronDown className={`w-4 h-4 text-white/70 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                     )}
                   </button>
 
                   {!isMinimized && isOpen && (
-                    <div className="pl-9 pr-3 space-y-1 mt-1">
+                    <div className="pl-9 pr-2 space-y-1 mt-1">
                       {item.subItems.map((sub) => {
                         const isSubActive = pathname?.startsWith(sub.href);
                         return (
@@ -189,10 +183,10 @@ export default function AdminSidebar({
                             key={sub.name}
                             href={sub.href}
                             onClick={onCloseMobile}
-                            className={`block px-3 py-2 rounded-lg text-[11px] font-medium transition-colors ${
+                            className={`block px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                               isSubActive
-                                ? "bg-indigo-600 text-white shadow-xs"
-                                : "text-slate-500 hover:text-slate-900 hover:bg-slate-100"
+                                ? "bg-white/20 text-white"
+                                : "text-white/70 hover:text-white hover:bg-white/10"
                             }`}
                           >
                             {sub.name}
@@ -217,17 +211,17 @@ export default function AdminSidebar({
                 key={item.name}
                 href={item.href}
                 onClick={onCloseMobile}
-                className={`group flex items-center ${isMinimized ? 'justify-center' : 'justify-between'} px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-150 cursor-pointer active:scale-[0.98] ${
+                className={`group flex items-center ${isMinimized ? 'justify-center' : 'justify-between'} px-3 py-2.5 rounded-md text-[15px] font-medium transition-colors duration-150 cursor-pointer ${
                   isActive
-                    ? "bg-indigo-600 text-white shadow-xs"
-                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/80"
+                    ? "bg-white/20 text-white"
+                    : "text-white/75 hover:text-white hover:bg-white/10"
                 }`}
                 title={isMinimized ? item.name : undefined}
               >
                 <div className="flex items-center gap-3">
                   <Icon
-                    className={`w-4 h-4 transition-colors ${
-                      isActive ? "text-white" : "text-slate-400 group-hover:text-slate-700"
+                    className={`w-[18px] h-[18px] transition-colors ${
+                      isActive ? "text-white" : "text-white/70 group-hover:text-white"
                     }`}
                   />
                   {!isMinimized && <span>{item.name}</span>}
@@ -235,10 +229,10 @@ export default function AdminSidebar({
 
                 {!isMinimized && item.badge && (
                   <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full transition-colors ${
+                    className={`text-[11px] font-semibold px-2 py-0.5 rounded-sm transition-colors ${
                       isActive
-                        ? "bg-white/20 text-white"
-                        : "bg-indigo-50 text-indigo-600"
+                        ? "bg-white/25 text-white"
+                        : "bg-white/15 text-white"
                     }`}
                   >
                     {item.badge}
