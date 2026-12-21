@@ -40,11 +40,8 @@ function EmployeeHeader({
 
   const handleLogout = async () => {
     try {
-      await signOut({
-        redirectTo: "/login",
-        callbackUrl: "/login",
-      });
-    } catch {
+      await signOut({ redirect: false });
+    } finally {
       window.location.href = "/login";
     }
   };
