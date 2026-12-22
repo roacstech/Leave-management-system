@@ -24,9 +24,13 @@ model User {
   role            Role
   designation     String?
   section         String?
-  joiningDate     DateTime?
-  allowedLoginIp  String?          @db.VarChar(45)
-  teamId          Int?
+  joiningDate           DateTime?
+  allowedLoginIp        String?          @db.VarChar(45)
+  deviceBindingEnabled  Boolean          @default(true)
+  approvedDeviceHash    String?          @db.Char(64)
+  approvedDeviceLabel   String?          @db.VarChar(191)
+  approvedDeviceBoundAt DateTime?
+  teamId                Int?
   reportingToId   Int?
   isActive        Boolean          @default(true)
   team            Team?            @relation(fields: [teamId], references: [id])

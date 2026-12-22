@@ -48,6 +48,10 @@ export type UserMinAggregateOutputType = {
   section: string | null
   joiningDate: Date | null
   allowedLoginIp: string | null
+  deviceBindingEnabled: boolean | null
+  approvedDeviceHash: string | null
+  approvedDeviceLabel: string | null
+  approvedDeviceBoundAt: Date | null
   teamId: number | null
   reportingToId: number | null
   isActive: boolean | null
@@ -65,6 +69,10 @@ export type UserMaxAggregateOutputType = {
   section: string | null
   joiningDate: Date | null
   allowedLoginIp: string | null
+  deviceBindingEnabled: boolean | null
+  approvedDeviceHash: string | null
+  approvedDeviceLabel: string | null
+  approvedDeviceBoundAt: Date | null
   teamId: number | null
   reportingToId: number | null
   isActive: boolean | null
@@ -82,6 +90,10 @@ export type UserCountAggregateOutputType = {
   section: number
   joiningDate: number
   allowedLoginIp: number
+  deviceBindingEnabled: number
+  approvedDeviceHash: number
+  approvedDeviceLabel: number
+  approvedDeviceBoundAt: number
   teamId: number
   reportingToId: number
   isActive: number
@@ -113,6 +125,10 @@ export type UserMinAggregateInputType = {
   section?: true
   joiningDate?: true
   allowedLoginIp?: true
+  deviceBindingEnabled?: true
+  approvedDeviceHash?: true
+  approvedDeviceLabel?: true
+  approvedDeviceBoundAt?: true
   teamId?: true
   reportingToId?: true
   isActive?: true
@@ -130,6 +146,10 @@ export type UserMaxAggregateInputType = {
   section?: true
   joiningDate?: true
   allowedLoginIp?: true
+  deviceBindingEnabled?: true
+  approvedDeviceHash?: true
+  approvedDeviceLabel?: true
+  approvedDeviceBoundAt?: true
   teamId?: true
   reportingToId?: true
   isActive?: true
@@ -147,6 +167,10 @@ export type UserCountAggregateInputType = {
   section?: true
   joiningDate?: true
   allowedLoginIp?: true
+  deviceBindingEnabled?: true
+  approvedDeviceHash?: true
+  approvedDeviceLabel?: true
+  approvedDeviceBoundAt?: true
   teamId?: true
   reportingToId?: true
   isActive?: true
@@ -251,6 +275,10 @@ export type UserGroupByOutputType = {
   section: string | null
   joiningDate: Date | null
   allowedLoginIp: string | null
+  deviceBindingEnabled: boolean
+  approvedDeviceHash: string | null
+  approvedDeviceLabel: string | null
+  approvedDeviceBoundAt: Date | null
   teamId: number | null
   reportingToId: number | null
   isActive: boolean
@@ -291,6 +319,10 @@ export type UserWhereInput = {
   section?: Prisma.StringNullableFilter<"User"> | string | null
   joiningDate?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   allowedLoginIp?: Prisma.StringNullableFilter<"User"> | string | null
+  deviceBindingEnabled?: Prisma.BoolFilter<"User"> | boolean
+  approvedDeviceHash?: Prisma.StringNullableFilter<"User"> | string | null
+  approvedDeviceLabel?: Prisma.StringNullableFilter<"User"> | string | null
+  approvedDeviceBoundAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   teamId?: Prisma.IntNullableFilter<"User"> | number | null
   reportingToId?: Prisma.IntNullableFilter<"User"> | number | null
   isActive?: Prisma.BoolFilter<"User"> | boolean
@@ -320,6 +352,10 @@ export type UserOrderByWithRelationInput = {
   section?: Prisma.SortOrderInput | Prisma.SortOrder
   joiningDate?: Prisma.SortOrderInput | Prisma.SortOrder
   allowedLoginIp?: Prisma.SortOrderInput | Prisma.SortOrder
+  deviceBindingEnabled?: Prisma.SortOrder
+  approvedDeviceHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  approvedDeviceLabel?: Prisma.SortOrderInput | Prisma.SortOrder
+  approvedDeviceBoundAt?: Prisma.SortOrderInput | Prisma.SortOrder
   teamId?: Prisma.SortOrderInput | Prisma.SortOrder
   reportingToId?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -353,6 +389,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   section?: Prisma.StringNullableFilter<"User"> | string | null
   joiningDate?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   allowedLoginIp?: Prisma.StringNullableFilter<"User"> | string | null
+  deviceBindingEnabled?: Prisma.BoolFilter<"User"> | boolean
+  approvedDeviceHash?: Prisma.StringNullableFilter<"User"> | string | null
+  approvedDeviceLabel?: Prisma.StringNullableFilter<"User"> | string | null
+  approvedDeviceBoundAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   teamId?: Prisma.IntNullableFilter<"User"> | number | null
   reportingToId?: Prisma.IntNullableFilter<"User"> | number | null
   isActive?: Prisma.BoolFilter<"User"> | boolean
@@ -382,6 +422,10 @@ export type UserOrderByWithAggregationInput = {
   section?: Prisma.SortOrderInput | Prisma.SortOrder
   joiningDate?: Prisma.SortOrderInput | Prisma.SortOrder
   allowedLoginIp?: Prisma.SortOrderInput | Prisma.SortOrder
+  deviceBindingEnabled?: Prisma.SortOrder
+  approvedDeviceHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  approvedDeviceLabel?: Prisma.SortOrderInput | Prisma.SortOrder
+  approvedDeviceBoundAt?: Prisma.SortOrderInput | Prisma.SortOrder
   teamId?: Prisma.SortOrderInput | Prisma.SortOrder
   reportingToId?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -407,6 +451,10 @@ export type UserScalarWhereWithAggregatesInput = {
   section?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   joiningDate?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   allowedLoginIp?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  deviceBindingEnabled?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  approvedDeviceHash?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  approvedDeviceLabel?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  approvedDeviceBoundAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   teamId?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
   reportingToId?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
   isActive?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
@@ -423,6 +471,10 @@ export type UserCreateInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -450,6 +502,10 @@ export type UserUncheckedCreateInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   teamId?: number | null
   reportingToId?: number | null
   isActive?: boolean
@@ -476,6 +532,10 @@ export type UserUpdateInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -503,6 +563,10 @@ export type UserUncheckedUpdateInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   teamId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   reportingToId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -530,6 +594,10 @@ export type UserCreateManyInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   teamId?: number | null
   reportingToId?: number | null
   isActive?: boolean
@@ -546,6 +614,10 @@ export type UserUpdateManyMutationInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -561,6 +633,10 @@ export type UserUncheckedUpdateManyInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   teamId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   reportingToId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -599,6 +675,10 @@ export type UserCountOrderByAggregateInput = {
   section?: Prisma.SortOrder
   joiningDate?: Prisma.SortOrder
   allowedLoginIp?: Prisma.SortOrder
+  deviceBindingEnabled?: Prisma.SortOrder
+  approvedDeviceHash?: Prisma.SortOrder
+  approvedDeviceLabel?: Prisma.SortOrder
+  approvedDeviceBoundAt?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   reportingToId?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -622,6 +702,10 @@ export type UserMaxOrderByAggregateInput = {
   section?: Prisma.SortOrder
   joiningDate?: Prisma.SortOrder
   allowedLoginIp?: Prisma.SortOrder
+  deviceBindingEnabled?: Prisma.SortOrder
+  approvedDeviceHash?: Prisma.SortOrder
+  approvedDeviceLabel?: Prisma.SortOrder
+  approvedDeviceBoundAt?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   reportingToId?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -639,6 +723,10 @@ export type UserMinOrderByAggregateInput = {
   section?: Prisma.SortOrder
   joiningDate?: Prisma.SortOrder
   allowedLoginIp?: Prisma.SortOrder
+  deviceBindingEnabled?: Prisma.SortOrder
+  approvedDeviceHash?: Prisma.SortOrder
+  approvedDeviceLabel?: Prisma.SortOrder
+  approvedDeviceBoundAt?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   reportingToId?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -940,6 +1028,10 @@ export type UserCreateWithoutReporteesInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -966,6 +1058,10 @@ export type UserUncheckedCreateWithoutReporteesInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   teamId?: number | null
   reportingToId?: number | null
   isActive?: boolean
@@ -996,6 +1092,10 @@ export type UserCreateWithoutReportingToInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1022,6 +1122,10 @@ export type UserUncheckedCreateWithoutReportingToInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   teamId?: number | null
   isActive?: boolean
   createdAt?: Date | string
@@ -1068,6 +1172,10 @@ export type UserUpdateWithoutReporteesInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1094,6 +1202,10 @@ export type UserUncheckedUpdateWithoutReporteesInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   teamId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   reportingToId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1139,6 +1251,10 @@ export type UserScalarWhereInput = {
   section?: Prisma.StringNullableFilter<"User"> | string | null
   joiningDate?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   allowedLoginIp?: Prisma.StringNullableFilter<"User"> | string | null
+  deviceBindingEnabled?: Prisma.BoolFilter<"User"> | boolean
+  approvedDeviceHash?: Prisma.StringNullableFilter<"User"> | string | null
+  approvedDeviceLabel?: Prisma.StringNullableFilter<"User"> | string | null
+  approvedDeviceBoundAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   teamId?: Prisma.IntNullableFilter<"User"> | number | null
   reportingToId?: Prisma.IntNullableFilter<"User"> | number | null
   isActive?: Prisma.BoolFilter<"User"> | boolean
@@ -1155,6 +1271,10 @@ export type UserCreateWithoutLedTeamsInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1181,6 +1301,10 @@ export type UserUncheckedCreateWithoutLedTeamsInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   teamId?: number | null
   reportingToId?: number | null
   isActive?: boolean
@@ -1211,6 +1335,10 @@ export type UserCreateWithoutTeamInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1237,6 +1365,10 @@ export type UserUncheckedCreateWithoutTeamInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   reportingToId?: number | null
   isActive?: boolean
   createdAt?: Date | string
@@ -1283,6 +1415,10 @@ export type UserUpdateWithoutLedTeamsInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1309,6 +1445,10 @@ export type UserUncheckedUpdateWithoutLedTeamsInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   teamId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   reportingToId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1350,6 +1490,10 @@ export type UserCreateWithoutLeaveBalancesInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1376,6 +1520,10 @@ export type UserUncheckedCreateWithoutLeaveBalancesInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   teamId?: number | null
   reportingToId?: number | null
   isActive?: boolean
@@ -1417,6 +1565,10 @@ export type UserUpdateWithoutLeaveBalancesInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1443,6 +1595,10 @@ export type UserUncheckedUpdateWithoutLeaveBalancesInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   teamId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   reportingToId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1468,6 +1624,10 @@ export type UserCreateWithoutLeaveRequestsInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1494,6 +1654,10 @@ export type UserUncheckedCreateWithoutLeaveRequestsInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   teamId?: number | null
   reportingToId?: number | null
   isActive?: boolean
@@ -1524,6 +1688,10 @@ export type UserCreateWithoutEscalatedLeavesInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1550,6 +1718,10 @@ export type UserUncheckedCreateWithoutEscalatedLeavesInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   teamId?: number | null
   reportingToId?: number | null
   isActive?: boolean
@@ -1580,6 +1752,10 @@ export type UserCreateWithoutApprovedLeavesInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1606,6 +1782,10 @@ export type UserUncheckedCreateWithoutApprovedLeavesInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   teamId?: number | null
   reportingToId?: number | null
   isActive?: boolean
@@ -1647,6 +1827,10 @@ export type UserUpdateWithoutLeaveRequestsInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1673,6 +1857,10 @@ export type UserUncheckedUpdateWithoutLeaveRequestsInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   teamId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   reportingToId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1709,6 +1897,10 @@ export type UserUpdateWithoutEscalatedLeavesInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1735,6 +1927,10 @@ export type UserUncheckedUpdateWithoutEscalatedLeavesInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   teamId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   reportingToId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1771,6 +1967,10 @@ export type UserUpdateWithoutApprovedLeavesInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1797,6 +1997,10 @@ export type UserUncheckedUpdateWithoutApprovedLeavesInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   teamId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   reportingToId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1822,6 +2026,10 @@ export type UserCreateWithoutAttendanceInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1848,6 +2056,10 @@ export type UserUncheckedCreateWithoutAttendanceInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   teamId?: number | null
   reportingToId?: number | null
   isActive?: boolean
@@ -1889,6 +2101,10 @@ export type UserUpdateWithoutAttendanceInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1915,6 +2131,10 @@ export type UserUncheckedUpdateWithoutAttendanceInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   teamId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   reportingToId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1940,6 +2160,10 @@ export type UserCreateWithoutNotificationsInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1966,6 +2190,10 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   teamId?: number | null
   reportingToId?: number | null
   isActive?: boolean
@@ -2007,6 +2235,10 @@ export type UserUpdateWithoutNotificationsInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2033,6 +2265,10 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   teamId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   reportingToId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2058,6 +2294,10 @@ export type UserCreateWithoutAuditLogsInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2084,6 +2324,10 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   teamId?: number | null
   reportingToId?: number | null
   isActive?: boolean
@@ -2125,6 +2369,10 @@ export type UserUpdateWithoutAuditLogsInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2151,6 +2399,10 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   teamId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   reportingToId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2176,6 +2428,10 @@ export type UserCreateWithoutOvertimeRecordsInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2202,6 +2458,10 @@ export type UserUncheckedCreateWithoutOvertimeRecordsInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   teamId?: number | null
   reportingToId?: number | null
   isActive?: boolean
@@ -2243,6 +2503,10 @@ export type UserUpdateWithoutOvertimeRecordsInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2269,6 +2533,10 @@ export type UserUncheckedUpdateWithoutOvertimeRecordsInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   teamId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   reportingToId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2295,6 +2563,10 @@ export type UserCreateManyReportingToInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   teamId?: number | null
   isActive?: boolean
   createdAt?: Date | string
@@ -2310,6 +2582,10 @@ export type UserUpdateWithoutReportingToInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2336,6 +2612,10 @@ export type UserUncheckedUpdateWithoutReportingToInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   teamId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2362,6 +2642,10 @@ export type UserUncheckedUpdateManyWithoutReportingToInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   teamId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2378,6 +2662,10 @@ export type UserCreateManyTeamInput = {
   section?: string | null
   joiningDate?: Date | string | null
   allowedLoginIp?: string | null
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: string | null
+  approvedDeviceLabel?: string | null
+  approvedDeviceBoundAt?: Date | string | null
   reportingToId?: number | null
   isActive?: boolean
   createdAt?: Date | string
@@ -2393,6 +2681,10 @@ export type UserUpdateWithoutTeamInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2419,6 +2711,10 @@ export type UserUncheckedUpdateWithoutTeamInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reportingToId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2445,6 +2741,10 @@ export type UserUncheckedUpdateManyWithoutTeamInput = {
   section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   allowedLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceBindingEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedDeviceHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedDeviceBoundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reportingToId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2573,6 +2873,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   section?: boolean
   joiningDate?: boolean
   allowedLoginIp?: boolean
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: boolean
+  approvedDeviceLabel?: boolean
+  approvedDeviceBoundAt?: boolean
   teamId?: boolean
   reportingToId?: boolean
   isActive?: boolean
@@ -2605,6 +2909,10 @@ export type UserSelectScalar = {
   section?: boolean
   joiningDate?: boolean
   allowedLoginIp?: boolean
+  deviceBindingEnabled?: boolean
+  approvedDeviceHash?: boolean
+  approvedDeviceLabel?: boolean
+  approvedDeviceBoundAt?: boolean
   teamId?: boolean
   reportingToId?: boolean
   isActive?: boolean
@@ -2612,7 +2920,7 @@ export type UserSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "password" | "role" | "designation" | "section" | "joiningDate" | "allowedLoginIp" | "teamId" | "reportingToId" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "password" | "role" | "designation" | "section" | "joiningDate" | "allowedLoginIp" | "deviceBindingEnabled" | "approvedDeviceHash" | "approvedDeviceLabel" | "approvedDeviceBoundAt" | "teamId" | "reportingToId" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   team?: boolean | Prisma.User$teamArgs<ExtArgs>
   ledTeams?: boolean | Prisma.User$ledTeamsArgs<ExtArgs>
@@ -2655,6 +2963,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     section: string | null
     joiningDate: Date | null
     allowedLoginIp: string | null
+    deviceBindingEnabled: boolean
+    approvedDeviceHash: string | null
+    approvedDeviceLabel: string | null
+    approvedDeviceBoundAt: Date | null
     teamId: number | null
     reportingToId: number | null
     isActive: boolean
@@ -3050,6 +3362,10 @@ export interface UserFieldRefs {
   readonly section: Prisma.FieldRef<"User", 'String'>
   readonly joiningDate: Prisma.FieldRef<"User", 'DateTime'>
   readonly allowedLoginIp: Prisma.FieldRef<"User", 'String'>
+  readonly deviceBindingEnabled: Prisma.FieldRef<"User", 'Boolean'>
+  readonly approvedDeviceHash: Prisma.FieldRef<"User", 'String'>
+  readonly approvedDeviceLabel: Prisma.FieldRef<"User", 'String'>
+  readonly approvedDeviceBoundAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly teamId: Prisma.FieldRef<"User", 'Int'>
   readonly reportingToId: Prisma.FieldRef<"User", 'Int'>
   readonly isActive: Prisma.FieldRef<"User", 'Boolean'>

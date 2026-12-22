@@ -22,6 +22,8 @@ import {
   User as UserIcon,
   Lock,
   Briefcase,
+  Laptop,
+  RotateCcw,
 } from "lucide-react";
 import ThemedSelect from "@/components/ui/ThemedSelect";
 
@@ -67,7 +69,10 @@ interface EmployeeItem {
   teamId: number | null;
   reportingToId?: number | null;
   joiningDate?: string | null;
-  allowedLoginIp?: string | null;
+  deviceBindingEnabled?: boolean;
+  hasBoundDevice?: boolean;
+  approvedDeviceLabel?: string | null;
+  approvedDeviceBoundAt?: string | null;
   isActive: boolean;
   team?: Team | null;
   reportingTo?: {
@@ -165,30 +170,61 @@ export default function EmployeesPage() {
     password: "",
     confirmPassword: "",
     joiningDate: "",
-    allowedLoginIp: "",
+    deviceBindingEnabled: true,
     role: "EMPLOYEE",
     teamId: "",
     reportingToId: "",
     isActive: true,
   });
 
-  const [detectingIp, setDetectingIp] = useState(false);
+  const [resettingDeviceId, setResettingDeviceId] = useState<number | null>(null);
 
-  const handleDetectCurrentIp = async () => {
+  const handleResetDevice = async (emp: EmployeeItem) => {
     try {
-      setDetectingIp(true);
-      const res = await fetch("/api/client-ip", { cache: "no-store" });
+      setResettingDeviceId(emp.id);
+      const res = await fetch("/api/admin/employees", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: emp.id,
+          resetDevice: true,
+        }),
+      });
       const data = await res.json();
-      if (data.success && data.ip) {
-        setFormData((prev) => ({ ...prev, allowedLoginIp: data.ip }));
-        showToast(`Detected IP: ${data.ip}`);
+      if (data.success) {
+        showToast(data.message || `Approved device reset for ${emp.name}.`);
+        setEmployees((prev) =>
+          prev.map((item) =>
+            item.id === emp.id
+              ? {
+                  ...item,
+                  hasBoundDevice: false,
+                  approvedDeviceLabel: null,
+                  approvedDeviceBoundAt: null,
+                }
+              : item
+          )
+        );
+        if (selectedEmployee?.id === emp.id) {
+          setSelectedEmployee((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  hasBoundDevice: false,
+                  approvedDeviceLabel: null,
+                  approvedDeviceBoundAt: null,
+                }
+              : prev
+          );
+        }
+        fetchEmployees();
       } else {
-        showToast("Could not detect your current public IP.", "error");
+        showToast(data.error || "Failed to reset approved device.", "error");
       }
     } catch {
-      showToast("Failed to detect current IP.", "error");
+      showToast("Network error resetting approved device.", "error");
     } finally {
-      setDetectingIp(false);
+      setResettingDeviceId(null);
     }
   };
 
@@ -541,7 +577,7 @@ export default function EmployeesPage() {
           email: formData.email,
           role: formData.role,
           joiningDate: formData.joiningDate,
-          allowedLoginIp: formData.allowedLoginIp,
+          deviceBindingEnabled: isEmployeeRole ? formData.deviceBindingEnabled : false,
           teamId: formData.teamId ? Number(formData.teamId) : null,
           reportingToId:
             isEmployeeRole && formData.reportingToId
@@ -638,7 +674,7 @@ export default function EmployeesPage() {
       password: "",
       confirmPassword: "",
       joiningDate: emp.joiningDate ? emp.joiningDate.slice(0, 10) : "",
-      allowedLoginIp: emp.allowedLoginIp || "",
+      deviceBindingEnabled: emp.deviceBindingEnabled !== false,
       role: emp.role,
       teamId: emp.teamId ? String(emp.teamId) : "",
       reportingToId: emp.reportingToId
@@ -663,7 +699,7 @@ export default function EmployeesPage() {
       password: "",
       confirmPassword: "",
       joiningDate: "",
-      allowedLoginIp: "",
+      deviceBindingEnabled: true,
       role: "EMPLOYEE",
       teamId: "",
       reportingToId: "",
@@ -845,12 +881,48 @@ export default function EmployeesPage() {
                             {emp.email}
                           </div>
                           {emp.role === "EMPLOYEE" && (
-                            <div className="text-[10px] text-indigo-600 font-medium mt-0.5 flex items-center gap-1">
-                              <span className="text-slate-400">Reporting Manager:</span>
-                              <span className="font-medium text-slate-700">
-                                {emp.reportingTo ? emp.reportingTo.name : "Unassigned"}
-                              </span>
-                            </div>
+                            <>
+                              <div className="text-[10px] text-indigo-600 font-medium mt-0.5 flex items-center gap-1">
+                                <span className="text-slate-400">Reporting Manager:</span>
+                                <span className="font-medium text-slate-700">
+                                  {emp.reportingTo ? emp.reportingTo.name : "Unassigned"}
+                                </span>
+                              </div>
+                              <div className="text-[10px] mt-1 flex items-center gap-1.5 flex-wrap">
+                                {emp.deviceBindingEnabled === false ? (
+                                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm bg-slate-100 text-slate-500 border border-slate-200">
+                                    <Laptop className="w-2.5 h-2.5" />
+                                    <span>Any device allowed</span>
+                                  </span>
+                                ) : emp.hasBoundDevice ? (
+                                  <>
+                                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                      <Laptop className="w-2.5 h-2.5" />
+                                      <span>{emp.approvedDeviceLabel || "Approved Device"}</span>
+                                    </span>
+                                    <button
+                                      type="button"
+                                      onClick={() => handleResetDevice(emp)}
+                                      disabled={resettingDeviceId === emp.id}
+                                      className="inline-flex items-center gap-0.5 text-slate-500 hover:text-blue-600 transition-colors cursor-pointer disabled:opacity-50"
+                                      title="Reset approved laptop so employee can bind a new device"
+                                    >
+                                      {resettingDeviceId === emp.id ? (
+                                        <Loader2 className="w-2.5 h-2.5 animate-spin" />
+                                      ) : (
+                                        <RotateCcw className="w-2.5 h-2.5" />
+                                      )}
+                                      <span>Reset Device</span>
+                                    </button>
+                                  </>
+                                ) : (
+                                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm bg-amber-50 text-amber-700 border border-amber-200">
+                                    <Laptop className="w-2.5 h-2.5" />
+                                    <span>Device pending first login</span>
+                                  </span>
+                                )}
+                              </div>
+                            </>
                           )}
                         </div>
                       </td>
@@ -1056,46 +1128,16 @@ export default function EmployeesPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">
-                    Joining Date
-                  </label>
-                  <input
-                    type="date"
-                    value={formData.joiningDate}
-                    onChange={(e) => setFormData({ ...formData, joiningDate: e.target.value })}
-                    className="w-full px-3 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 shadow-2xs"
-                  />
-                </div>
-                {isFormEmployeeRole && (
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <label className="block text-xs font-medium text-slate-700">
-                        Allowed Public IP <span className="text-slate-400 font-normal">(Optional)</span>
-                      </label>
-                      <button
-                        type="button"
-                        onClick={handleDetectCurrentIp}
-                        disabled={detectingIp}
-                        className="text-[11px] font-medium text-blue-600 hover:text-blue-700 disabled:opacity-50 cursor-pointer"
-                      >
-                        {detectingIp ? "Detecting..." : "Use Current IP"}
-                      </button>
-                    </div>
-                    <input
-                      type="text"
-                      inputMode="decimal"
-                      placeholder="Leave blank to allow any IP"
-                      value={formData.allowedLoginIp}
-                      onChange={(e) => setFormData({ ...formData, allowedLoginIp: e.target.value })}
-                      className="w-full px-3 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
-                    />
-                    <p className="text-[10px] text-slate-500">
-                      Optional. Leave blank to allow login from any network (local Wi-Fi IPs like 192.168.x.x are not sent to hosted servers).
-                    </p>
-                  </div>
-                )}
+              <div className="space-y-1">
+                <label className="block text-xs font-medium text-slate-700">
+                  Joining Date
+                </label>
+                <input
+                  type="date"
+                  value={formData.joiningDate}
+                  onChange={(e) => setFormData({ ...formData, joiningDate: e.target.value })}
+                  className="w-full px-3 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 shadow-2xs"
+                />
               </div>
 
               {/* Password & Confirm Password */}
@@ -1339,46 +1381,16 @@ export default function EmployeesPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">
-                    Joining Date
-                  </label>
-                  <input
-                    type="date"
-                    value={formData.joiningDate}
-                    onChange={(e) => setFormData({ ...formData, joiningDate: e.target.value })}
-                    className="w-full px-3 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 shadow-2xs"
-                  />
-                </div>
-                {isFormEmployeeRole && (
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <label className="block text-xs font-medium text-slate-700">
-                        Allowed Public IP <span className="text-slate-400 font-normal">(Optional)</span>
-                      </label>
-                      <button
-                        type="button"
-                        onClick={handleDetectCurrentIp}
-                        disabled={detectingIp}
-                        className="text-[11px] font-medium text-blue-600 hover:text-blue-700 disabled:opacity-50 cursor-pointer"
-                      >
-                        {detectingIp ? "Detecting..." : "Use Current IP"}
-                      </button>
-                    </div>
-                    <input
-                      type="text"
-                      inputMode="decimal"
-                      placeholder="Leave blank to allow any IP"
-                      value={formData.allowedLoginIp}
-                      onChange={(e) => setFormData({ ...formData, allowedLoginIp: e.target.value })}
-                      className="w-full px-3 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
-                    />
-                    <p className="text-[10px] text-slate-500">
-                      Optional. Leave blank to allow login from any network (local Wi-Fi IPs like 192.168.x.x are not sent to hosted servers).
-                    </p>
-                  </div>
-                )}
+              <div className="space-y-1">
+                <label className="block text-xs font-medium text-slate-700">
+                  Joining Date
+                </label>
+                <input
+                  type="date"
+                  value={formData.joiningDate}
+                  onChange={(e) => setFormData({ ...formData, joiningDate: e.target.value })}
+                  className="w-full px-3 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 shadow-2xs"
+                />
               </div>
 
               {/* Password & Confirm Password (Optional on edit) */}
@@ -1558,6 +1570,46 @@ export default function EmployeesPage() {
                   />
                 </button>
               </div>
+
+              {/* Approved Device Reset (Edit Modal) */}
+              {isFormEmployeeRole && selectedEmployee && (
+                <div className="flex items-center justify-between gap-3 p-3.5 rounded-md bg-slate-50 border border-slate-200/80">
+                  <div className="min-w-0">
+                    <span className="text-xs font-medium text-slate-800 flex items-center gap-1.5">
+                      <Laptop className="w-3.5 h-3.5 text-slate-500" />
+                      <span>
+                        {selectedEmployee.hasBoundDevice
+                          ? selectedEmployee.approvedDeviceLabel || "Approved Device"
+                          : "No device bound yet"}
+                      </span>
+                    </span>
+                    <p className="text-[11px] text-slate-500 mt-0.5">
+                      {selectedEmployee.hasBoundDevice && selectedEmployee.approvedDeviceBoundAt
+                        ? `Bound on ${new Date(selectedEmployee.approvedDeviceBoundAt).toLocaleDateString("en-US", {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric",
+                          })}`
+                        : "Employee's first login will register their laptop/browser."}
+                    </p>
+                  </div>
+                  {selectedEmployee.hasBoundDevice && (
+                    <button
+                      type="button"
+                      onClick={() => handleResetDevice(selectedEmployee)}
+                      disabled={resettingDeviceId === selectedEmployee.id}
+                      className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer disabled:opacity-50"
+                    >
+                      {resettingDeviceId === selectedEmployee.id ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      ) : (
+                        <RotateCcw className="w-3.5 h-3.5" />
+                      )}
+                      <span>Reset Device</span>
+                    </button>
+                  )}
+                </div>
+              )}
 
               {/* Modal Footer Actions */}
               <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-100">

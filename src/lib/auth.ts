@@ -1,7 +1,11 @@
 import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { prisma } from "./db";
-import { isAllowedClientIp } from "./client-ip";
+import {
+  ensureDeviceBindingColumns,
+  readDeviceTokenFromHeaders,
+  verifyDeviceTokenHash,
+} from "./device-binding";
 
 // Sanitize environment variables to strip quotes passed from deployment dashboards (e.g. Easypanel)
 function cleanEnv(key: string): string {
@@ -35,8 +39,8 @@ export class InvalidCredentialsError extends CredentialsSignin {
   code = "invalid_credentials";
 }
 
-export class EmployeeIpNotAllowedError extends CredentialsSignin {
-  code = "ip_not_allowed";
+export class EmployeeDeviceNotAllowedError extends CredentialsSignin {
+  code = "device_not_allowed";
 }
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
@@ -54,6 +58,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       credentials: {
         email: {},
         password: {},
+        deviceToken: {},
       },
 
       async authorize(credentials, request) {
@@ -65,6 +70,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         if (!email || !password) {
           throw new InvalidCredentialsError();
         }
+
+        await ensureDeviceBindingColumns();
 
         const user = await prisma.user.findUnique({
           where: {
@@ -85,11 +92,20 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           throw new InvalidCredentialsError();
         }
 
-        if (
-          user.role === "EMPLOYEE" &&
-          !isAllowedClientIp(request.headers, user.allowedLoginIp)
-        ) {
-          throw new EmployeeIpNotAllowedError();
+        if (user.role === "EMPLOYEE" && user.deviceBindingEnabled) {
+          const cookieToken = readDeviceTokenFromHeaders(request.headers);
+          const handoffToken =
+            typeof credentials?.deviceToken === "string"
+              ? credentials.deviceToken
+              : null;
+          const candidateToken = cookieToken || handoffToken;
+
+          if (
+            !user.approvedDeviceHash ||
+            !verifyDeviceTokenHash(candidateToken, user.approvedDeviceHash)
+          ) {
+            throw new EmployeeDeviceNotAllowedError();
+          }
         }
 
         return {

@@ -1,9 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { normalizeIpAddress } from "@/lib/client-ip";
+import { ensureDeviceBindingColumns } from "@/lib/device-binding";
 
 export const dynamic = "force-dynamic";
+
+function sanitizeEmployee<T extends { approvedDeviceHash?: string | null }>(emp: T) {
+  const { approvedDeviceHash, ...rest } = emp;
+  return {
+    ...rest,
+    hasBoundDevice: Boolean(approvedDeviceHash),
+  };
+}
 
 async function requireAdmin() {
   const session = await auth();
@@ -35,6 +43,7 @@ export async function GET(request: NextRequest) {
     if (forbidden) return forbidden;
 
     await ensureReportingToColumn();
+    await ensureDeviceBindingColumns();
 
     const { searchParams } = new URL(request.url);
     const statusParam = searchParams.get("status"); // "ACTIVE", "INACTIVE", "ALL"
@@ -159,7 +168,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      employees,
+      employees: employees.map(sanitizeEmployee),
       teams,
       teamLeads,
       roles,
@@ -188,6 +197,7 @@ export async function POST(request: NextRequest) {
     if (forbidden) return forbidden;
 
     await ensureReportingToColumn();
+    await ensureDeviceBindingColumns();
 
     const body = await request.json();
     const {
@@ -199,7 +209,7 @@ export async function POST(request: NextRequest) {
       reportingToId,
       isActive,
       joiningDate,
-      allowedLoginIp,
+      deviceBindingEnabled,
     } = body;
 
     if (!name || !email || !role || !password) {
@@ -250,22 +260,6 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    const hasAllowedLoginIp =
-      allowedLoginIp !== undefined &&
-      allowedLoginIp !== null &&
-      allowedLoginIp !== "";
-    const normalizedAllowedLoginIp =
-      hasAllowedLoginIp && typeof allowedLoginIp === "string"
-        ? normalizeIpAddress(allowedLoginIp)
-        : null;
-
-    if (hasAllowedLoginIp && !normalizedAllowedLoginIp) {
-      return NextResponse.json(
-        { success: false, error: "Enter a valid IP address (IPv4 or IPv6)." },
-        { status: 400 }
-      );
-    }
-
     // Role-specific validation: Employee MUST report to a specific Manager
     if (userRole === "EMPLOYEE") {
       if (!reportingToId) {
@@ -298,8 +292,12 @@ export async function POST(request: NextRequest) {
         password: password.trim(),
         role: userRole as any,
         joiningDate: parsedJoiningDate,
-        allowedLoginIp:
-          userRole === "EMPLOYEE" ? normalizedAllowedLoginIp : null,
+        deviceBindingEnabled:
+          userRole === "EMPLOYEE"
+            ? deviceBindingEnabled !== undefined
+              ? Boolean(deviceBindingEnabled)
+              : true
+            : false,
         teamId: teamId ? Number(teamId) : null,
         reportingToId:
           userRole === "EMPLOYEE" && reportingToId ? Number(reportingToId) : null,
@@ -355,7 +353,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       message: `Employee ${newUser.name} created successfully!`,
-      employee: newUser,
+      employee: sanitizeEmployee(newUser),
     });
   } catch (error: any) {
     console.error("Create employee error:", error);
@@ -373,6 +371,7 @@ export async function PATCH(request: NextRequest) {
     if (forbidden) return forbidden;
 
     await ensureReportingToColumn();
+    await ensureDeviceBindingColumns();
 
     const body = await request.json();
     const {
@@ -385,7 +384,8 @@ export async function PATCH(request: NextRequest) {
       isActive,
       password,
       joiningDate,
-      allowedLoginIp,
+      deviceBindingEnabled,
+      resetDevice,
     } = body;
 
     if (!id) {
@@ -426,27 +426,21 @@ export async function PATCH(request: NextRequest) {
       updateData.role = userRole;
     }
 
-    if (allowedLoginIp !== undefined) {
-      if (allowedLoginIp === null || allowedLoginIp === "") {
-        updateData.allowedLoginIp = null;
-      } else {
-        const normalizedAllowedLoginIp =
-          typeof allowedLoginIp === "string"
-            ? normalizeIpAddress(allowedLoginIp)
-            : null;
-        if (!normalizedAllowedLoginIp) {
-          return NextResponse.json(
-            { success: false, error: "Enter a valid IP address (IPv4 or IPv6)." },
-            { status: 400 }
-          );
-        }
-        updateData.allowedLoginIp =
-          userRole === "EMPLOYEE" || userRole === undefined
-            ? normalizedAllowedLoginIp
-            : null;
-      }
-    } else if (userRole !== undefined && userRole !== "EMPLOYEE") {
-      updateData.allowedLoginIp = null;
+    if (deviceBindingEnabled !== undefined) {
+      updateData.deviceBindingEnabled = Boolean(deviceBindingEnabled);
+    }
+
+    if (resetDevice === true) {
+      updateData.approvedDeviceHash = null;
+      updateData.approvedDeviceLabel = null;
+      updateData.approvedDeviceBoundAt = null;
+    }
+
+    if (userRole !== undefined && userRole !== "EMPLOYEE") {
+      updateData.deviceBindingEnabled = false;
+      updateData.approvedDeviceHash = null;
+      updateData.approvedDeviceLabel = null;
+      updateData.approvedDeviceBoundAt = null;
     }
 
     if (teamId !== undefined) updateData.teamId = teamId ? Number(teamId) : null;
@@ -507,10 +501,28 @@ export async function PATCH(request: NextRequest) {
       },
     });
 
+    if (resetDevice === true) {
+      try {
+        await prisma.auditLog.create({
+          data: {
+            action: "DEVICE_RESET",
+            entity: "User",
+            entityId: updated.id,
+            details: `Reset approved login device for ${updated.name} (${updated.email})`.substring(0, 191),
+          },
+        });
+      } catch (auditErr) {
+        console.warn("Audit log error on device reset:", auditErr);
+      }
+    }
+
     return NextResponse.json({
       success: true,
-      message: `Employee ${updated.name} updated successfully!`,
-      employee: updated,
+      message:
+        resetDevice === true
+          ? `Approved device reset for ${updated.name}. They can bind a new laptop on next login.`
+          : `Employee ${updated.name} updated successfully!`,
+      employee: sanitizeEmployee(updated),
     });
   } catch (error: any) {
     console.error("Update employee error:", error);
