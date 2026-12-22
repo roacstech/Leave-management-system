@@ -88,7 +88,8 @@ export async function loginWithCredentials(formData: {
           return {
             success: false,
             error: "DEVICE_NOT_ALLOWED",
-            message: `This employee account is locked to another device (${user.approvedDeviceLabel || "Approved Device"}). Sign in from your approved laptop/browser or ask your administrator to reset your device.`,
+            message:
+              "Unrecognized device. Please sign in from your approved laptop or contact Admin.",
           };
         }
 
@@ -119,8 +120,7 @@ export async function loginWithCredentials(formData: {
             return {
               success: false,
               error: "DEVICE_NOT_ALLOWED",
-              message:
-                "This laptop/browser is already bound to another employee account. Please use your own laptop or ask your administrator to reset the device.",
+              message: "This device is already linked to another account.",
             };
           }
         } else {
@@ -148,7 +148,7 @@ export async function loginWithCredentials(formData: {
             success: false,
             error: "DEVICE_NOT_ALLOWED",
             message:
-              "This employee account was just bound to another device. Contact your administrator to reset it.",
+              "Account was just linked to another device. Please contact Admin.",
           };
         }
 
@@ -198,7 +198,7 @@ export async function loginWithCredentials(formData: {
           success: false,
           error: "DEVICE_NOT_ALLOWED",
           message:
-            "This employee account is locked to another device. Sign in from your approved laptop/browser or ask your administrator to reset it.",
+            "Unrecognized device. Please sign in from your approved laptop or contact Admin.",
         };
       }
       return {
