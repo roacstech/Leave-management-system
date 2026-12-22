@@ -15,8 +15,8 @@ import {
 import { loginWithCredentials } from "./actions";
 
 export default function LoginPage() {
-  const [email, setEmail] = useState("admin@lms.com");
-  const [password, setPassword] = useState("admin123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -75,11 +75,11 @@ export default function LoginPage() {
     <main 
       data-theme="light"
       className="min-h-screen flex flex-col justify-between py-10 px-4 sm:px-6 lg:px-8 bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: 'url("/login-bg.png")' }}
+      style={{ backgroundImage: 'url("/login-bg.jpg")' }}
     >
       {/* Main Login Card */}
-      <div className="relative z-10 w-full max-w-md mx-auto my-auto pt-6 pb-4">
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xl shadow-slate-200/50 p-7 sm:p-9 flex flex-col">
+      <div className="relative z-10 w-full max-w-md mx-auto lg:ml-auto lg:mr-16 xl:mr-28 my-auto pt-6 pb-4">
+        <div className="bg-white/95 backdrop-blur-xs rounded-lg border border-white/60 shadow-2xl shadow-blue-950/20 p-7 sm:p-9 flex flex-col">
           <div className="flex flex-col items-center text-center mb-8">
             <img src="/logo.png" alt="ROACS" className="h-14 w-auto object-contain mb-3 translate-x-3" />
             <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-2">
@@ -92,81 +92,77 @@ export default function LoginPage() {
 
           {/* Error Banner */}
           {error && (
-            <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50/80 p-3 text-xs font-medium text-rose-700 animate-in fade-in">
+            <div className="mb-5 flex items-start gap-2.5 rounded-md border border-rose-200 bg-rose-50/80 p-3 text-xs font-medium text-rose-700 animate-in fade-in">
               <AlertCircle className="w-4 h-4 shrink-0 text-rose-600 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
 
           {/* Sign In Form */}
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Email Field */}
-            <div>
+          <form onSubmit={handleSubmit} className="space-y-6 pt-1">
+            {/* Email Field (Floating Label) */}
+            <div className="relative">
+              <Mail className="w-[18px] h-[18px] text-slate-400 absolute left-0.5 bottom-3.5 pointer-events-none transition-colors peer-focus:text-[#013F7C]" />
+              <input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder=" "
+                autoComplete="email"
+                required
+                disabled={loading}
+                className="peer w-full border-0 border-b-2 border-slate-300 bg-transparent rounded-none pl-8 pr-2 pt-5 pb-2.5 text-sm text-slate-900 outline-none focus:border-[#013F7C] transition-colors disabled:opacity-50"
+              />
               <label
                 htmlFor="email"
-                className="block text-xs font-semibold text-slate-700 mb-1.5"
+                className="pointer-events-none absolute left-8 top-5 text-sm text-slate-400 transition-all duration-200 ease-out origin-left peer-focus:top-0 peer-focus:left-0 peer-focus:text-xs peer-focus:font-medium peer-focus:text-[#013F7C] peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:left-0 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:font-medium peer-[:not(:placeholder-shown)]:text-slate-600"
               >
                 Email Address
               </label>
-              <div className="relative">
-                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  id="email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@company.com"
-                  autoComplete="email"
-                  required
-                  disabled={loading}
-                  className="w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3.5 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 outline-none focus:border-slate-900 focus:ring-4 focus:ring-slate-900/5 transition-all disabled:opacity-50"
-                />
-              </div>
             </div>
 
-            {/* Password Field */}
-            <div>
+            {/* Password Field (Floating Label) */}
+            <div className="relative">
+              <Lock className="w-[18px] h-[18px] text-slate-400 absolute left-0.5 bottom-3.5 pointer-events-none transition-colors peer-focus:text-[#013F7C]" />
+              <input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder=" "
+                autoComplete="current-password"
+                required
+                disabled={loading}
+                className="peer w-full border-0 border-b-2 border-slate-300 bg-transparent rounded-none pl-8 pr-9 pt-5 pb-2.5 text-sm text-slate-900 outline-none focus:border-[#013F7C] transition-colors disabled:opacity-50"
+              />
               <label
                 htmlFor="password"
-                className="block text-xs font-semibold text-slate-700 mb-1.5"
+                className="pointer-events-none absolute left-8 top-5 text-sm text-slate-400 transition-all duration-200 ease-out origin-left peer-focus:top-0 peer-focus:left-0 peer-focus:text-xs peer-focus:font-medium peer-focus:text-[#013F7C] peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:left-0 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:font-medium peer-[:not(:placeholder-shown)]:text-slate-600"
               >
                 Password
               </label>
-              <div className="relative">
-                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••••••"
-                  autoComplete="current-password"
-                  required
-                  disabled={loading}
-                  className="w-full rounded-xl border border-slate-200 bg-white pl-10 pr-10 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 outline-none focus:border-slate-900 focus:ring-4 focus:ring-slate-900/5 transition-all disabled:opacity-50"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
-                >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-0.5 bottom-3 text-slate-400 hover:text-[#013F7C] cursor-pointer transition-colors"
+              >
+                {showPassword ? <EyeOff className="w-[18px] h-[18px]" /> : <Eye className="w-[18px] h-[18px]" />}
+              </button>
             </div>
 
             {/* Submit Button */}
             <button
               type="submit"
               disabled={loading}
-              className="mt-2 w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs shadow-xs transition-all flex items-center justify-center gap-2 disabled:opacity-60 active:scale-[0.99] cursor-pointer"
+              className="mt-3 w-full py-3 rounded-md bg-[#013F7C] hover:bg-[#013264] text-white font-medium text-sm shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-60 active:scale-[0.99] cursor-pointer"
             >
               {loading ? (
                 <span>Signing in...</span>
               ) : (
                 <>
                   <span>Sign In</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-4 h-4" />
                 </>
               )}
             </button>
@@ -177,8 +173,8 @@ export default function LoginPage() {
       </div>
 
       {/* Clean Footer */}
-      <div className="relative z-10 text-center text-xs text-slate-400 flex items-center justify-center gap-2">
-        <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+      <div className="relative z-10 text-center text-xs font-medium text-white drop-shadow-xs flex items-center justify-center gap-2">
+        <ShieldCheck className="w-4 h-4 text-white" />
         <span>Enterprise HRMS • Role-Based Access Control</span>
       </div>
     </main>
