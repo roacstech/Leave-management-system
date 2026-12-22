@@ -444,42 +444,42 @@ export default function EmployeeDashboardPage() {
           {(activeTab === "overview" || activeTab === "leave") && (
             <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
               {/* Total Available Quota */}
-              <div className="bg-white px-5 py-4 rounded-lg border border-slate-200/90 shadow-xs flex flex-col justify-center">
-                <div className="text-xs font-normal text-slate-500 flex items-center justify-between">
+              <div className="bg-[#E3F2FD] px-5 py-4 rounded-lg border border-blue-200/70 shadow-xs flex flex-col justify-center">
+                <div className="text-xs font-normal text-slate-600 flex items-center justify-between">
                   <span>Available Quota</span>
-                  <CalendarCheck className="w-4 h-4 text-slate-400" />
+                  <CalendarCheck className="w-4 h-4 text-blue-600/80" />
                 </div>
                 <div className="mt-2 text-3xl font-medium text-slate-900 tabular-nums">
                   {loading ? "--" : `${summary.remainingDays}`}
-                  <span className="ml-1.5 text-sm font-normal text-slate-400">days</span>
+                  <span className="ml-1.5 text-sm font-normal text-slate-500">days</span>
                 </div>
-                <div className="mt-1 text-xs text-slate-400">Remaining leave balance</div>
+                <div className="mt-1 text-xs text-slate-500">Remaining leave balance</div>
               </div>
 
               {/* Total Leaves Used */}
-              <div className="bg-white px-5 py-4 rounded-lg border border-slate-200/90 shadow-xs flex flex-col justify-center">
-                <div className="text-xs font-normal text-slate-500 flex items-center justify-between">
+              <div className="bg-[#E8F5E8] px-5 py-4 rounded-lg border border-emerald-200/70 shadow-xs flex flex-col justify-center">
+                <div className="text-xs font-normal text-slate-600 flex items-center justify-between">
                   <span>Leaves Taken (2026)</span>
-                  <CalendarDays className="w-4 h-4 text-slate-400" />
+                  <CalendarDays className="w-4 h-4 text-emerald-600/80" />
                 </div>
                 <div className="mt-2 text-3xl font-medium text-slate-900 tabular-nums">
                   {loading ? "--" : `${summary.usedDays}`}
-                  <span className="ml-1.5 text-sm font-normal text-slate-400">days</span>
+                  <span className="ml-1.5 text-sm font-normal text-slate-500">days</span>
                 </div>
-                <div className="mt-1 text-xs text-slate-400">Approved this year</div>
+                <div className="mt-1 text-xs text-slate-500">Approved this year</div>
               </div>
 
               {/* In Review Approvals */}
-              <div className="bg-white px-5 py-4 rounded-lg border border-slate-200/90 shadow-xs flex flex-col justify-center">
-                <div className="text-xs font-normal text-slate-500 flex items-center justify-between">
+              <div className="bg-[#FFF3E0] px-5 py-4 rounded-lg border border-amber-200/70 shadow-xs flex flex-col justify-center">
+                <div className="text-xs font-normal text-slate-600 flex items-center justify-between">
                   <span>Pending Requests</span>
-                  <Clock3 className="w-4 h-4 text-slate-400" />
+                  <Clock3 className="w-4 h-4 text-amber-600/80" />
                 </div>
                 <div className="mt-2 text-3xl font-medium text-slate-900 tabular-nums">
                   {loading ? "--" : `${summary.pendingCount}`}
-                  <span className="ml-1.5 text-sm font-normal text-slate-400">in review</span>
+                  <span className="ml-1.5 text-sm font-normal text-slate-500">in review</span>
                 </div>
-                <div className="mt-1 text-xs text-slate-400">Awaiting approval</div>
+                <div className="mt-1 text-xs text-slate-500">Awaiting approval</div>
               </div>
 
               {/* Upcoming Public Holiday */}
