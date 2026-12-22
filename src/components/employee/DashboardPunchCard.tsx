@@ -152,6 +152,22 @@ export default function DashboardPunchCard({
     return { hrs, min, sec };
   };
 
+  const isLateEntry = (() => {
+    if (!todayStatus?.checkIn) return false;
+    if (todayStatus.status === "LATE") return true;
+    const d = new Date(todayStatus.checkIn);
+    if (isNaN(d.getTime())) return false;
+    const totalMinutes = d.getHours() * 60 + d.getMinutes();
+    return totalMinutes > 10 * 60 + 10; // After 10:10 AM grace period
+  })();
+
+  const lateMinutes = (() => {
+    if (!todayStatus?.checkIn || !isLateEntry) return 0;
+    const d = new Date(todayStatus.checkIn);
+    if (isNaN(d.getTime())) return 0;
+    return Math.max(0, d.getHours() * 60 + d.getMinutes() - (10 * 60 + 10));
+  })();
+
   const formatClock = (iso: string | null) => {
     if (!iso) return "--:--";
     return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -225,56 +241,67 @@ export default function DashboardPunchCard({
         </div>
 
         {/* Status Indicator */}
-        <div className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-slate-500">
-          <span
-            className={`w-1.5 h-1.5 rounded-full ${
-              isWorking
-                ? "bg-emerald-500 animate-pulse"
+        <div className="mt-1.5 flex items-center justify-center gap-2 flex-wrap text-xs text-slate-500">
+          <span className="inline-flex items-center gap-1.5">
+            <span
+              className={`w-1.5 h-1.5 rounded-full ${
+                isWorking
+                  ? "bg-emerald-500 animate-pulse"
+                  : isDone
+                  ? "bg-slate-400"
+                  : "bg-slate-300"
+              }`}
+            />
+            <span>
+              {isWorking
+                ? "Clocked in"
                 : isDone
-                ? "bg-slate-400"
-                : "bg-slate-300"
-            }`}
-          />
-          <span>
-            {isWorking
-              ? "Clocked in"
-              : isDone
-              ? "Shift completed"
-              : "Not clocked in"}
+                ? "Shift completed"
+                : "Not clocked in"}
+            </span>
           </span>
+          {isLateEntry && (
+            <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-[10px] font-medium bg-amber-50 text-amber-700 border border-amber-200/80">
+              {lateMinutes > 0 ? `Late (${lateMinutes}m)` : "Late"}
+            </span>
+          )}
         </div>
 
-        {/* Live Timer: hrs | min | sec */}
-        <div className="mt-4 w-full rounded-md bg-slate-50/90 border border-slate-200/70 py-3.5 px-2">
-          <div className="flex items-center justify-center divide-x divide-slate-200">
-            <div className="flex-1 flex flex-col items-center px-2">
-              <span className="text-2xl font-medium text-slate-800 font-mono tabular-nums leading-none">
-                {loading ? "--" : hrs}
-              </span>
-              <span className="mt-1.5 text-[11px] font-normal uppercase tracking-widest text-slate-400">
-                hrs
-              </span>
-            </div>
-            <div className="flex-1 flex flex-col items-center px-2">
-              <span className="text-2xl font-medium text-slate-800 font-mono tabular-nums leading-none">
-                {loading ? "--" : min}
-              </span>
-              <span className="mt-1.5 text-[11px] font-normal uppercase tracking-widest text-slate-400">
-                min
-              </span>
-            </div>
-            <div className="flex-1 flex flex-col items-center px-2">
-              <span
-                className={`text-2xl font-medium font-mono tabular-nums leading-none ${
-                  isWorking ? "text-blue-600" : "text-slate-800"
-                }`}
-              >
-                {loading ? "--" : sec}
-              </span>
-              <span className="mt-1.5 text-[11px] font-normal uppercase tracking-widest text-slate-400">
-                sec
-              </span>
-            </div>
+        {/* Live Timer: [0][0] : [0][0] : [0][0] */}
+        <div className="mt-4 w-full">
+          <div className="flex items-start justify-center gap-1">
+            {[
+              { label: "HRS", value: loading ? "--" : hrs, active: false },
+              { label: "MIN", value: loading ? "--" : min, active: false },
+              { label: "SEC", value: loading ? "--" : sec, active: isWorking },
+            ].map((group, groupIdx) => (
+              <React.Fragment key={group.label}>
+                <div className="flex flex-col items-center">
+                  <div className="flex items-center gap-1">
+                    {group.value.slice(0, 2).split("").map((digit, digitIdx) => (
+                      <div
+                        key={digitIdx}
+                        className={`w-8 h-10 rounded-md border flex items-center justify-center text-xl font-medium tabular-nums shadow-2xs ${
+                          group.active
+                            ? "bg-blue-50 border-blue-200 text-blue-600"
+                            : "bg-slate-50 border-slate-200 text-slate-800"
+                        }`}
+                      >
+                        {digit}
+                      </div>
+                    ))}
+                  </div>
+                  <span className="mt-1.5 text-[10px] font-normal uppercase tracking-widest text-slate-400">
+                    {group.label}
+                  </span>
+                </div>
+                {groupIdx < 2 && (
+                  <span className="h-10 flex items-center text-lg font-medium text-slate-300 select-none">
+                    :
+                  </span>
+                )}
+              </React.Fragment>
+            ))}
           </div>
         </div>
 
@@ -316,19 +343,8 @@ export default function DashboardPunchCard({
                 )}
                 <span>{punching ? "Punching Out..." : "Punch Out"}</span>
               </button>
-              <div className="flex items-center justify-center gap-3 text-[11px] text-slate-500">
+              <div className="flex items-center justify-center gap-2 text-[11px] text-slate-500">
                 <span>In at {formatClock(todayStatus?.checkIn || null)}</span>
-                <span className="text-slate-300">•</span>
-                <button
-                  type="button"
-                  onClick={() => handlePunch("RESET")}
-                  disabled={punching}
-                  className="inline-flex items-center gap-1 text-slate-400 hover:text-slate-700 transition-colors cursor-pointer disabled:opacity-50"
-                  title="Reset today's punch (dev)"
-                >
-                  <RotateCcw className="w-3 h-3" />
-                  <span>Reset</span>
-                </button>
               </div>
             </div>
           )}
@@ -344,16 +360,6 @@ export default function DashboardPunchCard({
                 {" · "}
                 Out: <span className="text-slate-700 font-medium">{formatClock(todayStatus?.checkOut || null)}</span>
               </p>
-              <button
-                type="button"
-                onClick={() => handlePunch("RESET")}
-                disabled={punching}
-                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md bg-white hover:bg-slate-50 border border-slate-200 text-slate-500 hover:text-slate-700 text-[11px] font-medium transition-colors cursor-pointer disabled:opacity-50"
-                title="Reset today's punch (dev)"
-              >
-                <RotateCcw className="w-3 h-3" />
-                <span>Reset Timer</span>
-              </button>
             </div>
           )}
 
