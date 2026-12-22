@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { Bell, CheckCheck, Inbox, Clock } from "lucide-react";
+import { Bell, CheckCheck, Clock, X } from "lucide-react";
 
 interface NotificationItem {
   id: number;
@@ -127,87 +127,109 @@ export default function NotificationDropdown() {
           setIsOpen(!isOpen);
           if (!isOpen) fetchNotifications();
         }}
-        className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors focus:outline-none flex items-center justify-center"
+        className="p-2 rounded-md text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors focus:outline-none flex items-center justify-center cursor-pointer"
         aria-label="Notifications"
         title="View Notifications"
       >
         <div className="relative inline-flex items-center justify-center">
-          <Bell className="w-4.5 h-4.5 text-base-content/70" />
+          <Bell className="w-[18px] h-[18px] text-slate-600" />
           {unreadCount > 0 && (
-            <span className="absolute -top-1 -right-1.5 flex h-3.5 min-w-[14px] px-0.5 items-center justify-center rounded-full bg-rose-600 text-[9px] font-bold text-white leading-none shadow-2xs">
+            <span className="absolute -top-1 -right-1.5 flex h-3.5 min-w-[14px] px-0.5 items-center justify-center rounded-full bg-rose-600 text-[9px] font-medium text-white leading-none shadow-2xs">
               {unreadCount > 9 ? "9+" : unreadCount}
             </span>
           )}
         </div>
       </button>
 
-      {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white shadow-2xl z-50 overflow-hidden text-left animate-in fade-in zoom-in-95 duration-100">
+      <div
+        className={`fixed right-1 top-[64px] pt-1 px-1 pb-4 z-40 overflow-hidden ${
+          isOpen ? "pointer-events-auto" : "pointer-events-none"
+        }`}
+        aria-hidden={!isOpen}
+      >
+        <div
+          className={`w-80 sm:w-[360px] rounded-lg bg-white border border-slate-200 shadow-xl shadow-slate-900/10 overflow-hidden text-left transition-all duration-300 ease-out ${
+            isOpen
+              ? "translate-y-0 opacity-100"
+              : "-translate-y-[110%] opacity-0"
+          }`}
+        >
           {/* Header */}
-          <div className="px-4 py-3 bg-slate-50 flex items-center justify-between">
+          <div className="px-4 py-3 bg-slate-50/90 border-b border-slate-100 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-slate-800 uppercase tracking-wider">
+              <span className="text-xs font-medium text-slate-800 uppercase tracking-wider">
                 Notifications
               </span>
               {unreadCount > 0 && (
-                <span className="px-1.5 py-0.5 text-[10px] font-bold bg-indigo-50 text-indigo-700 rounded-full">
+                <span className="px-2 py-0.5 text-[10px] font-medium bg-blue-50 text-blue-700 border border-blue-100 rounded-sm">
                   {unreadCount} new
                 </span>
               )}
             </div>
 
-            {unreadCount > 0 && (
+            <div className="flex items-center gap-2">
+              {unreadCount > 0 && (
+                <button
+                  type="button"
+                  onClick={handleMarkAllRead}
+                  disabled={loading}
+                  className="flex items-center gap-1 text-[11px] font-medium text-blue-600 hover:text-blue-800 disabled:opacity-50 transition-colors cursor-pointer"
+                >
+                  <CheckCheck className="w-3.5 h-3.5" />
+                  Mark all read
+                </button>
+              )}
               <button
                 type="button"
-                onClick={handleMarkAllRead}
-                disabled={loading}
-                className="flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 disabled:opacity-50 transition-colors cursor-pointer"
+                onClick={() => setIsOpen(false)}
+                aria-label="Close notifications"
+                className="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition-colors cursor-pointer"
               >
-                <CheckCheck className="w-3.5 h-3.5" />
-                Mark all read
+                <X className="w-4 h-4" />
               </button>
-            )}
+            </div>
           </div>
 
           {/* Notifications List */}
-          <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
+          <div className="min-h-[340px] max-h-[420px] overflow-y-auto divide-y divide-slate-100 [scrollbar-width:thin]">
             {notifications.length === 0 ? (
-              <div className="p-8 text-center text-slate-400">
-                <Inbox className="w-8 h-8 mx-auto mb-2 text-slate-300" />
-                <p className="text-xs font-medium text-slate-600">No notifications yet</p>
-                <p className="text-[11px] text-slate-400 mt-0.5">
-                  You will receive alerts here when leaves or attendance updates occur.
-                </p>
+              <div className="min-h-[340px] px-6 flex flex-col items-center justify-center text-center text-slate-400">
+                <img
+                  src="/empty-notification.png"
+                  alt="No notifications"
+                  className="w-28 h-28 object-contain mb-3"
+                />
+                <p className="text-sm font-medium text-slate-700">No notifications yet</p>
               </div>
             ) : (
               notifications.map((notif) => (
                 <div
                   key={notif.id}
                   onClick={() => !notif.isRead && handleMarkOneRead(notif.id)}
-                  className={`p-3.5 transition-colors cursor-pointer text-left hover:bg-slate-50 ${
-                    !notif.isRead ? "bg-indigo-50/40" : "bg-white"
+                  className={`px-4 py-3.5 transition-colors cursor-pointer text-left hover:bg-slate-50 ${
+                    !notif.isRead ? "bg-blue-50/40" : "bg-white"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-2 min-w-0">
                       {!notif.isRead && (
-                        <span className="w-2 h-2 rounded-full bg-indigo-600 shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
                       )}
                       <h4
-                        className={`text-xs ${
-                          !notif.isRead ? "font-bold text-slate-900" : "font-semibold text-slate-700"
+                        className={`text-xs truncate ${
+                          !notif.isRead ? "font-medium text-slate-900" : "font-normal text-slate-700"
                         }`}
                       >
                         {notif.title}
                       </h4>
                     </div>
-                    <span className="text-[10px] text-slate-400 flex items-center gap-1 shrink-0">
+                    <span className="text-[10px] text-slate-400 flex items-center gap-1 shrink-0 whitespace-nowrap">
                       <Clock className="w-3 h-3" />
                       {formatTimeAgo(notif.createdAt)}
                     </span>
                   </div>
 
-                  <p className="text-xs text-slate-600 mt-1 leading-relaxed pl-3.5">
+                  <p className="text-xs text-slate-500 mt-1 leading-relaxed pl-3.5">
                     {notif.message}
                   </p>
                 </div>
@@ -216,13 +238,13 @@ export default function NotificationDropdown() {
           </div>
 
           {/* Footer */}
-          <div className="px-4 py-2.5 bg-slate-50 text-center">
+          <div className="px-4 py-2.5 bg-slate-50/90 border-t border-slate-100 text-center">
             <p className="text-[11px] text-slate-400">
-              Showing latest {notifications.length} alerts
+              Showing latest {notifications.length} alert{notifications.length === 1 ? "" : "s"}
             </p>
           </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }

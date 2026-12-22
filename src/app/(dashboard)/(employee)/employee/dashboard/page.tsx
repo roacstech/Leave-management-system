@@ -36,6 +36,7 @@ import {
 import ApplyLeaveDrawer, { LeaveTypeOption } from "@/components/leave/ApplyLeaveDrawer";
 import LeaveTimelineModal from "@/components/leave/LeaveTimelineModal";
 import DashboardPunchCard from "@/components/employee/DashboardPunchCard";
+import HolidayCard from "@/components/employee/HolidayCard";
 
 interface LeaveBalance {
   id: number;
@@ -482,20 +483,18 @@ export default function EmployeeDashboardPage() {
               </div>
 
               {/* Upcoming Public Holiday */}
-              <div className="bg-white px-5 py-4 rounded-lg border border-slate-200/90 shadow-xs flex flex-col justify-center">
-                <div className="text-xs font-normal text-slate-500 flex items-center justify-between">
-                  <span>Next Public Holiday</span>
-                  <Calendar className="w-4 h-4 text-slate-400" />
-                </div>
-                <div className="mt-2 text-base font-medium text-slate-900 truncate">
-                  {nextHoliday ? (nextHoliday.title || nextHoliday.name) : "No upcoming holidays"}
-                </div>
-                <div className="mt-1 text-xs text-slate-400 tabular-nums">
-                  {nextHoliday
-                    ? new Date(nextHoliday.fromDate || nextHoliday.date || "").toLocaleDateString("en-US", { month: "short", day: "numeric", weekday: "short" })
-                    : "Office open"}
-                </div>
-              </div>
+              <HolidayCard
+                title={nextHoliday ? (nextHoliday.title || nextHoliday.name || null) : null}
+                dateLabel={
+                  nextHoliday
+                    ? new Date(nextHoliday.fromDate || nextHoliday.date || "").toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        weekday: "short",
+                      })
+                    : "Office open"
+                }
+              />
             </div>
           )}
 
@@ -526,6 +525,7 @@ export default function EmployeeDashboardPage() {
                     const days = getDaysCount(req.startDate, req.endDate);
                     const isApproved = req.status === "APPROVED";
                     const isRejected = req.status === "REJECTED";
+                    const isCancelled = req.status === "CANCELLED";
 
                     return (
                       <div
@@ -552,10 +552,18 @@ export default function EmployeeDashboardPage() {
                                 ? "bg-emerald-50/70 text-emerald-700 border-emerald-200/70"
                                 : isRejected
                                 ? "bg-rose-50/70 text-rose-700 border-rose-200/70"
-                                : "bg-slate-100 text-slate-600 border-slate-200/80"
+                                : isCancelled
+                                ? "bg-slate-100 text-slate-600 border-slate-200/80"
+                                : "bg-amber-50/70 text-amber-700 border-amber-200/70"
                             }`}
                           >
-                            {isApproved ? "Approved" : isRejected ? "Rejected" : "In Review"}
+                            {isApproved
+                              ? "Approved"
+                              : isRejected
+                              ? "Rejected"
+                              : isCancelled
+                              ? "Cancelled"
+                              : "In Review"}
                           </span>
 
                           <button
@@ -567,7 +575,13 @@ export default function EmployeeDashboardPage() {
                                 startDate: formatDate(req.startDate),
                                 endDate: formatDate(req.endDate),
                                 days,
-                                status: isApproved ? "Approved" : isRejected ? "Rejected" : "In Review",
+                                status: isApproved
+                                  ? "Approved"
+                                  : isRejected
+                                  ? "Rejected"
+                                  : isCancelled
+                                  ? "Cancelled"
+                                  : "Pending",
                                 reason: req.reason || undefined,
                               })
                             }
