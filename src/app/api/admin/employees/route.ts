@@ -261,14 +261,7 @@ export async function POST(request: NextRequest) {
 
     if (hasAllowedLoginIp && !normalizedAllowedLoginIp) {
       return NextResponse.json(
-        { success: false, error: "Enter a valid public IP address." },
-        { status: 400 }
-      );
-    }
-
-    if (userRole === "EMPLOYEE" && !normalizedAllowedLoginIp) {
-      return NextResponse.json(
-        { success: false, error: "An allowed public IP address is required for employees." },
+        { success: false, error: "Enter a valid IP address (IPv4 or IPv6)." },
         { status: 400 }
       );
     }
@@ -433,21 +426,8 @@ export async function PATCH(request: NextRequest) {
       updateData.role = userRole;
     }
 
-    if (role !== undefined && userRole === "EMPLOYEE" && allowedLoginIp === undefined) {
-      return NextResponse.json(
-        { success: false, error: "An allowed public IP address is required for employees." },
-        { status: 400 }
-      );
-    }
-
     if (allowedLoginIp !== undefined) {
       if (allowedLoginIp === null || allowedLoginIp === "") {
-        if (userRole === "EMPLOYEE") {
-          return NextResponse.json(
-            { success: false, error: "An allowed public IP address is required for employees." },
-            { status: 400 }
-          );
-        }
         updateData.allowedLoginIp = null;
       } else {
         const normalizedAllowedLoginIp =
@@ -456,7 +436,7 @@ export async function PATCH(request: NextRequest) {
             : null;
         if (!normalizedAllowedLoginIp) {
           return NextResponse.json(
-            { success: false, error: "Enter a valid public IP address." },
+            { success: false, error: "Enter a valid IP address (IPv4 or IPv6)." },
             { status: 400 }
           );
         }

@@ -2,7 +2,7 @@
 
 import { signIn } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { isAllowedClientIp } from "@/lib/client-ip";
+import { getClientIp, isAllowedClientIp } from "@/lib/client-ip";
 import { AuthError } from "next-auth";
 import { headers } from "next/headers";
 
@@ -59,16 +59,18 @@ export async function loginWithCredentials(formData: {
       };
     }
 
-    if (
-      user.role === "EMPLOYEE" &&
-      !isAllowedClientIp(await headers(), user.allowedLoginIp)
-    ) {
-      return {
-        success: false,
-        error: "IP_NOT_ALLOWED",
-        message:
-          "This employee account can only sign in from its assigned public IP. Contact your administrator if your network has changed.",
-      };
+    if (user.role === "EMPLOYEE" && user.allowedLoginIp?.trim()) {
+      const requestHeaders = await headers();
+      if (!isAllowedClientIp(requestHeaders, user.allowedLoginIp)) {
+        const detectedIp = getClientIp(requestHeaders);
+        return {
+          success: false,
+          error: "IP_NOT_ALLOWED",
+          message: detectedIp
+            ? `This employee account can only sign in from its assigned IP (${user.allowedLoginIp}). Your detected IP is ${detectedIp}. Contact your administrator if your network has changed.`
+            : "Could not verify your network IP address against this account's allowed IP. Contact your administrator.",
+        };
+      }
     }
 
     // 4. Authenticate via NextAuth to create session cookie and redirect directly to role dashboard

@@ -172,6 +172,26 @@ export default function EmployeesPage() {
     isActive: true,
   });
 
+  const [detectingIp, setDetectingIp] = useState(false);
+
+  const handleDetectCurrentIp = async () => {
+    try {
+      setDetectingIp(true);
+      const res = await fetch("/api/client-ip", { cache: "no-store" });
+      const data = await res.json();
+      if (data.success && data.ip) {
+        setFormData((prev) => ({ ...prev, allowedLoginIp: data.ip }));
+        showToast(`Detected IP: ${data.ip}`);
+      } else {
+        showToast("Could not detect your current public IP.", "error");
+      }
+    } catch {
+      showToast("Failed to detect current IP.", "error");
+    } finally {
+      setDetectingIp(false);
+    }
+  };
+
   const showToast = (text: string, type: "success" | "error" = "success") => {
     setToastMessage({ text, type });
     setTimeout(() => setToastMessage(null), 4000);
@@ -1050,20 +1070,29 @@ export default function EmployeesPage() {
                 </div>
                 {isFormEmployeeRole && (
                   <div className="space-y-1">
-                    <label className="block text-xs font-medium text-slate-700">
-                      Allowed Public IP <span className="text-rose-500">*</span>
-                    </label>
+                    <div className="flex items-center justify-between gap-2">
+                      <label className="block text-xs font-medium text-slate-700">
+                        Allowed Public IP <span className="text-slate-400 font-normal">(Optional)</span>
+                      </label>
+                      <button
+                        type="button"
+                        onClick={handleDetectCurrentIp}
+                        disabled={detectingIp}
+                        className="text-[11px] font-medium text-blue-600 hover:text-blue-700 disabled:opacity-50 cursor-pointer"
+                      >
+                        {detectingIp ? "Detecting..." : "Use Current IP"}
+                      </button>
+                    </div>
                     <input
                       type="text"
-                      required
                       inputMode="decimal"
-                      placeholder="e.g. 203.0.113.10"
+                      placeholder="Leave blank to allow any IP"
                       value={formData.allowedLoginIp}
                       onChange={(e) => setFormData({ ...formData, allowedLoginIp: e.target.value })}
                       className="w-full px-3 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
                     />
                     <p className="text-[10px] text-slate-500">
-                      Use the employee&apos;s public IP, not their local Wi-Fi address.
+                      Optional. Leave blank to allow login from any network (local Wi-Fi IPs like 192.168.x.x are not sent to hosted servers).
                     </p>
                   </div>
                 )}
@@ -1324,20 +1353,29 @@ export default function EmployeesPage() {
                 </div>
                 {isFormEmployeeRole && (
                   <div className="space-y-1">
-                    <label className="block text-xs font-medium text-slate-700">
-                      Allowed Public IP <span className="text-rose-500">*</span>
-                    </label>
+                    <div className="flex items-center justify-between gap-2">
+                      <label className="block text-xs font-medium text-slate-700">
+                        Allowed Public IP <span className="text-slate-400 font-normal">(Optional)</span>
+                      </label>
+                      <button
+                        type="button"
+                        onClick={handleDetectCurrentIp}
+                        disabled={detectingIp}
+                        className="text-[11px] font-medium text-blue-600 hover:text-blue-700 disabled:opacity-50 cursor-pointer"
+                      >
+                        {detectingIp ? "Detecting..." : "Use Current IP"}
+                      </button>
+                    </div>
                     <input
                       type="text"
-                      required
                       inputMode="decimal"
-                      placeholder="e.g. 203.0.113.10"
+                      placeholder="Leave blank to allow any IP"
                       value={formData.allowedLoginIp}
                       onChange={(e) => setFormData({ ...formData, allowedLoginIp: e.target.value })}
                       className="w-full px-3 py-2 rounded-md bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 shadow-2xs"
                     />
                     <p className="text-[10px] text-slate-500">
-                      Use the employee&apos;s public IP, not their local Wi-Fi address.
+                      Optional. Leave blank to allow login from any network (local Wi-Fi IPs like 192.168.x.x are not sent to hosted servers).
                     </p>
                   </div>
                 )}
