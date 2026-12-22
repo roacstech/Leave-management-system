@@ -307,25 +307,26 @@ export default function UnifiedLeavePortal({
         {/* Primary Actions */}
         <div className="flex items-center gap-3 self-start sm:self-auto flex-wrap">
           {/* Quick Status Filter Tabs */}
-          <div className="flex items-center gap-1 bg-slate-50 p-1 rounded-md border border-slate-200 shrink-0">
+          <div className="flex items-center gap-1 bg-slate-50 p-1 rounded-md border border-slate-200 w-full sm:w-auto overflow-x-auto [scrollbar-width:none]">
             {["ALL", "Approved", "Pending", "Rejected"].map((st) => (
               <button
                 key={st}
                 type="button"
                 onClick={() => setSelectedStatus(st)}
-                className={`px-3 py-1.5 rounded-sm text-[13px] font-medium transition-all cursor-pointer ${selectedStatus === st
+                className={`flex-1 sm:flex-none px-2.5 sm:px-3 py-1.5 rounded-sm text-xs sm:text-[13px] font-medium whitespace-nowrap transition-all cursor-pointer ${
+                  selectedStatus === st
                     ? "bg-white text-slate-900 shadow-xs"
                     : "text-slate-500 hover:text-slate-900"
-                  }`}
+                }`}
               >
-                {st === "ALL" ? "All Requests" : st === "Pending" ? "In Review" : st}
+                {st === "ALL" ? "All" : st === "Pending" ? "In Review" : st}
               </button>
             ))}
           </div>
           <button
             type="button"
             onClick={() => setIsApplyDrawerOpen(true)}
-            className="flex items-center gap-2 px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium shadow-xs transition-all active:scale-[0.99] cursor-pointer"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium shadow-xs transition-all active:scale-[0.99] cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Apply for Leave</span>
