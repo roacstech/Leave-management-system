@@ -24,6 +24,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Download,
+  Loader2,
+  X,
 } from "lucide-react";
 import { LeaveBalanceItem } from "./QuickStatisticsSidebar";
 import ApplyLeaveDrawer, { LeaveTypeOption } from "./ApplyLeaveDrawer";
@@ -84,9 +86,12 @@ export default function UnifiedLeavePortal({
   // Modals
   const [isApplyDrawerOpen, setIsApplyDrawerOpen] = useState(false);
   const [selectedTimelineRecord, setSelectedTimelineRecord] = useState<LeaveRecord | null>(null);
+  const [cancelTarget, setCancelTarget] = useState<LeaveRecord | null>(null);
+  const [cancelling, setCancelling] = useState(false);
+  const [cancelMessage, setCancelMessage] = useState<{ text: string; type: "success" | "error" } | null>(null);
 
   // Lock background scroll when drawer or modal is open
-  const isAnyModalOpen = isApplyDrawerOpen || !!selectedTimelineRecord;
+  const isAnyModalOpen = isApplyDrawerOpen || !!selectedTimelineRecord || !!cancelTarget;
   useEffect(() => {
     if (isAnyModalOpen) {
       document.body.style.overflow = "hidden";
@@ -97,6 +102,34 @@ export default function UnifiedLeavePortal({
       document.body.style.overflow = "";
     };
   }, [isAnyModalOpen]);
+
+  const handleConfirmCancel = async () => {
+    if (!cancelTarget) return;
+    setCancelling(true);
+    setCancelMessage(null);
+    try {
+      const res = await fetch("/api/employee/leaves", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: cancelTarget.id }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setCancelMessage({ text: "Leave request cancelled.", type: "success" });
+        setCancelTarget(null);
+        if (onRefresh) onRefresh();
+      } else {
+        setCancelMessage({ text: data.error || "Failed to cancel leave request.", type: "error" });
+        setCancelTarget(null);
+      }
+    } catch {
+      setCancelMessage({ text: "Network error while cancelling request.", type: "error" });
+      setCancelTarget(null);
+    } finally {
+      setCancelling(false);
+      setTimeout(() => setCancelMessage(null), 4000);
+    }
+  };
 
   const rawList = records;
 
@@ -502,7 +535,7 @@ export default function UnifiedLeavePortal({
                       <th className="py-3.5 px-4">From</th>
                       <th className="py-3.5 px-4">To</th>
                       <th className="py-3.5 px-3 text-center">Status</th>
-                      <th className="py-3.5 px-5 text-right">Details</th>
+                      <th className="py-3.5 px-5 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-sm">
@@ -559,16 +592,29 @@ export default function UnifiedLeavePortal({
                               {getStatusBadge(item.status)}
                             </td>
 
-                            {/* Action: View Timeline */}
+                            {/* Actions: Cancel (if pending) + View Timeline */}
                             <td className="py-3.5 px-5 text-right">
-                              <button
-                                type="button"
-                                onClick={() => setSelectedTimelineRecord(item)}
-                                title="View Approval Timeline"
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-slate-600 hover:text-blue-600 hover:bg-blue-50/80 border border-slate-200 hover:border-blue-200 transition-all text-xs font-medium cursor-pointer"
-                              >
-                                <Eye className="w-3.5 h-3.5" />
-                              </button>
+                              <div className="inline-flex items-center justify-end gap-2">
+                                {item.status === "Pending" && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setCancelTarget(item)}
+                                    title="Cancel leave request"
+                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 transition-all text-xs font-medium cursor-pointer"
+                                  >
+                                    <X className="w-3.5 h-3.5" />
+                                    <span>Cancel</span>
+                                  </button>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => setSelectedTimelineRecord(item)}
+                                  title="View Approval Timeline"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-slate-600 hover:text-blue-600 hover:bg-blue-50/80 border border-slate-200 hover:border-blue-200 transition-all text-xs font-medium cursor-pointer"
+                                >
+                                  <Eye className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         );
@@ -634,6 +680,69 @@ export default function UnifiedLeavePortal({
         }}
       />
 
+      {/* Toast Notification */}
+      {cancelMessage && (
+        <div
+          className={`fixed bottom-5 right-5 z-[9999] px-4 py-2.5 rounded-md border shadow-xl text-xs font-medium flex items-center gap-2 ${
+            cancelMessage.type === "success"
+              ? "bg-emerald-600 text-white border-emerald-500"
+              : "bg-rose-600 text-white border-rose-500"
+          }`}
+        >
+          {cancelMessage.type === "success" ? (
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+          ) : (
+            <AlertCircle className="w-4 h-4 shrink-0" />
+          )}
+          <span>{cancelMessage.text}</span>
+          <button
+            type="button"
+            onClick={() => setCancelMessage(null)}
+            className="ml-1 text-white/80 hover:text-white cursor-pointer"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
+
+      {/* Cancel Confirmation Modal */}
+      {cancelTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-[1px]">
+          <div className="bg-white rounded-lg border border-slate-200 shadow-xl w-full max-w-sm p-5 space-y-4">
+            <div className="flex items-start gap-3">
+              <div className="w-9 h-9 rounded-md bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600 shrink-0">
+                <AlertCircle className="w-4 h-4" />
+              </div>
+              <div>
+                <h3 className="text-sm font-medium text-slate-900">Cancel Leave Request?</h3>
+                <p className="text-xs text-slate-500 mt-1">
+                  Cancel your <span className="font-medium text-slate-700">{cancelTarget.leaveType}</span> request ({cancelTarget.from} – {cancelTarget.to})?
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center justify-end gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setCancelTarget(null)}
+                disabled={cancelling}
+                className="px-3.5 py-2 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium cursor-pointer disabled:opacity-50"
+              >
+                Keep Request
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirmCancel}
+                disabled={cancelling}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium cursor-pointer disabled:opacity-50"
+              >
+                {cancelling && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                <span>Yes, Cancel</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Leave Details & Timeline Modal */}
       <LeaveTimelineModal
         isOpen={!!selectedTimelineRecord}
@@ -654,6 +763,8 @@ export default function UnifiedLeavePortal({
                     ? "APPROVED"
                     : selectedTimelineRecord.status === "Rejected"
                     ? "REJECTED"
+                    : selectedTimelineRecord.status === "Cancelled"
+                    ? "CANCELLED"
                     : "PENDING_ADMIN",
                 applicantName: selectedTimelineRecord.applicantName || "Staff Member",
                 applicantEmail: selectedTimelineRecord.applicantEmail,

@@ -30,6 +30,7 @@ model User {
   approvedDeviceHash    String?          @db.Char(64)
   approvedDeviceLabel   String?          @db.VarChar(191)
   approvedDeviceBoundAt DateTime?
+  profileImage          String?          @db.LongText
   teamId                Int?
   reportingToId   Int?
   isActive        Boolean          @default(true)

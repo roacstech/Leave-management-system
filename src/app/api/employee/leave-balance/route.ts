@@ -24,14 +24,55 @@ export async function GET(request: NextRequest) {
     const startOfYear = new Date(year, 0, 1, 0, 0, 0, 0);
     const endOfYear = new Date(year, 11, 31, 23, 59, 59, 999);
 
-    // Auto-sync any missing leave types into leaveBalance for this user
-    const allLeaveTypes = await prisma.leaveType.findMany({
-      where: { isActive: true },
-      orderBy: { id: "asc" },
+    // Enforce Casual Leave (CL) only: 12 days per year
+    await prisma.leaveType.updateMany({
+      where: { code: { not: "CL" } },
+      data: { isActive: false },
     });
 
-    let currentBalances = await prisma.leaveBalance.findMany({
-      where: { userId, year },
+    const casualLeaveType = await prisma.leaveType.upsert({
+      where: { code: "CL" },
+      update: { name: "Casual Leave", annualAllocation: 12, isPaid: true, isActive: true },
+      create: { name: "Casual Leave", code: "CL", annualAllocation: 12, isPaid: true, isActive: true },
+    });
+
+    const existingCLBalance = await prisma.leaveBalance.findUnique({
+      where: {
+        userId_leaveTypeId_year: {
+          userId,
+          leaveTypeId: casualLeaveType.id,
+          year,
+        },
+      },
+    });
+
+    if (!existingCLBalance) {
+      await prisma.leaveBalance.create({
+        data: {
+          userId,
+          leaveTypeId: casualLeaveType.id,
+          year,
+          total: 12,
+          used: 0,
+          remaining: 12,
+        },
+      });
+    } else if (existingCLBalance.total !== 12) {
+      await prisma.leaveBalance.update({
+        where: { id: existingCLBalance.id },
+        data: {
+          total: 12,
+          remaining: Math.max(0, 12 - existingCLBalance.used),
+        },
+      });
+    }
+
+    const currentBalances = await prisma.leaveBalance.findMany({
+      where: {
+        userId,
+        year,
+        leaveType: { code: "CL", isActive: true },
+      },
       include: {
         leaveType: {
           select: {
@@ -46,59 +87,6 @@ export async function GET(request: NextRequest) {
       },
       orderBy: { leaveTypeId: "asc" },
     });
-
-    const existingTypeIds = new Set(currentBalances.map((b) => b.leaveTypeId));
-    const missingTypes = allLeaveTypes.filter((lt) => !existingTypeIds.has(lt.id));
-
-    if (missingTypes.length > 0) {
-      await Promise.all(
-        missingTypes.map(async (lt) => {
-          let carryOver = 0;
-          const prevYearBalance = await prisma.leaveBalance.findUnique({
-            where: {
-              userId_leaveTypeId_year: {
-                userId,
-                leaveTypeId: lt.id,
-                year: year - 1,
-              },
-            },
-          });
-          if (prevYearBalance && prevYearBalance.remaining > 0) {
-            carryOver = prevYearBalance.remaining;
-          }
-
-          const totalQuota = (lt.annualAllocation || 0) + carryOver;
-
-          return prisma.leaveBalance.create({
-            data: {
-              userId,
-              leaveTypeId: lt.id,
-              year,
-              total: totalQuota,
-              used: 0,
-              remaining: totalQuota,
-            },
-          });
-        })
-      );
-
-      currentBalances = await prisma.leaveBalance.findMany({
-        where: { userId, year },
-        include: {
-          leaveType: {
-            select: {
-              id: true,
-              name: true,
-              code: true,
-              description: true,
-              isPaid: true,
-              requiresAttachment: true,
-            },
-          },
-        },
-        orderBy: { leaveTypeId: "asc" },
-      });
-    }
 
     const [settings, approvedLeaves, employee] = await Promise.all([
       getSystemSettings(),

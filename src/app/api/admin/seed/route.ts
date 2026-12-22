@@ -17,19 +17,15 @@ export async function POST() {
       });
     }
 
-    // 2. Create Leave Types (Exact 5 types from Slide 7)
+    // 2. Create Leave Types (Casual Leave only: 12 days/year)
     const leaveTypeConfigs = [
-      { name: "Casual Leave", code: "CL", description: "Casual and personal leave" },
-      { name: "Sick Day", code: "SL", description: "Medical and health related sick leave" },
-      { name: "Comp Off", code: "CO", description: "Earned compensatory off days" },
-      { name: "Loss Of Pay", code: "LOP", description: "Unpaid leave of absence" },
-      { name: "Vacation Leave", code: "VL", description: "Paid vacation and annual leave" },
+      { name: "Casual Leave", code: "CL", description: "Casual and personal leave", annualAllocation: 12 },
     ];
 
-    // Deactivate non-standard types like Maternity/Paternity
+    // Deactivate all other leave types
     await prisma.leaveType.updateMany({
       where: {
-        code: { notIn: ["CL", "SL", "CO", "LOP", "VL"] },
+        code: { notIn: ["CL"] },
       },
       data: {
         isActive: false,
@@ -40,8 +36,8 @@ export async function POST() {
     for (const lt of leaveTypeConfigs) {
       leaveTypes[lt.code] = await prisma.leaveType.upsert({
         where: { code: lt.code },
-        update: { name: lt.name, description: lt.description, isActive: true },
-        create: { name: lt.name, code: lt.code, description: lt.description, isActive: true },
+        update: { name: lt.name, description: lt.description, annualAllocation: lt.annualAllocation, isActive: true },
+        create: { name: lt.name, code: lt.code, description: lt.description, annualAllocation: lt.annualAllocation, isActive: true },
       });
     }
 
@@ -100,9 +96,9 @@ export async function POST() {
             userId: user.id,
             leaveTypeId: lt.id,
             year: currentYear,
-            total: lt.code === "AL" ? 18 : lt.code === "SL" ? 12 : 10,
-            used: 2,
-            remaining: lt.code === "AL" ? 16 : lt.code === "SL" ? 10 : 8,
+            total: 12,
+            used: 0,
+            remaining: 12,
           },
         });
       }

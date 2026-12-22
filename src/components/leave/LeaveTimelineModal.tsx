@@ -86,10 +86,12 @@ export default function LeaveTimelineModal({
   const typeName = leaveDetails.leaveTypeName || leaveDetails.leaveType || "Leave";
   const isApproved = leaveDetails.status === "APPROVED" || leaveDetails.status === "Approved";
   const isRejected = leaveDetails.status === "REJECTED" || leaveDetails.status === "Rejected";
+  const isCancelled = leaveDetails.status === "CANCELLED" || leaveDetails.status === "Cancelled";
   const isPending =
-    leaveDetails.status === "PENDING_TL" ||
-    leaveDetails.status === "PENDING_ADMIN" ||
-    leaveDetails.status.toUpperCase().includes("PENDING");
+    !isCancelled &&
+    (leaveDetails.status === "PENDING_TL" ||
+      leaveDetails.status === "PENDING_ADMIN" ||
+      leaveDetails.status.toUpperCase().includes("PENDING"));
 
   const handleApproveClick = async () => {
     if (!onApprove) return;
@@ -115,7 +117,7 @@ export default function LeaveTimelineModal({
     }
   };
 
-  // Build high quality workflow steps
+  // Build workflow steps (Admin approval only)
   const timelineSteps: TimelineStep[] = steps || [
     {
       title: "Application Submitted",
@@ -125,25 +127,17 @@ export default function LeaveTimelineModal({
       actorName: leaveDetails.applicantName || "Staff Member",
     },
     {
-      title: "Reviewing Officer / Team Lead",
-      subtitle: isApproved
-        ? "Recommended & Approved"
-        : isRejected
-        ? "Reviewed & Rejected"
-        : "Under Review by Reporting Officer",
-      status: isApproved ? "COMPLETED" : isRejected ? "REJECTED" : "CURRENT",
-      date: isApproved || isRejected ? leaveDetails.startDate : null,
-      comment: isRejected ? leaveDetails.rejectionReason : null,
-    },
-    {
       title: "Sanctioning Authority / Administration",
       subtitle: isApproved
-        ? "Leave Sanctioned & Quota Deducted"
+        ? "Leave Approved by Admin"
         : isRejected
-        ? "Request Closed"
-        : "Awaiting Final Sanction",
-      status: isApproved ? "COMPLETED" : isRejected ? "SKIPPED" : "PENDING",
-      date: isApproved ? leaveDetails.startDate : null,
+        ? "Request Rejected by Admin"
+        : isCancelled
+        ? "Request Cancelled by Applicant"
+        : "Pending Admin Approval",
+      status: isApproved ? "COMPLETED" : isRejected ? "REJECTED" : isCancelled ? "SKIPPED" : "CURRENT",
+      date: isApproved || isRejected ? leaveDetails.startDate : null,
+      comment: isRejected ? leaveDetails.rejectionReason : null,
     },
   ];
 
@@ -186,10 +180,16 @@ export default function LeaveTimelineModal({
                       ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                       : isRejected
                       ? "bg-rose-50 text-rose-700 border-rose-200"
+                      : isCancelled
+                      ? "bg-slate-100 text-slate-600 border-slate-200"
                       : "bg-amber-50 text-amber-700 border-amber-200"
                   }`}
                 >
-                  {isPending ? "Pending Review" : leaveDetails.status}
+                  {isPending
+                    ? "Pending Review"
+                    : isCancelled
+                    ? "Cancelled"
+                    : leaveDetails.status}
                 </span>
               </div>
               <p className="text-[11px] text-slate-500 font-medium mt-0.5">

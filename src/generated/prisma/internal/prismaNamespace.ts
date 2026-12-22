@@ -1273,6 +1273,7 @@ export const UserScalarFieldEnum = {
   approvedDeviceHash: 'approvedDeviceHash',
   approvedDeviceLabel: 'approvedDeviceLabel',
   approvedDeviceBoundAt: 'approvedDeviceBoundAt',
+  profileImage: 'profileImage',
   teamId: 'teamId',
   reportingToId: 'reportingToId',
   isActive: 'isActive',
@@ -1511,7 +1512,8 @@ export const UserOrderByRelevanceFieldEnum = {
   section: 'section',
   allowedLoginIp: 'allowedLoginIp',
   approvedDeviceHash: 'approvedDeviceHash',
-  approvedDeviceLabel: 'approvedDeviceLabel'
+  approvedDeviceLabel: 'approvedDeviceLabel',
+  profileImage: 'profileImage'
 } as const
 
 export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { ensureDeviceBindingColumns } from "@/lib/device-binding";
+import { ensureProfileImageColumn } from "@/lib/profile-image";
 
 export const dynamic = "force-dynamic";
 
@@ -44,6 +45,7 @@ export async function GET(request: NextRequest) {
 
     await ensureReportingToColumn();
     await ensureDeviceBindingColumns();
+    await ensureProfileImageColumn();
 
     const { searchParams } = new URL(request.url);
     const statusParam = searchParams.get("status"); // "ACTIVE", "INACTIVE", "ALL"
@@ -198,6 +200,7 @@ export async function POST(request: NextRequest) {
 
     await ensureReportingToColumn();
     await ensureDeviceBindingColumns();
+    await ensureProfileImageColumn();
 
     const body = await request.json();
     const {
@@ -372,6 +375,7 @@ export async function PATCH(request: NextRequest) {
 
     await ensureReportingToColumn();
     await ensureDeviceBindingColumns();
+    await ensureProfileImageColumn();
 
     const body = await request.json();
     const {

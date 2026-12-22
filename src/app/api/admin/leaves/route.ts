@@ -9,6 +9,7 @@ import {
 } from "@/lib/settings";
 import { sendLeaveAppliedEmail, sendLeaveDecisionEmail } from "@/lib/mail";
 import { createNotification, resolveEmployeeTeamLead } from "@/lib/notifications";
+import { ensureProfileImageColumn } from "@/lib/profile-image";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +17,7 @@ export const dynamic = "force-dynamic";
 // Admin sees ONLY: 1. Escalated Employee requests (PENDING_ADMIN), 2. TL Leave requests (PENDING_ADMIN), 3. Historical decisions
 export async function GET(request: NextRequest) {
   try {
+    await ensureProfileImageColumn();
     const { searchParams } = new URL(request.url);
     const status = searchParams.get("status");
     const page = parseInt(searchParams.get("page") || "1", 10);
@@ -69,6 +71,7 @@ export async function GET(request: NextRequest) {
               id: true,
               name: true,
               email: true,
+              profileImage: true,
               role: true,
               designation: true,
               section: true,

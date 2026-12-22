@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
-import { LogIn, LogOut, CheckCircle2, Loader2, RotateCcw } from "lucide-react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { LogIn, LogOut, CheckCircle2, Loader2, RotateCcw, Camera } from "lucide-react";
+import { resizeImageToDataUrl } from "@/lib/resize-image";
 
 interface TodayStatus {
   id: number;
@@ -14,13 +15,18 @@ interface TodayStatus {
 export default function DashboardPunchCard({
   employeeId,
   employeeName,
+  profileImage,
   hideBanner = false,
 }: {
   employeeId?: number;
   employeeName?: string;
+  profileImage?: string | null;
   hideBanner?: boolean;
 }) {
   const [todayStatus, setTodayStatus] = useState<TodayStatus | null>(null);
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(profileImage ?? null);
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [loading, setLoading] = useState(true);
   const [punching, setPunching] = useState(false);
   const [now, setNow] = useState<Date>(() => new Date());
@@ -44,6 +50,55 @@ export default function DashboardPunchCard({
       setLoading(false);
     }
   }, []);
+
+  useEffect(() => {
+    if (profileImage !== undefined) {
+      setAvatarUrl(profileImage ?? null);
+    }
+  }, [profileImage]);
+
+  useEffect(() => {
+    const syncPhoto = async () => {
+      try {
+        const res = await fetch("/api/user/profile-photo", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.success) setAvatarUrl(data.profileImage ?? null);
+      } catch {
+        // Ignore transient errors
+      }
+    };
+    window.addEventListener("profile-photo-updated", syncPhoto);
+    return () => window.removeEventListener("profile-photo-updated", syncPhoto);
+  }, []);
+
+  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+
+    try {
+      setUploadingPhoto(true);
+      const dataUrl = await resizeImageToDataUrl(file);
+      const res = await fetch("/api/user/profile-photo", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ profileImage: dataUrl }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setAvatarUrl(data.profileImage ?? dataUrl);
+        showFeedback("Profile photo updated!");
+        window.dispatchEvent(new Event("profile-photo-updated"));
+      } else {
+        showFeedback(data.error || "Failed to update photo", "error");
+      }
+    } catch (err: any) {
+      showFeedback(err?.message || "Could not upload photo", "error");
+    } finally {
+      setUploadingPhoto(false);
+    }
+  };
 
   useEffect(() => {
     fetchTodayStatus();
@@ -121,23 +176,52 @@ export default function DashboardPunchCard({
 
       {/* Overlapping Profile Avatar + Info */}
       <div className={`px-6 pb-6 flex flex-col items-center text-center relative z-10 flex-1 ${hideBanner ? "-mt-12" : "-mt-11"}`}>
-        {/* Square Rounded Avatar */}
-        <div className="w-[84px] h-[84px] rounded-lg bg-slate-200 border-4 border-white shadow-sm flex items-center justify-center overflow-hidden">
-          <svg
-            viewBox="0 0 80 80"
-            className="w-16 h-16 text-white"
-            fill="currentColor"
-            aria-hidden="true"
+        {/* Square Rounded Avatar with Upload Button */}
+        <div className="relative group">
+          <div className="w-[84px] h-[84px] rounded-lg bg-slate-200 border-4 border-white shadow-sm flex items-center justify-center overflow-hidden">
+            {avatarUrl ? (
+              <img
+                src={avatarUrl}
+                alt={employeeName || "Profile"}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <svg
+                viewBox="0 0 80 80"
+                className="w-16 h-16 text-white"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <circle cx="40" cy="26" r="14" />
+                <ellipse cx="40" cy="60" rx="24" ry="16" />
+              </svg>
+            )}
+          </div>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/png,image/jpeg,image/webp,image/gif"
+            onChange={handlePhotoUpload}
+            className="hidden"
+          />
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            disabled={uploadingPhoto}
+            title="Upload profile photo"
+            className="absolute -bottom-1 -right-1 w-7 h-7 rounded-md bg-white border border-slate-200 text-slate-600 hover:text-blue-600 hover:border-blue-300 shadow-xs flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60"
           >
-            <circle cx="40" cy="26" r="14" />
-            <ellipse cx="40" cy="60" rx="24" ry="16" />
-          </svg>
+            {uploadingPhoto ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            ) : (
+              <Camera className="w-3.5 h-3.5" />
+            )}
+          </button>
         </div>
 
-        {/* Employee ID - Name */}
-        <div className="mt-3 text-lg font-normal tracking-tight text-slate-900">
-          <span className="text-slate-400 tabular-nums">{employeeId ?? 1} - </span>
-          <span className="font-medium">{employeeName || "Employee"}</span>
+        {/* Employee Name */}
+        <div className="mt-3 text-lg font-medium tracking-tight text-slate-900">
+          {employeeName || "Employee"}
         </div>
 
         {/* Status Indicator */}

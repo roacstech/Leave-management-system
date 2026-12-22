@@ -72,6 +72,8 @@ export default function MyLeavePage() {
                     ? "Approved"
                     : l.status === "REJECTED"
                     ? "Rejected"
+                    : l.status === "CANCELLED"
+                    ? "Cancelled"
                     : "Pending",
                 reason: l.reason,
               };

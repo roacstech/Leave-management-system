@@ -361,6 +361,7 @@ export default function EmployeeDashboardPage() {
           <DashboardPunchCard
             employeeId={employee?.id}
             employeeName={employee?.name}
+            profileImage={employee?.profileImage}
             hideBanner
           />
         </div>
@@ -420,13 +421,6 @@ export default function EmployeeDashboardPage() {
                   <h1 className="text-2xl font-medium text-slate-900 tracking-tight">
                     {greeting}, {employee?.name || "Employee"}
                   </h1>
-                  <span className="px-2 py-0.5 rounded-sm text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200/80 tabular-nums">
-                    EMP-{String(employee?.id || 1).padStart(4, "0")}
-                  </span>
-                  <span className="px-2 py-0.5 rounded-sm text-[11px] font-medium bg-emerald-50/70 text-emerald-700 border border-emerald-200/70 inline-flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                    Active
-                  </span>
                 </div>
                 <p className="text-sm text-slate-500 flex flex-wrap items-center gap-2">
                   <span>Department: <span className="text-slate-700 font-medium">{employee?.teamName || "General"}</span></span>

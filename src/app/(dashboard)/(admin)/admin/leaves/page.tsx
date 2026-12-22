@@ -51,6 +51,7 @@ interface LeaveRequestItem {
     id: number;
     name: string;
     email: string;
+    profileImage?: string | null;
     role: string;
     designation?: string | null;
     section?: string | null;
@@ -341,8 +342,16 @@ export default function LeavesAdminPage() {
                       {/* Requester & Team */}
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-md bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-700 font-medium text-xs shrink-0">
-                            {req.user.name.charAt(0).toUpperCase()}
+                          <div className="w-8 h-8 rounded-md bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-700 font-medium text-xs shrink-0 overflow-hidden">
+                            {req.user.profileImage ? (
+                              <img
+                                src={req.user.profileImage}
+                                alt={req.user.name}
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              req.user.name.charAt(0).toUpperCase()
+                            )}
                           </div>
                           <div>
                             <div className="font-medium text-slate-900">{req.user.name}</div>

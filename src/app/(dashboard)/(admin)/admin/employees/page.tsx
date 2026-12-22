@@ -69,6 +69,7 @@ interface EmployeeItem {
   teamId: number | null;
   reportingToId?: number | null;
   joiningDate?: string | null;
+  profileImage?: string | null;
   deviceBindingEnabled?: boolean;
   hasBoundDevice?: boolean;
   approvedDeviceLabel?: string | null;
@@ -873,7 +874,19 @@ export default function EmployeesPage() {
                     >
                       {/* 1. Employee Name & Email */}
                       <td className="py-3.5 px-4">
-                        <div>
+                        <div className="flex items-start gap-3">
+                          <div className="w-9 h-9 rounded-md bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center text-xs font-medium shrink-0 overflow-hidden mt-0.5">
+                            {emp.profileImage ? (
+                              <img
+                                src={emp.profileImage}
+                                alt={emp.name}
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              emp.name.slice(0, 2).toUpperCase()
+                            )}
+                          </div>
+                          <div>
                           <div className="font-medium text-slate-900">
                             {emp.name}
                           </div>
@@ -924,6 +937,7 @@ export default function EmployeesPage() {
                               </div>
                             </>
                           )}
+                          </div>
                         </div>
                       </td>
 

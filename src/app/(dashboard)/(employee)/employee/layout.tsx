@@ -24,7 +24,19 @@ function EmployeeHeader({
   const [userName, setUserName] = useState("Employee");
   const [userInitials, setUserInitials] = useState("EMP");
   const [userRole, setUserRole] = useState("Staff Member");
+  const [profileImage, setProfileImage] = useState<string | null>(null);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+
+  const loadProfileImage = React.useCallback(async () => {
+    try {
+      const res = await fetch("/api/user/profile-photo", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.success) setProfileImage(data.profileImage ?? null);
+    } catch {
+      // Ignore transient errors
+    }
+  }, []);
 
   React.useEffect(() => {
     getSession().then((session) => {
@@ -37,7 +49,10 @@ function EmployeeHeader({
         setUserRole(session.user.role === "EMPLOYEE" ? "Staff Member" : session.user.role);
       }
     });
-  }, []);
+    loadProfileImage();
+    window.addEventListener("profile-photo-updated", loadProfileImage);
+    return () => window.removeEventListener("profile-photo-updated", loadProfileImage);
+  }, [loadProfileImage]);
 
   const handleLogout = async () => {
     try {
@@ -72,8 +87,16 @@ function EmployeeHeader({
             onClick={() => setProfileMenuOpen(!profileMenuOpen)}
             className="flex items-center gap-2.5 pl-1.5 pr-2 py-1 rounded-md hover:bg-black/5 transition-colors cursor-pointer text-left"
           >
-            <div className="w-8 h-8 rounded-md bg-blue-600 flex items-center justify-center text-white font-medium text-xs shadow-xs uppercase">
-              {userInitials}
+            <div className="w-8 h-8 rounded-md bg-blue-600 flex items-center justify-center text-white font-medium text-xs shadow-xs uppercase overflow-hidden shrink-0">
+              {profileImage ? (
+                <img
+                  src={profileImage}
+                  alt={userName}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                userInitials
+              )}
             </div>
 
             <div className="hidden sm:block text-left">

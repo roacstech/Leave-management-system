@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { ensureProfileImageColumn } from "@/lib/profile-image";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +22,8 @@ export async function GET() {
     const endOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
 
     // 1. Fetch employee profile with team
+    await ensureProfileImageColumn();
+
     const employee = await prisma.user.findUnique({
       where: { id: userId },
       include: {
@@ -35,10 +38,10 @@ export async function GET() {
       );
     }
 
-    // 2. Fetch the 5 official Leave Types from Slide 7 (CL, SL, VL, CO, LOP)
-    const allowedCodes = ["CL", "SL", "VL", "CO", "LOP"];
+    // 2. Enforce Casual Leave (CL) only: 12 days per year
+    const allowedCodes = ["CL"];
 
-    // Ensure non-standard types like Maternity/Paternity are inactive
+    // Deactivate all other leave types
     await prisma.leaveType.updateMany({
       where: {
         code: { notIn: allowedCodes },
@@ -48,32 +51,52 @@ export async function GET() {
       },
     });
 
-    const defaultTypeConfigs = [
-      { name: "Casual Leave", code: "CL", annualAllocation: 12, isPaid: true },
-      { name: "Sick Day", code: "SL", annualAllocation: 10, isPaid: true },
-      { name: "Comp Off", code: "CO", annualAllocation: 0, isPaid: true },
-      { name: "Loss Of Pay", code: "LOP", annualAllocation: 0, isPaid: false },
-      { name: "Vacation Leave", code: "VL", annualAllocation: 32, isPaid: true },
-    ];
+    const casualLeaveType = await prisma.leaveType.upsert({
+      where: { code: "CL" },
+      update: { name: "Casual Leave", annualAllocation: 12, isPaid: true, isActive: true },
+      create: { name: "Casual Leave", code: "CL", annualAllocation: 12, isPaid: true, isActive: true },
+    });
 
-    for (const dt of defaultTypeConfigs) {
-      await prisma.leaveType.upsert({
-        where: { code: dt.code },
-        update: { name: dt.name, annualAllocation: dt.annualAllocation, isPaid: dt.isPaid, isActive: true },
-        create: { name: dt.name, code: dt.code, annualAllocation: dt.annualAllocation, isPaid: dt.isPaid, isActive: true },
+    const allLeaveTypes = [casualLeaveType];
+
+    // Ensure current user's Casual Leave balance is set to 12 days/year
+    const existingCLBalance = await prisma.leaveBalance.findUnique({
+      where: {
+        userId_leaveTypeId_year: {
+          userId,
+          leaveTypeId: casualLeaveType.id,
+          year: currentYear,
+        },
+      },
+    });
+
+    if (!existingCLBalance) {
+      await prisma.leaveBalance.create({
+        data: {
+          userId,
+          leaveTypeId: casualLeaveType.id,
+          year: currentYear,
+          total: 12,
+          used: 0,
+          remaining: 12,
+        },
+      });
+    } else if (existingCLBalance.total !== 12) {
+      await prisma.leaveBalance.update({
+        where: { id: existingCLBalance.id },
+        data: {
+          total: 12,
+          remaining: Math.max(0, 12 - existingCLBalance.used),
+        },
       });
     }
 
-    const allLeaveTypes = await prisma.leaveType.findMany({
+    const existingBalances = await prisma.leaveBalance.findMany({
       where: {
-        code: { in: allowedCodes },
-        isActive: true,
+        userId,
+        year: currentYear,
+        leaveType: { code: "CL", isActive: true },
       },
-      orderBy: { id: "asc" },
-    });
-
-    let existingBalances = await prisma.leaveBalance.findMany({
-      where: { userId, year: currentYear },
       include: {
         leaveType: {
           select: {
@@ -87,60 +110,6 @@ export async function GET() {
       },
       orderBy: { leaveTypeId: "asc" },
     });
-
-    // Auto-create any missing leave balances for active leave types
-    const existingTypeIds = new Set(existingBalances.map((b) => b.leaveTypeId));
-    const missingTypes = allLeaveTypes.filter((lt) => !existingTypeIds.has(lt.id));
-
-    if (missingTypes.length > 0) {
-      await Promise.all(
-        missingTypes.map(async (lt) => {
-          let carryOver = 0;
-          const prevYearBalance = await prisma.leaveBalance.findUnique({
-            where: {
-              userId_leaveTypeId_year: {
-                userId,
-                leaveTypeId: lt.id,
-                year: currentYear - 1,
-              },
-            },
-          });
-          if (prevYearBalance && prevYearBalance.remaining > 0) {
-            carryOver = prevYearBalance.remaining;
-          }
-
-          const totalQuota = (lt.annualAllocation || 0) + carryOver;
-
-          return prisma.leaveBalance.create({
-            data: {
-              userId,
-              leaveTypeId: lt.id,
-              year: currentYear,
-              total: totalQuota,
-              used: 0,
-              remaining: totalQuota,
-            },
-          });
-        })
-      );
-
-      // Re-fetch all updated balances
-      existingBalances = await prisma.leaveBalance.findMany({
-        where: { userId, year: currentYear },
-        include: {
-          leaveType: {
-            select: {
-              id: true,
-              name: true,
-              code: true,
-              isPaid: true,
-              requiresAttachment: true,
-            },
-          },
-        },
-        orderBy: { leaveTypeId: "asc" },
-      });
-    }
 
     // 3. Fetch assigned Reporting Manager first, otherwise fall back to Team Leader
     let teamLead = null;
@@ -352,6 +321,7 @@ export async function GET() {
         designation: employee.designation || (employee.role === "EMPLOYEE" ? "Local Staff / Assistant" : employee.role),
         section: employee.section || employee.team?.name || "Administration & Consular",
         joiningDate: employee.joiningDate ? employee.joiningDate.toISOString().split("T")[0] : employee.createdAt.toISOString().split("T")[0],
+        profileImage: employee.profileImage ?? null,
         lastLeaveReturnDate,
         teamName: employee.team?.name || "General Team",
         teamLead: teamLead

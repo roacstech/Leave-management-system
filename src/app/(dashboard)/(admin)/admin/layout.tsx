@@ -23,6 +23,18 @@ function AdminHeader({
   const [userName, setUserName] = useState("Admin User");
   const [userInitials, setUserInitials] = useState("A");
   const [userRole, setUserRole] = useState("Administrator");
+  const [profileImage, setProfileImage] = useState<string | null>(null);
+
+  const loadProfileImage = React.useCallback(async () => {
+    try {
+      const res = await fetch("/api/user/profile-photo", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.success) setProfileImage(data.profileImage ?? null);
+    } catch {
+      // Ignore transient errors
+    }
+  }, []);
 
   React.useEffect(() => {
     getSession().then((session) => {
@@ -34,7 +46,10 @@ function AdminHeader({
         setUserRole(session.user.role === "ADMIN" ? "Administrator" : session.user.role);
       }
     });
-  }, []);
+    loadProfileImage();
+    window.addEventListener("profile-photo-updated", loadProfileImage);
+    return () => window.removeEventListener("profile-photo-updated", loadProfileImage);
+  }, [loadProfileImage]);
 
   const handleLogout = async () => {
     try {
@@ -69,8 +84,16 @@ function AdminHeader({
             onClick={() => setProfileMenuOpen(!profileMenuOpen)}
             className="flex items-center gap-2.5 pl-1.5 pr-1 py-1 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer text-left"
           >
-            <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-medium text-xs shadow-xs uppercase">
-              {userInitials}
+            <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-medium text-xs shadow-xs uppercase overflow-hidden shrink-0">
+              {profileImage ? (
+                <img
+                  src={profileImage}
+                  alt={userName}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                userInitials
+              )}
             </div>
 
             <div className="hidden sm:block text-left">
