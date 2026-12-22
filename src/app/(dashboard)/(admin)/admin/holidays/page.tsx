@@ -433,7 +433,7 @@ export default function HolidaysPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs animate-fadeIn">
           <form
             onSubmit={handleSubmit}
-            className="w-full max-w-md bg-white border border-slate-200 rounded-md p-6 shadow-2xl space-y-4 relative max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-md bg-white border border-slate-200 rounded-md p-6 shadow-2xl space-y-4 relative overflow-visible"
           >
             {isSaving && (
               <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/50 backdrop-blur-xs rounded-md">
@@ -482,6 +482,7 @@ export default function HolidaysPage() {
                 <DatePicker
                   label="From Date"
                   required
+                  dropPosition="down"
                   value={formData.fromDate}
                   disabled={isSaving}
                   onChange={(val) =>
@@ -497,6 +498,7 @@ export default function HolidaysPage() {
                   label="To Date"
                   required
                   align="right"
+                  dropPosition="down"
                   value={formData.toDate}
                   minDate={formData.fromDate}
                   disabled={isSaving}
