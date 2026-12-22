@@ -487,18 +487,22 @@ export async function PATCH(request: NextRequest) {
       });
 
       if (existing.user.email) {
-        sendLeaveDecisionEmail({
-          employeeName: existing.user.name,
-          employeeEmail: existing.user.email,
-          leaveType: existing.leaveType.name,
-          startDate: formattedStart,
-          endDate: formattedEnd,
-          days: daysDiff,
-          status: "APPROVED",
-          reviewerName: session.user.name || "Administration",
-          reviewerRole: "Administration",
-          settings,
-        }).catch((err) => console.error("Error sending Admin approval email:", err));
+        try {
+          await sendLeaveDecisionEmail({
+            employeeName: existing.user.name,
+            employeeEmail: existing.user.email,
+            leaveType: existing.leaveType.name,
+            startDate: formattedStart,
+            endDate: formattedEnd,
+            days: daysDiff,
+            status: "APPROVED",
+            reviewerName: session.user.name || "Administration",
+            reviewerRole: "Administration",
+            settings,
+          });
+        } catch (err) {
+          console.error("Error sending Admin approval email:", err);
+        }
       }
 
       return NextResponse.json({
@@ -564,19 +568,23 @@ export async function PATCH(request: NextRequest) {
       });
 
       if (existing.user.email) {
-        sendLeaveDecisionEmail({
-          employeeName: existing.user.name,
-          employeeEmail: existing.user.email,
-          leaveType: existing.leaveType.name,
-          startDate: formattedStart,
-          endDate: formattedEnd,
-          days: daysDiff,
-          status: "REJECTED",
-          reviewerName: session.user.name || "Administration",
-          reviewerRole: "Administration",
-          rejectionReason: reason,
-          settings,
-        }).catch((err) => console.error("Error sending Admin rejection email:", err));
+        try {
+          await sendLeaveDecisionEmail({
+            employeeName: existing.user.name,
+            employeeEmail: existing.user.email,
+            leaveType: existing.leaveType.name,
+            startDate: formattedStart,
+            endDate: formattedEnd,
+            days: daysDiff,
+            status: "REJECTED",
+            reviewerName: session.user.name || "Administration",
+            reviewerRole: "Administration",
+            rejectionReason: reason,
+            settings,
+          });
+        } catch (err) {
+          console.error("Error sending Admin rejection email:", err);
+        }
       }
 
       return NextResponse.json({

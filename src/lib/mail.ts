@@ -5,6 +5,7 @@ import { canSendNotification, getSystemSettings, SystemSettingsData } from "@/li
 // ─── SMTP Transporter Initialization ──────────────────────────────────────────
 
 let transporter: nodemailer.Transporter | null = null;
+let transporterKey = "";
 
 export function getMailTransporter(): nodemailer.Transporter | null {
   const mailUser = (process.env.MAIL_USER || "").trim().replace(/^["']|["']$/g, "");
@@ -18,7 +19,8 @@ export function getMailTransporter(): nodemailer.Transporter | null {
     return null;
   }
 
-  if (!transporter) {
+  const nextKey = `${mailHost}:${mailPort}:${isSecure}:${mailUser}`;
+  if (!transporter || transporterKey !== nextKey) {
     transporter = nodemailer.createTransport({
       host: mailHost,
       port: mailPort,
@@ -31,6 +33,7 @@ export function getMailTransporter(): nodemailer.Transporter | null {
         rejectUnauthorized: false,
       },
     });
+    transporterKey = nextKey;
   }
   return transporter;
 }
@@ -131,7 +134,11 @@ export interface CompanyEmailOptions {
 }
 
 export function renderRealCompanyEmail(opts: CompanyEmailOptions): string {
-  const appUrl = process.env.NEXTAUTH_URL || "http://localhost:3000";
+  const appUrl = (
+    process.env.AUTH_URL ||
+    process.env.NEXTAUTH_URL ||
+    "http://localhost:3000"
+  ).replace(/\/+$/, "");
   const actionUrl = opts.ctaUrl
     ? opts.ctaUrl.startsWith("http")
       ? opts.ctaUrl

@@ -49,21 +49,11 @@ export async function POST(request: NextRequest) {
     }
 
     // 1. Role-specific routing validation
-    let assignedTL: { id: number; name: string; email: string; role?: string } | null = null;
     let initialStatus: "PENDING_TL" | "PENDING_ADMIN" = "PENDING_ADMIN";
 
     if (userRole === "EMPLOYEE") {
-      const tlResolution = await resolveEmployeeTeamLead(userId);
-      if (tlResolution.success && tlResolution.tl) {
-        assignedTL = tlResolution.tl;
-        initialStatus =
-          assignedTL.role === "ADMIN" || assignedTL.role === "CEO"
-            ? "PENDING_ADMIN"
-            : "PENDING_TL";
-      } else {
-        // Route directly to Admin/CEO if no TL/Manager is assigned
-        initialStatus = "PENDING_ADMIN";
-      }
+      // Employee leave requests go directly to Admin approval
+      initialStatus = "PENDING_ADMIN";
     } else if (userRole === "TL") {
       // Manager/TL leave routes directly to Admin/CEO
       initialStatus = "PENDING_ADMIN";
@@ -205,117 +195,60 @@ export async function POST(request: NextRequest) {
     const formattedStart = formatDateWithPattern(start, settings.dateFormat, settings.timezone);
     const formattedEnd = formatDateWithPattern(end, settings.dateFormat, settings.timezone);
 
-    // 2. Strict Recipient-Specific Notifications
-    if (userRole === "EMPLOYEE" && assignedTL) {
-      // Notify ONLY the assigned Team Lead
-      await createNotification({
-        userId: assignedTL.id,
-        type: "LEAVE_REQUEST",
-        title: "New Leave Request",
-        message: `${newRequest.user.name} requested ${newRequest.leaveType.name} from ${formattedStart} to ${formattedEnd}.`,
-        entityType: "LEAVE_REQUEST",
-        entityId: newRequest.id,
-      });
-
-      if (assignedTL.email) {
-        sendLeaveAppliedEmail({
-          applicantName: newRequest.user.name,
-          applicantEmail: newRequest.user.email,
-          designation: newRequest.user.designation,
-          section: newRequest.user.section,
-          leaveType: newRequest.leaveType.name,
-          startDate: formattedStart,
-          endDate: formattedEnd,
-          days: requestedDays,
-          reason: newRequest.reason,
-          leaveAddress: newRequest.leaveAddress,
-          contactPhone: newRequest.contactPhone,
-          isStationLeave: newRequest.isStationLeave,
-          stationLeaveDetails: newRequest.stationLeaveDetails,
-          holidaysCount: newRequest.holidaysCount,
-          workingDaysCount: newRequest.workingDaysCount,
-          recipients: [assignedTL.email],
-          recipientRole: assignedTL.role,
-          settings,
-        }).catch((err) => console.error("Error sending leave applied email:", err));
-      }
-    } else if (userRole === "EMPLOYEE" && !assignedTL) {
-      // Employee with no TL assigned -> Notify Admins & CEO directly
+    // 2. Always notify & email active Admin(s) for Employee / TL leave requests
+    if (userRole === "EMPLOYEE" || userRole === "TL") {
       const admins = await prisma.user.findMany({
-        where: { role: { in: ["ADMIN", "CEO"] }, isActive: true },
+        where: { role: "ADMIN", isActive: true },
         select: { id: true, email: true },
       });
-      for (const admin of admins) {
+
+      const recipientUsers =
+        admins.length > 0
+          ? admins
+          : await prisma.user.findMany({
+              where: { role: "CEO", isActive: true },
+              select: { id: true, email: true },
+            });
+
+      for (const admin of recipientUsers) {
         await createNotification({
           userId: admin.id,
           type: "LEAVE_REQUEST",
-          title: "New Leave Request",
-          message: `${newRequest.user.name} submitted a ${newRequest.leaveType.name} request (${formattedStart} - ${formattedEnd}).`,
+          title: userRole === "TL" ? "New TL Leave Request" : "New Leave Request",
+          message: `${userRole === "TL" ? "Team Lead " : ""}${newRequest.user.name} submitted a ${newRequest.leaveType.name} request (${formattedStart} - ${formattedEnd}).`,
           entityType: "LEAVE_REQUEST",
           entityId: newRequest.id,
         });
       }
 
-      const adminEmails = admins.map((a) => a.email).filter(Boolean);
+      const adminEmails = Array.from(
+        new Set(recipientUsers.map((a) => a.email).filter(Boolean))
+      );
       if (adminEmails.length > 0) {
-        sendLeaveAppliedEmail({
-          applicantName: newRequest.user.name,
-          applicantEmail: newRequest.user.email,
-          designation: newRequest.user.designation,
-          section: newRequest.user.section,
-          leaveType: newRequest.leaveType.name,
-          startDate: formattedStart,
-          endDate: formattedEnd,
-          days: requestedDays,
-          reason: newRequest.reason,
-          leaveAddress: newRequest.leaveAddress,
-          contactPhone: newRequest.contactPhone,
-          isStationLeave: newRequest.isStationLeave,
-          stationLeaveDetails: newRequest.stationLeaveDetails,
-          holidaysCount: newRequest.holidaysCount,
-          workingDaysCount: newRequest.workingDaysCount,
-          recipients: adminEmails,
-          settings,
-        }).catch((err) => console.error("Error sending employee leave applied email to Admin:", err));
-      }
-    } else if (userRole === "TL") {
-      // TL leave -> Notify Admins directly
-      const admins = await prisma.user.findMany({
-        where: { role: { in: ["ADMIN", "CEO"] }, isActive: true },
-        select: { id: true, email: true },
-      });
-      for (const admin of admins) {
-        await createNotification({
-          userId: admin.id,
-          type: "LEAVE_REQUEST",
-          title: "New TL Leave Request",
-          message: `Team Lead ${newRequest.user.name} submitted a ${newRequest.leaveType.name} request (${formattedStart} - ${formattedEnd}).`,
-          entityType: "LEAVE_REQUEST",
-          entityId: newRequest.id,
-        });
-      }
-
-      const adminEmails = admins.map((a) => a.email).filter(Boolean);
-      if (adminEmails.length > 0) {
-        sendLeaveAppliedEmail({
-          applicantName: newRequest.user.name,
-          applicantEmail: newRequest.user.email,
-          designation: newRequest.user.designation,
-          section: newRequest.user.section,
-          leaveType: newRequest.leaveType.name,
-          startDate: formattedStart,
-          endDate: formattedEnd,
-          days: requestedDays,
-          reason: newRequest.reason,
-          leaveAddress: newRequest.leaveAddress,
-          contactPhone: newRequest.contactPhone,
-          isStationLeave: newRequest.isStationLeave,
-          stationLeaveDetails: newRequest.stationLeaveDetails,
-          holidaysCount: newRequest.holidaysCount,
-          workingDaysCount: newRequest.workingDaysCount,
-          recipients: adminEmails,
-          settings,
-        }).catch((err) => console.error("Error sending TL leave applied email:", err));
+        try {
+          await sendLeaveAppliedEmail({
+            applicantName: newRequest.user.name,
+            applicantEmail: newRequest.user.email,
+            designation: newRequest.user.designation,
+            section: newRequest.user.section,
+            leaveType: newRequest.leaveType.name,
+            startDate: formattedStart,
+            endDate: formattedEnd,
+            days: requestedDays,
+            reason: newRequest.reason,
+            leaveAddress: newRequest.leaveAddress,
+            contactPhone: newRequest.contactPhone,
+            isStationLeave: newRequest.isStationLeave,
+            stationLeaveDetails: newRequest.stationLeaveDetails,
+            holidaysCount: newRequest.holidaysCount,
+            workingDaysCount: newRequest.workingDaysCount,
+            recipients: adminEmails,
+            recipientRole: "ADMIN",
+            settings,
+          });
+        } catch (err) {
+          console.error("Error sending leave applied email to Admin:", err);
+        }
       }
     } else if (userRole === "ADMIN") {
       // Admin leave -> Notify CEO directly
@@ -371,7 +304,7 @@ export async function POST(request: NextRequest) {
             leaveRequestId: newRequest.id,
             requesterId: userId,
             requesterRole: userRole,
-            assignedTLId: assignedTL?.id || null,
+            assignedTLId: null,
             initialStatus,
             leaveType: newRequest.leaveType.name,
             requestedDays,
