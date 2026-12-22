@@ -115,23 +115,23 @@ function EmployeeHeader({
                 className="fixed inset-0 z-40" 
                 onClick={() => setProfileMenuOpen(false)} 
               />
-              <div className="absolute right-0 top-full mt-1.5 w-40 bg-white border border-slate-200 rounded-2xl shadow-xl p-1.5 z-50 animate-in fade-in zoom-in-95 duration-100">
-                <div className="px-3 py-2.5 border-b border-slate-100 mb-1">
-                  <p className="text-xs font-bold text-slate-900 truncate uppercase">{userName}</p>
-                  <p className="text-[10px] text-slate-500 font-semibold">{userRole}</p>
+              <div className="absolute right-0 top-full mt-1.5 w-44 bg-white border border-slate-200 rounded-lg shadow-lg p-1.5 z-50 animate-in fade-in zoom-in-95 duration-100">
+                <div className="px-3 py-2 border-b border-slate-100 mb-1">
+                  <p className="text-xs font-medium text-slate-900 truncate uppercase">{userName}</p>
+                  <p className="text-[10px] text-slate-500 font-normal">{userRole}</p>
                 </div>
                 <Link
                   href="/employee/settings"
                   onClick={() => setProfileMenuOpen(false)}
-                  className="flex items-center w-full text-left px-3 py-2 text-xs text-slate-700 hover:bg-slate-50 hover:text-indigo-600 transition-colors font-semibold cursor-pointer rounded-xl gap-2 active:scale-95"
+                  className="flex items-center w-full text-left px-3 py-2 text-xs text-slate-700 hover:bg-slate-50 hover:text-blue-600 transition-colors font-medium cursor-pointer rounded-md gap-2"
                 >
-                  <Settings className="w-4 h-4 text-slate-400 group-hover:text-indigo-500" />
+                  <Settings className="w-4 h-4 text-slate-400" />
                   <span>Settings</span>
                 </Link>
                 <div className="h-px bg-slate-100 my-1 mx-2" />
                 <button
                   onClick={handleLogout}
-                  className="flex items-center w-full text-left px-3 py-2 text-xs text-rose-600 hover:bg-rose-50 hover:text-rose-700 transition-colors font-semibold cursor-pointer rounded-xl gap-2 active:scale-95"
+                  className="flex items-center w-full text-left px-3 py-2 text-xs text-rose-600 hover:bg-rose-50 hover:text-rose-700 transition-colors font-medium cursor-pointer rounded-md gap-2"
                 >
                   <LogOut className="w-4 h-4 text-rose-500" />
                   <span>Sign Out</span>
